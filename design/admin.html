@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDAS — Admin · Overview, Orders, Catalogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="midas.css">
+<script src="midas.js"></script>
+</head>
+<body>
+
+<div class="pkg-top"><div class="pkg-top-inner">
+  <span class="pkg-crumb">Admin · Part 1 of 2 — Overview · Orders · Catalogue</span>
+  <div class="pkg-nav-links">
+    <a href="index.html">Cover</a><a href="admin-operations.html">Admin Part 2</a>
+    <a href="storefront-home.html">Storefront</a>
+  </div>
+</div></div>
+
+<div class="admin">
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="admin-side">
+    <div class="admin-brand"><span class="mark">MIDAS</span><span class="env">ADMIN</span></div>
+    <nav class="admin-nav">
+      <span class="group-label">Business</span>
+      <a class="is-active" href="#">Overview</a>
+      <a href="#">Reports &amp; economics</a>
+      <span class="group-label">Catalogue</span>
+      <a href="#">Products <span class="n-badge">12</span></a>
+      <a href="admin-operations.html#imports">Imports &amp; review queue</a>
+      <a href="#">Publishing queue</a>
+      <a href="admin-operations.html#suppliers">Suppliers</a>
+      <a href="admin-operations.html#pricing">Pricing &amp; margins</a>
+      <a href="#">Inventory &amp; stock sync</a>
+      <span class="group-label">Orders</span>
+      <a href="#">All orders <span class="n-badge">3</span></a>
+      <a href="#">Fulfilment board</a>
+      <a href="#">Shipping &amp; rates</a>
+      <a href="#">Refunds &amp; disputes</a>
+      <span class="group-label">Customers</span>
+      <a href="#">Accounts</a>
+      <a href="#">Support inbox <span class="n-badge">1</span></a>
+      <span class="group-label">Growth</span>
+      <a href="admin-operations.html#marketing">Campaigns &amp; marketing</a>
+      <a href="#">Traffic &amp; discovery</a>
+      <a href="#">Email &amp; notifications</a>
+      <span class="group-label">System</span>
+      <a href="admin-operations.html#automation">Automation &amp; bots</a>
+      <a href="#">Alerts <span class="n-badge">5</span></a>
+      <a href="#">Settings &amp; roles</a>
+    </nav>
+    <div class="admin-foot">v1.0 · Kill switch: <b style="color:var(--success-600)">OFF</b></div>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div class="search"><input class="input" placeholder="Search orders, products, suppliers…" style="border-radius:999px;padding:9px 18px"></div>
+      <span class="admin-crumb">Overview · last 30 days</span>
+      <div class="flex gap-4" style="margin-left:auto;align-items:center">
+        <span class="run-dot">All bots healthy</span>
+        <span class="icon-btn">🔔<span class="count" style="background:var(--sale-600)">5</span></span>
+        <span class="avatar" style="width:34px;height:34px;border-radius:50%;background:var(--ink-900);color:var(--gold-300);display:grid;place-items:center;font-weight:700;font-size:13px">ZM</span>
+      </div>
+    </div>
+
+    <!-- PAGE HEAD -->
+    <div class="admin-page-head">
+      <div>
+        <h1>Good morning, Zara</h1>
+        <p class="sub">Here's the marketplace at a glance. Estimates are marked; confirmed figures settle nightly.</p>
+      </div>
+      <div class="flex gap-3">
+        <select class="select" style="border-radius:999px;width:max-content"><option>Last 30 days</option><option>Today</option><option>This quarter</option></select>
+        <button class="btn btn--primary btn--sm">Export report</button>
+      </div>
+    </div>
+
+    <!-- KPI GRID — confirmed vs estimated clearly separated -->
+    <div class="kpi-grid">
+      <div class="kpi"><span class="k-label">Gross sales</span><div class="k-value">$182,450</div><span class="k-delta up">▲ 12.4% <span>vs prev 30d</span></span></div>
+      <div class="kpi"><span class="k-label">Net sales</span><div class="k-value">$164,205</div><span class="k-delta up">▲ 11.1% <span>after discounts &amp; refunds</span></span></div>
+      <div class="kpi kpi--est"><span class="k-est-tag">Estimated</span><span class="k-label">Gross profit</span><div class="k-value">$48,910</div><span class="k-delta up">▲ 9.8% <span>29.8% margin</span></span></div>
+      <div class="kpi"><span class="k-label">Orders</span><div class="k-value">1,408</div><span class="k-delta up">▲ 8.2% <span>AOV $116.40</span></span></div>
+      <div class="kpi"><span class="k-label">Conversion rate</span><div class="k-value">2.94%</div><span class="k-delta up">▲ 0.21pp <span>48,091 sessions</span></span></div>
+      <div class="kpi kpi--est"><span class="k-est-tag">Estimated</span><span class="k-label">Net profit</span><div class="k-value">$31,204</div><span class="k-delta up">▲ 6.5% <span>after all costs</span></span></div>
+      <div class="kpi"><span class="k-label">Customer acquisition cost</span><div class="k-value">$9.12</div><span class="k-delta down">▼ 4.1% <span>marketing $12,840</span></span></div>
+      <div class="kpi"><span class="k-label">Refund rate</span><div class="k-value">1.8%</div><span class="k-delta up">▼ 0.3pp <span>25 refunds · $3,410</span></span></div>
+    </div>
+
+    <!-- CHART + ALERTS -->
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start">
+      <div class="panel">
+        <div class="panel-head"><h3>Revenue &amp; profit — last 30 days</h3>
+          <div class="chart-legend"><span class="key">Gross sales</span><span class="key" style="--c:1">Est. profit</span></div>
+        </div>
+        <div class="panel-body">
+          <div class="chart">
+            <div class="bar-col"><div class="bar" style="height:52%"></div><span class="bar-label">Oct 9</span></div>
+            <div class="bar-col"><div class="bar" style="height:64%"></div><span class="bar-label">10</span></div>
+            <div class="bar-col"><div class="bar" style="height:48%"></div><span class="bar-label">11</span></div>
+            <div class="bar-col"><div class="bar" style="height:72%"></div><span class="bar-label">12</span></div>
+            <div class="bar-col"><div class="bar" style="height:88%"></div><span class="bar-label">13</span></div>
+            <div class="bar-col"><div class="bar" style="height:76%"></div><span class="bar-label">14</span></div>
+            <div class="bar-col"><div class="bar" style="height:58%"></div><span class="bar-label">15</span></div>
+            <div class="bar-col"><div class="bar" style="height:66%"></div><span class="bar-label">16</span></div>
+            <div class="bar-col"><div class="bar" style="height:92%"></div><span class="bar-label">17</span></div>
+            <div class="bar-col"><div class="bar" style="height:84%"></div><span class="bar-label">18</span></div>
+            <div class="bar-col"><div class="bar" style="height:70%"></div><span class="bar-label">19</span></div>
+            <div class="bar-col"><div class="bar" style="height:100%"></div><span class="bar-label">20</span></div>
+            <div class="bar-col"><div class="bar" style="height:80%"></div><span class="bar-label">21</span></div>
+            <div class="bar-col"><div class="bar" style="height:74%"></div><span class="bar-label">22</span></div>
+            <div class="bar-col"><div class="bar" style="height:86%"></div><span class="bar-label">23</span></div>
+            <div class="bar-col"><div class="bar" style="height:68%"></div><span class="bar-label">24</span></div>
+          </div>
+          <div class="chart-legend mt-4" style="margin-top:12px"><span class="small muted">Daily gross sales (bars) vs estimated profit (dashed line) — profit is an estimate until orders are fulfilled and supplier invoices reconcile.</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Alerts</h3><a class="link small link-rule" href="#">All</a></div>
+        <div class="alert-row"><div class="alert-sev alert-sev--warn">⚠</div>
+          <div class="a-body"><div class="a-title">Price drift — "Chronograph Steel 40mm"</div>
+          <div class="a-text">Supplier price rose 8% ($242 → $261). Margin now 21.4%. Review pricing rule?</div></div><span class="a-when">2h ago</span></div>
+        <div class="alert-row"><div class="alert-sev alert-sev--error">✕</div>
+          <div class="a-body"><div class="a-title">Supplier out of stock — "Velvet Matte Palette"</div>
+          <div class="a-text">Two consecutive failures. Product auto-set OUT_OF_STOCK; 3 orders pending sourcing.</div></div><span class="a-when">5h ago</span></div>
+        <div class="alert-row"><div class="alert-sev alert-sev--info">ℹ</div>
+          <div class="a-body"><div class="a-title">12 products in review queue</div>
+          <div class="a-text">Scout found 12 new hair products overnight; Writer drafted them for approval.</div></div><span class="a-when">6h ago</span></div>
+        <div class="alert-row"><div class="alert-sev alert-sev--warn">⚠</div>
+          <div class="a-body"><div class="a-title">Duplicate suspected (2)</div>
+          <div class="a-text">Import runner matched 2 products to existing SKUs ≥92% similarity.</div></div><span class="a-when">9h ago</span></div>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="panel" id="orders">
+      <div class="panel-head"><h3>Recent orders</h3>
+        <div class="flex gap-3"><span class="chip">All</span><span class="chip">Awaiting payment</span><span class="chip">To fulfil</span><span class="chip">Shipped</span></div>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Order</th><th>Customer</th><th>Destination</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><b>MID-78241</b></td><td>Amelia Hart</td><td>🇺🇸 New York, US</td><td>3</td><td>$547.90</td><td>Card •4242</td><td><span class="status-tag st--shipped">Shipped</span></td><td><a class="link-rule small" href="#">View</a></td></tr>
+          <tr><td><b>MID-78240</b></td><td>Jasmine Okafor</td><td>🇬🇧 London, UK</td><td>1</td><td>£312.00</td><td>Klarna</td><td><span class="status-tag st--processing">Sourcing</span></td><td><a class="link-rule small" href="#">View</a></td></tr>
+          <tr><td><b>MID-78239</b></td><td>Priya Shah</td><td>🇩🇪 Berlin, DE</td><td>2</td><td>€249.50</td><td>PayPal</td><td><span class="status-tag st--confirmed">Payment OK</span></td><td><a class="link-rule small" href="#">View</a></td></tr>
+          <tr><td><b>MID-78238</b></td><td>Dana Klein</td><td>🇺🇸 Austin, US</td><td>4</td><td>$680.20</td><td>Apple Pay</td><td><span class="status-tag st--pending">Awaiting payment</span></td><td><a class="link-rule small" href="#">View</a></td></tr>
+          <tr><td><b>MID-78237</b></td><td>Mia Chen</td><td>🇦🇺 Sydney, AU</td><td>1</td><td>$410.00</td><td>Card •8817</td><td><span class="status-tag st--delivered">Delivered</span></td><td><a class="link-rule small" href="#">View</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FULFILMENT BOARD — full workflow -->
+    <div class="panel">
+      <div class="panel-head"><h3>Fulfilment board — order lifecycle</h3>
+        <span class="small muted">Customer order → payment → verification → purchasing → dispatch → shipping → delivery</span></div>
+      <div class="panel-body">
+        <div class="flow-board">
+          <div class="flow-col"><h5><span class="fc-n">1</span> New / unpaid</h5>
+            <div class="flow-card"><div class="fc-top"><b>MID-78238</b><span class="status-tag st--pending">Pending</span></div><span class="muted small">Dana Klein · $680.20</span><span class="small">Card •••• awaiting auth</span></div>
+            <div class="flow-card"><div class="fc-top"><b>MID-78236</b><span class="status-tag st--pending">Pending</span></div><span class="muted small">Léa Martin · €96.00</span></div>
+          </div>
+          <div class="flow-col"><h5><span class="fc-n">2</span> Payment confirmed</h5>
+            <div class="flow-card"><div class="fc-top"><b>MID-78239</b><span class="status-tag st--confirmed">Paid</span></div><span class="muted small">Priya Shah · €249.50</span><span class="small">Stock reserved · verify supplier price</span></div>
+          </div>
+          <div class="flow-col"><h5><span class="fc-n">3</span> Supplier verify + purchase</h5>
+            <div class="flow-card"><div class="fc-top"><b>MID-78240</b><span class="status-tag st--processing">Sourcing</span></div><span class="muted small">Jasmine Okafor · £312.00</span><span class="small">Supplier: Luxe Mane Ltd — PO sent, awaiting dispatch</span></div>
+            <div class="flow-card" style="border-color:var(--warn-600)"><div class="fc-top"><b>MID-78233</b><span class="status-tag st--pending">Exception</span></div><span class="muted small">Supplier stock check failed ×2</span><span class="small" style="color:var(--warn-600)">⚠ Choose: wait / alt supplier / refund</span></div>
+          </div>
+          <div class="flow-col"><h5><span class="fc-n">4</span> Dispatched / in transit</h5>
+            <div class="flow-card"><div class="fc-top"><b>MID-78241</b><span class="status-tag st--shipped">Shipped</span></div><span class="muted small">DHL 7742 118 903 · US express</span><span class="small">Est. Nov 12–14</span></div>
+          </div>
+          <div class="flow-col"><h5><span class="fc-n">5</span> Delivered / closed</h5>
+            <div class="flow-card"><div class="fc-top"><b>MID-78237</b><span class="status-tag st--delivered">Delivered</span></div><span class="muted small">Signed for · review request queued</span></div>
+            <div class="flow-card"><div class="fc-top"><b>MID-78229</b><span class="status-tag st--cancelled">Refunded</span></div><span class="muted small">−$118.00 · reason: sizing</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATALOGUE + PUBLISH QUEUE -->
+    <div class="panel" id="catalogue">
+      <div class="panel-head"><h3>Catalogue — publish queue</h3>
+        <div class="flex gap-3"><span class="chip">Drafts 12</span><span class="chip">Active 11,382</span><span class="chip">Out of stock 96</span></div></div>
+      <div class="import-row" style="font-weight:700;color:var(--ink-500);font-size:11px;text-transform:uppercase;letter-spacing:0.08em">
+        <span>Preview</span><span>Product</span><span>Source</span><span>State</span><span>Publish</span>
+      </div>
+      <div class="import-row">
+        <div class="import-thumb"><img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d30996?q=80&w=160&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></div>
+        <div><b>Deep Wave Closure Set — 4×4</b><br><span class="muted small">Crown Collective · hair · 22″ · 200%</span></div>
+        <div><span class="source-tag">🧵 authorised feed — Crown Collective</span><br><span class="small muted">Imported 04:12 UTC · dedupe ✓ no match</span></div>
+        <div><span class="status-tag st--processing">Draft</span></div>
+        <div class="flex gap-2"><button class="btn btn--primary btn--sm">Publish</button><button class="btn btn--outline btn--sm">Edit</button></div>
+      </div>
+      <div class="import-row">
+        <div class="import-thumb"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=160&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></div>
+        <div><b>Retro Court Sneakers — Bone</b><br><span class="muted small">Velocità · shoes · EU 36–45</span></div>
+        <div><span class="source-tag">🕷 crawled product page — velocita.example</span><br><span class="small muted">Imported 03:58 UTC · images mirrored ✓</span></div>
+        <div><span class="status-tag st--processing">Draft</span></div>
+        <div class="flex gap-2"><button class="btn btn--primary btn--sm">Publish</button><button class="btn btn--outline btn--sm">Edit</button></div>
+      </div>
+      <div class="import-row">
+        <div class="import-thumb"><img src="https://images.unsplash.com/photo-1595475207225-428b62bda831?q=80&w=160&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></div>
+        <div><b>HD Lace Wig Body Wave 18″</b><br><span class="muted small">Luxe Mane · hair · 18″ · 150%</span></div>
+        <div><span class="dup-flag">⧉ possible duplicate — 94% match to LM-8818</span><br><span class="small muted">Length differs (18″ vs 20″) — auto-publish blocked</span></div>
+        <div><span class="status-tag st--pending">Needs review</span></div>
+        <div class="flex gap-2"><button class="btn btn--outline btn--sm">Merge</button><button class="btn btn--outline btn--sm">Keep both</button></div>
+      </div>
+    </div>
+
+    <div class="pkg-note">
+      <b>Admin overview — spec.</b> KPI cards separate <i>confirmed</i> figures (solid border) from <i>estimates</i> (dashed border + amber tag) — a core business requirement. The publish queue gates every drafted import behind duplicate detection and admin approval; nothing goes live automatically unless the auto-publish rule for a trusted supplier is enabled (per-supplier toggle). The fulfilment board mirrors the OrderStatus state machine plus supplier purchasing states modelled in the existing order-ops bot.
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

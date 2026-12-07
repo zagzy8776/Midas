@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDAS — Content &amp; Campaign Pages (Desktop)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="midas.css">
+<script src="midas.js"></script>
+<script>mountChrome();</script>
+</head>
+<body>
+
+<div class="pkg-top"><div class="pkg-top-inner">
+  <span class="pkg-crumb">Storefront · Content, Campaign, Policies</span>
+  <div class="pkg-nav-links">
+    <a href="index.html">Cover</a><a href="storefront-home.html">Home</a>
+    <a href="storefront-account.html">Account</a><a href="admin.html">Admin</a>
+  </div>
+</div></div>
+
+<!-- ══════════ CAMPAIGN LANDING ══════════ -->
+<div class="page-hero">
+  <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1800&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+  <div class="shade"></div>
+  <div class="content">
+    <span class="text-label" style="color:var(--gold-300)">Campaign landing · /c/autumn-event</span>
+    <h1>The Autumn Event</h1>
+    <p>Up to 40% off selected fashion, shoes, bags and fragrance. Code MIDAS40. Ends Sunday midnight — while stock lasts.</p>
+    <div class="flex gap-4 mt-6" style="margin-top:24px"><a class="btn btn--gold" href="#">Shop women</a><a class="btn btn--inverse" href="#">Shop men</a></div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="text-label eyebrow" style="color:var(--gold-600)">Featured deals</span><h2>The edit — 40% off</h2></div>
+      <div class="actions"><span class="active-chip">⚡ Ends in 2d 14h 06m</span></div>
+    </div>
+    <script>document.write(productGrid(["trendDress","bag1","sneaker1","perfume2","palette","cap1","watch2","skincareSet"]))</script>
+    <div class="promo-band mt-8" style="margin-top:56px;min-height:280px">
+      <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1400&auto=format&fit=crop" alt="" loading="lazy" onerror="this.style.display='none'">
+      <div class="shade"></div>
+      <div class="content">
+        <span class="text-label">Members only</span>
+        <h2 style="font-size:2rem">Extra 10% in-app</h2>
+        <p class="small">Stack with MIDAS40 for up to 50% total savings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="border-top:1px solid var(--line-100)"></div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<div class="page-hero" style="min-height:280px">
+  <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1800&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+  <div class="shade"></div>
+  <div class="content"><span class="text-label" style="color:var(--gold-300)">/about</span><h1 style="font-size:var(--text-display-2)">About Midas</h1></div>
+</div>
+<div class="prose">
+  <p class="lead" style="font-size:1.15rem;color:var(--ink-600)">Midas is an independent marketplace for premium fashion, hair, beauty and lifestyle — curated across 12 departments and shipped from our US and UK hubs to more than 40 countries.</p>
+  <h2>What we believe</h2>
+  <p>Great products deserve great discovery. We combine editorial craft with careful sourcing: every supplier is vetted, every product is quality-checked before dispatch, and every price is honest — the Autumn Event included.</p>
+  <h2>How we work</h2>
+  <ul>
+    <li>Independent catalogue and pricing — we own our inventory data end to end.</li>
+    <li>Vetted suppliers with reliability scoring; products re-checked for stock and price daily.</li>
+    <li>Tokenized, secure payments; we never store raw card numbers.</li>
+    <li>30-day free returns and a support team that replies within hours, not days.</li>
+  </ul>
+  <div class="toc"><b class="small">On this page:</b> <span class="small muted">What we believe · How we work · Our team · Press · Contact</span></div>
+</div>
+
+<div style="border-top:1px solid var(--line-100)"></div>
+
+<!-- ══════════ CONTACT ══════════ -->
+<div class="contact-grid">
+  <div>
+    <span class="text-label" style="color:var(--gold-600)">/contact</span>
+    <h2 class="font-display" style="font-size:var(--text-title-1);font-weight:500;margin-top:12px">Talk to a human</h2>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-top:28px" class="small">
+      <div><b>💬 Live chat</b><p class="muted">24/7 · average reply under 4 minutes</p></div>
+      <div><b>📧 care@midas.market</b><p class="muted">Replies within 6 hours · order number speeds things up</p></div>
+      <div><b>📞 +1 (646) 555-0188</b><p class="muted">Mon–Fri 9–18 ET · intl. numbers in footer</p></div>
+    </div>
+  </div>
+  <div class="panel" style="margin:0"><div class="panel-body" style="display:flex;flex-direction:column;gap:16px">
+    <div class="form-grid">
+      <div class="field"><label>Name</label><input class="input"></div>
+      <div class="field"><label>Email</label><input class="input"></div>
+    </div>
+    <div class="field"><label>Topic</label><select class="select"><option>An order</option><option>A product question</option><option>Returns &amp; refunds</option><option>Selling on Midas</option><option>Something else</option></select></div>
+    <div class="field"><label>Message</label><textarea class="textarea" rows="5" placeholder="How can we help?"></textarea></div>
+    <button class="btn btn--primary">Send message</button>
+  </div></div>
+</div>
+
+<div style="border-top:1px solid var(--line-100)"></div>
+
+<!-- ══════════ POLICIES ══════════ -->
+<div class="container" style="padding-block:72px 32px">
+  <div class="section-head"><div><span class="text-label eyebrow" style="color:var(--gold-600)">Policy pages</span><h2>Shipping · Returns · Privacy · Terms</h2>
+    <p class="sub">All four share one prose template: hero strip, jump-links box, sections with 8pt rhythm, and a "still need help?" footer CTA. Content shown for shipping.</p></div></div>
+  <div class="flex gap-3 mb-6" style="margin-bottom:24px">
+    <span class="chip is-active">Shipping policy</span><span class="chip">Returns &amp; refunds</span><span class="chip">Privacy</span><span class="chip">Terms</span>
+  </div>
+</div>
+<div class="prose">
+  <div class="toc"><b class="small">Jump to:</b> <span class="small muted"><a class="link-rule" href="#">Delivery times</a> · <a class="link-rule" href="#">Rates</a> · <a class="link-rule" href="#">Duties &amp; taxes</a> · <a class="link-rule" href="#">Tracking</a></span></div>
+  <h2>Delivery times by destination</h2>
+  <table class="data-table" style="max-width:640px">
+    <thead><tr><th>Destination</th><th>Express</th><th>Standard</th><th>Duties</th></tr></thead>
+    <tbody>
+      <tr><td>United States 🇺🇸</td><td>2–4 days</td><td>5–8 days</td><td>Prepaid</td></tr>
+      <tr><td>United Kingdom 🇬🇧</td><td>2–4 days</td><td>5–8 days</td><td>Prepaid</td></tr>
+      <tr><td>EU 🇪🇺</td><td>3–5 days</td><td>6–10 days</td><td>Prepaid</td></tr>
+      <tr><td>Rest of world</td><td>4–8 days</td><td>8–15 days</td><td>At checkout</td></tr>
+    </tbody>
+  </table>
+  <h2>Rates</h2>
+  <p>Standard shipping is free over $150 (otherwise $6.90). Express is $9.90 flat to the US and UK, calculated at checkout elsewhere. Premium white-glove delivery is $24.90.</p>
+  <h2>Still need help?</h2>
+  <p><a class="link-rule" href="#">Live chat</a> · <a class="link-rule" href="#">care@midas.market</a></p>
+</div>
+
+<div id="midas-footer"></div>
+</body>
+</html>
