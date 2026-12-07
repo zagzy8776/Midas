@@ -92,10 +92,8 @@ After seeding, verify everything is working:
    - Visit: `https://your-vercel-domain.vercel.app/`
    - Should see products and campaign banners
 
-4. **Test Live Chat (Tawk.to)**
-   - Global Tawk widget should load in the bottom corner (position/style controlled in the Tawk dashboard)
-   - Official owner credentials are baked in (property `6aa17322094d073447a182b4`, widget `1k23ajhur`); no env setup required
-   - Footer WhatsApp support link still opens wa.me/15058006451
+4. **Check Footer Support**
+   - Footer WhatsApp support link opens wa.me/15058006451
 
 5. **Test Checkout**
    - Add items to cart

@@ -244,7 +244,7 @@ VerifiedReview (orderId + productId + email hash)   ← cannot be faked, which i
 
 **Schedule:** daily 09:00. Approval required on the first 20 reviews (guards against a parser bug publishing garbage).
 
-**Why these two and not something flashier:** the alternatives for slots 5–6 are **CONCIERGE** (real value, but you already run a Tawk.to widget via `FloatingChat.tsx`, and the `SUPPORT` bot is still a stub) and **DEMAND RADAR** (folded into Bot 1 for free). RECOVERY + PROOF are the two that show up as revenue and as stars-in-search-results within 30 days, and both plug into robots 1–4 through the same `BotTask` queue. If you would rather have chat than email, swap Bot 6 for **CONCIERGE** and give it the `SUPPORT` engine — but then nothing in the system ever generates reviews, and `ProductReviews.tsx` keeps rendering an empty state forever.
+**Why these two and not something flashier:** the alternatives for slots 5–6 are **CONCIERGE** (real value, but the `SUPPORT` bot is still a stub) and **DEMAND RADAR** (folded into Bot 1 for free). RECOVERY + PROOF are the two that show up as revenue and as stars-in-search-results within 30 days, and both plug into robots 1–4 through the same `BotTask` queue. If you would rather have chat than email, swap Bot 6 for **CONCIERGE** and give it the `SUPPORT` engine — but then nothing in the system ever generates reviews, and `ProductReviews.tsx` keeps rendering an empty state forever.
 
 ---
 
@@ -415,7 +415,6 @@ coach-main/
 ├── src/app/api/feed/google.xml/route.ts    Merchant Center RSS
 ├── src/app/api/indexnow/key/route.ts       key file as a route
 ├── src/app/api/cart/lead/route.ts          capture + recover
-├── src/app/api/chat/auto/route.ts          Tawk first-line, live stock
 ├── src/app/c/[slug]/page.tsx               pSEO renderer (CollectionPage JSON-LD)
 ├── src/app/(storefront)/bag/[slug]/page.tsx  keyword PDP (Product+Offer+aggregateRating)
 ├── src/app/llms.txt/route.ts               answer-engine surface

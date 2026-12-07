@@ -315,7 +315,7 @@ Price math requires `decimal.js` (not standard floats) to avoid rounding errors 
 
 **Don't build:**
 - A third traffic bot (you have pSEO + Indexer + Merchant — 3 is enough)
-- An AI support bot (LLM will invent specs; Tawk + macros is better until Warden gives you truth)
+- An AI support bot (LLM will invent specs; macros are better until Warden gives you truth)
 - A subscription system (too early; validate unit economics first)
 - Multi-currency (focus on one market; expand after proving it works)
 

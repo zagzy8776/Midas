@@ -243,7 +243,7 @@ model Review {
    - Writes reviews back to `aggregateRating` in JSON-LD
    - Boosts CTR on search results
 
-4. **Tawk.to Auto-Reply**
+4. **Auto-Reply**
    - First-line answers for: sizing, authenticity, shipping, stock
    - Hands off complex queries to you
 
@@ -252,7 +252,6 @@ model Review {
 **Requirements**:
 - Resend or SendGrid account
 - Email templates
-- Tawk.to API integration (optional)
 
 **Timeline**: 1 day
 

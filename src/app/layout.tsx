@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
-import FloatingChat from "@/components/layout/FloatingChat";
 import SecurityGuard from "@/components/layout/SecurityGuard";
 import PushProvider from "@/components/notifications/PushProvider";
 
@@ -56,7 +55,6 @@ export default function RootLayout({
         <PushProvider>
           <CartProvider>{children}</CartProvider>
         </PushProvider>
-        <FloatingChat />
         <SecurityGuard />
       </body>
     </html>

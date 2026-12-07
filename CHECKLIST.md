@@ -78,7 +78,6 @@ Or manually check:
 - [ ] Admin panel accessible: /admin
 - [ ] Cart works: /cart
 - [ ] Checkout works: /checkout
-- [ ] Tawk.to live chat loads (global widget, controlled from Tawk dashboard)
 - [ ] Footer WhatsApp support link still works (wa.me/15058006451)
 - [ ] Bitcoin address shows in checkout
 
@@ -93,7 +92,6 @@ Or manually check:
   - [ ] Zelle (WhatsApp integration)
   - [ ] Chime (WhatsApp integration)
   - [ ] Gift Card
-- [ ] Tawk.to chat widget appears (bottom corner, styled by Tawk dashboard)
 - [ ] Click Footer WhatsApp button
 
 ## 🔍 Troubleshooting
@@ -143,7 +141,6 @@ Visit `/admin` and use the campaign form:
 - Set display order
 
 ### Update Contact Info
-- Tawk.to live chat: uses the official owner credentials baked into `src/components/layout/FloatingChat.tsx` (property `6aa17322094d073447a182b4`, widget `1k23ajhur`); override per environment with `NEXT_PUBLIC_TAWK_*` if needed
 - WhatsApp (footer / checkout support): edit `src/components/layout/Footer.tsx` and `src/app/checkout/page.tsx`
 - Bitcoin: edit `src/app/checkout/page.tsx`
 
