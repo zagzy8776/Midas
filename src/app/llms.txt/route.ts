@@ -10,11 +10,10 @@ const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.worldcoach.online"
 const LIVE_STATUS = ["ACTIVE", "LIVE"];
 
 export async function GET() {
-  const head = `# World Coach
+  const head = `# MIDAS
 
-> Independent boutique selling authentic Coach handbags, shoes and accessories.
+> Independent online marketplace for on-trend fashion, bags, shoes and accessories at everyday prices.
 > Tracked worldwide shipping in 6–12 business days, 30-day returns.
-> Not affiliated with Coach IP Holdings LLC.
 
 ## Collections
 - [All bags](${BASE}/category/women-bags)

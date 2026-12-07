@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const BOTS = [
-  { key: "scout", job: "Discovers new Coach product URLs → ScrapeQueue", cadence: "every 20 min" },
+  { key: "scout", job: "Discovers new product URLs → ScrapeQueue", cadence: "every 20 min" },
   { key: "writer", job: "Drains the queue: parse → price gate → Cloudinary → DRAFT", cadence: "every 5 min" },
   { key: "pseo", job: "Builds long-tail LandingPage rows from live products", cadence: "03:15 daily" },
   { key: "indexer", job: "IndexNow + Google Indexing ping for changed URLs", cadence: "hourly :40" },

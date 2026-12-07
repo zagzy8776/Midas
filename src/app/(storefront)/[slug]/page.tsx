@@ -25,7 +25,7 @@ interface PageData {
 const INFO_PAGES_DATA: Record<string, PageData> = {
   terms: {
     title: "Terms of Use",
-    subtitle: "Terms and conditions governing your use of the COACH website and services.",
+    subtitle: "Terms and conditions governing your use of the MIDAS website and services.",
     updatedAt: "September 2026",
     sections: [
       {
@@ -36,7 +36,7 @@ const INFO_PAGES_DATA: Record<string, PageData> = {
       {
         heading: "2. Intellectual Property",
         content:
-          "All content on this site — including design, text, and graphics — belongs to and is the property of COACH. You may not reproduce or distribute it without written consent. All third-party trademarks remain the property of their respective owners and are referenced only for product identification.",
+          "All content on this site — including design, text, and graphics — belongs to and is the property of MIDAS. You may not reproduce or distribute it without written consent. All third-party trademarks remain the property of their respective owners and are referenced only for product identification.",
       },
       {
         heading: "3. Product Orders & Pricing",
@@ -47,7 +47,7 @@ const INFO_PAGES_DATA: Record<string, PageData> = {
   },
   "privacy-policy": {
     title: "Privacy Policy",
-    subtitle: "How COACH collects, uses, and safeguards your personal information.",
+    subtitle: "How MIDAS collects, uses, and safeguards your personal information.",
     updatedAt: "September 2026",
     sections: [
       {
@@ -118,58 +118,58 @@ const INFO_PAGES_DATA: Record<string, PageData> = {
   },
   warranty: {
     title: "Warranty, Product Care & Repairs",
-    subtitle: "Helpful information about warranty coverage, repairs, and caring for your COACH products.",
+    subtitle: "Helpful information about warranty coverage, repairs, and caring for your MIDAS products.",
     updatedAt: "September 2026",
     sections: [
       {
         heading: "Our Warranty",
         content:
-          "We hope you will enjoy your Coach products for many years to come. We offer a three-year warranty on all products purchased online or from a Coach Retail Store. If you have any questions regarding repairs, please send your questions to our customer service team via our Customer Service Portal. Coach Care products are available here.",
+          "We hope you will enjoy your Midas products for many years to come. We offer a three-year warranty on all products purchased online or from a Midas Retail Store. If you have any questions regarding repairs, please send your questions to our customer service team via our Customer Service Portal. Midas Care products are available here.",
       },
       {
         heading: "Repair Policy",
         content:
-          "If you have any questions regarding repairs, please visit your nearest Coach branch. If you do not have a branch nearby, please send your questions regarding repairs along with pictures of the goods to our customer service team so that they can be checked. Please also send a picture or a copy of your purchase receipt.",
+          "If you have any questions regarding repairs, please visit your nearest Midas branch. If you do not have a branch nearby, please send your questions regarding repairs along with pictures of the goods to our customer service team so that they can be checked. Please also send a picture or a copy of your purchase receipt.",
       },
       {
-        heading: "Is There a Charge to Have a COACH Item Repaired?",
+        heading: "Is There a Charge to Have a MIDAS Item Repaired?",
         content:
-          "We offer a three-year warranty on all products purchased online or from a Coach Retail Store. Please see our Repair Policy above. Should your item fall outside the three-year warranty and you have a repair enquiry, please get in touch with our customer care team via our Customer Service Portal.",
+          "We offer a three-year warranty on all products purchased online or from a Midas Retail Store. Please see our Repair Policy above. Should your item fall outside the three-year warranty and you have a repair enquiry, please get in touch with our customer care team via our Customer Service Portal.",
       },
       {
-        heading: "How Long Does It Take to Have a COACH Item Repaired?",
+        heading: "How Long Does It Take to Have a MIDAS Item Repaired?",
         content:
           "Our repair process takes four to eight weeks from the time we receive your product. Should your repair fall outside the three-year warranty period, we will send you a cost estimate before starting any repair work. This will extend the repair period by another two weeks.",
       },
       {
-        heading: "How Do I Clean My COACH Product?",
+        heading: "How Do I Clean My MIDAS Product?",
         content:
-          "We make our products with various types of fabrics and leathers. Leather can be cleaned and restored with our Coach Cleaner and Moisturizer Set. Signature jacquard fabric can be cleaned with our Coach Signature Fabric Cleaner. We do not suggest using cleaners or moisturizer on ink, grease, or oil stains. We offer a brush and eraser to clean suede and Nubuck products.",
+          "We make our products with various types of fabrics and leathers. Leather can be cleaned and restored with our Midas Cleaner and Moisturizer Set. Signature jacquard fabric can be cleaned with our Midas Signature Fabric Cleaner. We do not suggest using cleaners or moisturizer on ink, grease, or oil stains. We offer a brush and eraser to clean suede and Nubuck products.",
       },
       {
         heading: "Product Care Directions",
         content:
-          "Sig C Fabric Cleaner: Apply a small amount to a clean, soft white cloth and rub in gentle circular motions. Wipe away excess with a clean, dampened white cloth, blot dry, and allow to air dry completely. Use sparingly and follow the care card.\n\nLeather Cleaner: Apply a small amount with a clean, soft cloth using circular strokes. Wipe off residue and let dry for 30 minutes. We recommend Coach Leather Moisturizer after cleaning.\n\nLeather Moisturizer: Apply evenly with a clean, soft cloth using circular strokes. Wipe off residue and buff gently to produce a natural luster. Follow the care card directions.",
+          "Sig C Fabric Cleaner: Apply a small amount to a clean, soft white cloth and rub in gentle circular motions. Wipe away excess with a clean, dampened white cloth, blot dry, and allow to air dry completely. Use sparingly and follow the care card.\n\nLeather Cleaner: Apply a small amount with a clean, soft cloth using circular strokes. Wipe off residue and let dry for 30 minutes. We recommend Midas Leather Moisturizer after cleaning.\n\nLeather Moisturizer: Apply evenly with a clean, soft cloth using circular strokes. Wipe off residue and buff gently to produce a natural luster. Follow the care card directions.",
       },
       {
-        heading: "Can I Send My Bag to COACH for Cleaning?",
+        heading: "Can I Send My Bag to MIDAS for Cleaning?",
         content:
-          "While we do not offer a cleaning or refurbishing service, we do offer Coach Product Care products — Leather Cleaner, Leather Moisturizer, and Fabric Cleaner — for use on many of our products. Please refer to the Product Care card that you received with your item, or contact our customer care team via our Customer Service Portal.",
+          "While we do not offer a cleaning or refurbishing service, we do offer Midas Product Care products — Leather Cleaner, Leather Moisturizer, and Fabric Cleaner — for use on many of our products. Please refer to the Product Care card that you received with your item, or contact our customer care team via our Customer Service Portal.",
       },
       {
-        heading: "COACH Jewellery Care",
+        heading: "MIDAS Jewellery Care",
         content:
-          "To preserve the finish on sterling silver or fashion jewellery, always store it in a Coach jewellery pouch. Remove jewellery before swimming, showering, bathing, or cleaning with household chemicals, especially bleach or ammonia. Apply hairspray, creams, makeup, and fragrance before putting on jewellery.\n\nClean sterling silver with a silver polishing cloth or soft pure-cotton cloth. Store it in a Coach anti-tarnish felt pouch and avoid humidity, salt, wool, rubber bands, hand oils, and sulfur in the air. Wipe items clean after wearing.\n\nFashion jewellery is plated with gold, palladium, and other precious-metal finishes. Wipe it frequently with a soft cloth and store it in a Coach felt pouch. Do not use jewellery cleaners, treated cloths, cleaning solutions, solvents, abrasive creams, toothpaste, brushes, paper towels, or tissue paper on plated finishes. Keep leather jewellery and plated jewellery dry to help prevent tarnish.",
+          "To preserve the finish on sterling silver or fashion jewellery, always store it in a Midas jewellery pouch. Remove jewellery before swimming, showering, bathing, or cleaning with household chemicals, especially bleach or ammonia. Apply hairspray, creams, makeup, and fragrance before putting on jewellery.\n\nClean sterling silver with a silver polishing cloth or soft pure-cotton cloth. Store it in a Midas anti-tarnish felt pouch and avoid humidity, salt, wool, rubber bands, hand oils, and sulfur in the air. Wipe items clean after wearing.\n\nFashion jewellery is plated with gold, palladium, and other precious-metal finishes. Wipe it frequently with a soft cloth and store it in a Midas felt pouch. Do not use jewellery cleaners, treated cloths, cleaning solutions, solvents, abrasive creams, toothpaste, brushes, paper towels, or tissue paper on plated finishes. Keep leather jewellery and plated jewellery dry to help prevent tarnish.",
       },
       {
-        heading: "How to Care for COACH Sunwear",
+        heading: "How to Care for MIDAS Sunwear",
         content:
           "Rinse with warm water to remove dust particles. Use non-moisturized liquid soap to clean sunwear, then dry with a maxi-velvet cleaning cloth.",
       },
       {
         heading: "Sunglass Repairs",
         content:
-          "Coach sunglasses are protected from the date of purchase by a Coach Sunglass two-year limited warranty. If the sunglasses prove defective in material or workmanship under normal use within the first two years, we will repair or replace them.\n\nFor sunglass repairs outside the two-year warranty or for damage other than quality issues, the manufacturer, Luxottica, may offer repairs for a fee. Visit https://www.essilorluxottica.com/en/brands/customer-care, select your country and Brand, and follow the instructions.",
+          "Midas sunglasses are protected from the date of purchase by a Midas Sunglass two-year limited warranty. If the sunglasses prove defective in material or workmanship under normal use within the first two years, we will repair or replace them.\n\nFor sunglass repairs outside the two-year warranty or for damage other than quality issues, the manufacturer, Luxottica, may offer repairs for a fee. Visit https://www.essilorluxottica.com/en/brands/customer-care, select your country and Brand, and follow the instructions.",
       },
     ],
   },
@@ -202,19 +202,19 @@ const INFO_PAGES_DATA: Record<string, PageData> = {
     ],
   },
   "about-us": {
-    title: "About COACH",
-    subtitle: "Independent luxury bags & accessories.",
+    title: "About MIDAS",
+    subtitle: "On-trend fashion at everyday prices.",
     updatedAt: "September 2026",
     sections: [
       {
         heading: "Who We Are",
         content:
-          "COACH is an independent online boutique offering hand-picked luxury bags, shoes, and accessories. We are not affiliated with, endorsed by, or an official storefront of Coach IP Holdings LLC or any Coach-brand trademark owner.",
+          "MIDAS is an independent online marketplace for on-trend fashion, bags, shoes, and accessories. We bring together a curated, constantly refreshed catalogue at everyday prices — with fast worldwide shipping and easy 30-day returns.",
       },
       {
         heading: "What We Stand For",
         content:
-          "Carefully curated pieces, honest service, and a shopping experience with a human touch — every order is handled by a real person who is available to help you over WhatsApp or live chat.",
+          "Fresh styles added daily, honest pricing, and a shopping experience with a human touch — every order is handled by a real person who is available to help you over WhatsApp or email.",
       },
     ],
   },
@@ -234,13 +234,13 @@ const INFO_PAGES_DATA: Record<string, PageData> = {
       {
         heading: "How We Can Help",
         content:
-          "Questions about an order, a product, shipping, or returns — reach out through WhatsApp or the live chat widget on any page. Our hours are Monday to Sunday, 9am to 9pm.",
+          "Questions about an order, a product, shipping, or returns — reach out through WhatsApp or email. Our hours are Monday to Sunday, 9am to 9pm.",
       },
     ],
   },
   cookies: {
     title: "Manage Cookies",
-    subtitle: "How cookies are used on COACH, and the choices available to you.",
+    subtitle: "How cookies are used on MIDAS, and the choices available to you.",
     updatedAt: "September 2026",
     sections: [
       {
@@ -257,7 +257,7 @@ const INFO_PAGES_DATA: Record<string, PageData> = {
   },
   sitemap: {
     title: "Site Map",
-    subtitle: "Every page and category on COACH.",
+    subtitle: "Every page and category on MIDAS.",
     updatedAt: "September 2026",
     isSitemap: true,
     sections: [],
@@ -291,7 +291,7 @@ export default async function InfoPage({ params }: InfoPageProps) {
       <header className="text-center px-6 pt-14 lg:pt-20 pb-12 lg:pb-16 border-b border-hairline">
         <div className="max-w-3xl mx-auto">
           <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-muted mb-4">
-            COACH
+            MIDAS
           </p>
           <h1 className="headline-serif text-4xl sm:text-5xl text-ink mb-4">
             {pageData.title}
@@ -338,8 +338,13 @@ export default async function InfoPage({ params }: InfoPageProps) {
             </div>
             <div className="bg-white flex flex-col items-center gap-2 py-9 text-center px-4">
               <Mail className="w-5 h-5 text-ink" strokeWidth={1.25} aria-hidden="true" />
-              <h3 className="text-label">Live Chat</h3>
-              <p className="text-[13px] text-muted">Use the chat widget on any page</p>
+              <h3 className="text-label">Email Support</h3>
+              <a
+                href="mailto:wcoach24@gmail.com"
+                className="text-[13px] text-muted underline underline-offset-4 hover:text-ink transition-colors"
+              >
+                wcoach24@gmail.com
+              </a>
             </div>
             <div className="bg-white flex flex-col items-center gap-2 py-9 text-center px-4">
               <MapPin className="w-5 h-5 text-ink" strokeWidth={1.25} aria-hidden="true" />

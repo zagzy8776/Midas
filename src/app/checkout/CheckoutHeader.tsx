@@ -22,7 +22,7 @@ export default function CheckoutHeader({
       <div className="flex items-center justify-between">
         <div className="flex items-center justify-center flex-1">
           <Link href="/" className="wordmark text-[20px] font-semibold tracking-[0.32em] text-ink">
-            COACH
+            MIDAS
           </Link>
         </div>
         <div className="flex items-center">

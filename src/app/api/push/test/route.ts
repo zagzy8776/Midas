@@ -65,7 +65,7 @@ export async function POST(request: Request) {
     }
 
     const result = await notifyFid(fid, {
-      title: "COACH test notification",
+      title: "MIDAS test notification",
       body: "If you can see this, web push is working on this browser.",
       url: "/",
       kind: "TEST",

@@ -108,7 +108,7 @@ const RAW: RawProduct[] = [
     collection: "Tabby",
     image: IMG.shoulder,
     description:
-      "A modern take on an archival 1970s Coach design, crafted of polished pebble leather with Signature hardware and an adjustable strap.",
+      "A modern take on an archival 1970s design, crafted of polished pebble leather with signature hardware and an adjustable strap.",
     isNew: true,
     isFeatured: true,
     inventory: 14,

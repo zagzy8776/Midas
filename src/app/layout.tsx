@@ -4,7 +4,7 @@ import { CartProvider } from "@/context/CartContext";
 import SecurityGuard from "@/components/layout/SecurityGuard";
 import PushProvider from "@/components/notifications/PushProvider";
 
-const SITE_NAME = "COACH";
+const SITE_NAME = "MIDAS";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const SITE_IMAGE = `${SITE_URL}/og-image.png`;
 
@@ -15,24 +15,24 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — Luxury Bags, Shoes & Accessories`,
+    default: `${SITE_NAME} — Fashion, Bags, Shoes & Accessories`,
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "COACH is an independent online boutique for hand-picked luxury bags, shoes, and accessories. Complimentary express shipping and 30-day returns on every order.",
+    "MIDAS is an independent online marketplace for on-trend fashion, bags, shoes, and accessories at everyday prices. New drops added daily, with fast worldwide shipping and easy 30-day returns.",
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — Luxury Bags, Shoes & Accessories`,
+    title: `${SITE_NAME} — Fashion, Bags, Shoes & Accessories`,
     description:
-      "Hand-picked luxury bags, shoes, and accessories from an independent boutique.",
+      "On-trend fashion, bags, shoes, and accessories at everyday prices — new drops daily.",
     images: [{ url: SITE_IMAGE, width: 1200, height: 630, alt: `${SITE_NAME} homepage` }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — Luxury Bags, Shoes & Accessories`,
+    title: `${SITE_NAME} — Fashion, Bags, Shoes & Accessories`,
     description:
-      "Hand-picked luxury bags, shoes, and accessories from an independent boutique.",
+      "On-trend fashion, bags, shoes, and accessories at everyday prices — new drops daily.",
     images: [SITE_IMAGE],
   },
   icons: {

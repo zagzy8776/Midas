@@ -82,7 +82,7 @@ export const dynamic = "force-dynamic";
 function generateOrderNumber(): string {
   const stamp = Date.now().toString(36).toUpperCase().slice(-5);
   const rand = Math.floor(1000 + Math.random() * 9000);
-  return `COACH-${stamp}${rand}`;
+  return `MIDAS-${stamp}${rand}`;
 }
 
 /**

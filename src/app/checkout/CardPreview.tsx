@@ -45,7 +45,7 @@ export default function CardPreview({ number, name, expiry, cvc, brand, error }:
       <div className="relative h-full w-full transition-transform duration-500" style={{ transformStyle: "preserve-3d", transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}>
         <div className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-xl p-5 text-white shadow-lg" style={{ background: theme.front, backfaceVisibility: "hidden" }}>
           <div className="flex items-start justify-between">
-            <span className="text-[14px] font-bold tracking-wider">COACH</span>
+            <span className="text-[14px] font-bold tracking-wider">MIDAS</span>
             <span className="font-mono text-[11px] font-bold tracking-wide text-white">{brand || cardBrandLabel(number)}</span>
           </div>
           <div className="space-y-3">
@@ -63,7 +63,7 @@ export default function CardPreview({ number, name, expiry, cvc, brand, error }:
           <div className="-mx-5 h-10 bg-black" />
           <p className="mt-4 text-center text-[9px] uppercase tracking-[0.16em] text-white/60">Security code</p>
           <p className="mt-1 text-center font-mono text-[22px] tracking-[0.2em]">{displayCvc}</p>
-          <p className="mt-5 text-center text-[9px] uppercase tracking-[0.16em] text-white/50">COACH secure payment</p>
+          <p className="mt-5 text-center text-[9px] uppercase tracking-[0.16em] text-white/50">MIDAS secure payment</p>
         </div>
       </div>
     </div>

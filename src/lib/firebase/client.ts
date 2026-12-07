@@ -331,7 +331,7 @@ export function watchForeground(handler: (payload: ForegroundNotification) => vo
     if (stopped) return;
     unsubscribe = onMessage(messaging, (payload) => {
       const data = payload.data ?? {};
-      const title = data.title || payload.notification?.title || "COACH";
+      const title = data.title || payload.notification?.title || "MIDAS";
       const body = data.body || payload.notification?.body || "";
       if (!body && !data.title) return;
       handler({

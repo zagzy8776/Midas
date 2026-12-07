@@ -32,14 +32,14 @@ export async function generateMetadata({
 
   const description =
     product.description ??
-    `Shop ${product.name} at COACH — hand-picked luxury with complimentary shipping and 30-day returns.`;
+    `Shop ${product.name} at MIDAS — everyday prices with fast worldwide shipping and 30-day returns.`;
 
   return {
     title: product.name,
     description,
     alternates: { canonical: `/product/${product.id}` },
     openGraph: {
-      title: `${product.name} | COACH`,
+      title: `${product.name} | MIDAS`,
       description,
       images: product.images.length > 0 ? [{ url: product.images[0] }] : undefined,
       type: "website",

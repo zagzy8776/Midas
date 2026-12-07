@@ -170,9 +170,9 @@ export default function Footer() {
           </select>
         </div>
         <p className="mx-auto mt-6 max-w-[620px] text-[10px] uppercase leading-[1.95] tracking-[0.06em] text-ink">
-          &copy;2026 COACH IP HOLDINGS LLC. COACH, COACH SIGNATURE C DESIGN,
-          COACH &amp; TAG DESIGN, COACH HORSE &amp; CARRIAGE DESIGN ARE REGISTERED
-          TRADEMARKS OF COACH HOLDINGS LLC.
+          &copy;2026 MIDAS. ALL RIGHTS RESERVED. MIDAS IS AN INDEPENDENT RETAILER
+          AND IS NOT AFFILIATED WITH ANY BRAND IT MAY REFERENCE FOR PRODUCT
+          IDENTIFICATION.
         </p>
       </div>
     </footer>

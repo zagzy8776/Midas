@@ -27,13 +27,13 @@ const CATEGORIES = [
     alt: "A woman walking in a chocolate coat with a shoulder bag",
   },
   {
-    label: "Shoulder Bags",
+    label: "Bags",
     href: "/category/women-bags",
     image: "/home/holiday/tile-shoulder-bags.jpg",
     alt: "A black leather hobo shoulder bag hanging against a plaster wall",
   },
   {
-    label: "Wallets & Wristlets",
+    label: "Accessories",
     href: "/category/women-leather-goods",
     image: "/home/holiday/tile-gifts.jpg",
     alt: "A flat lay of wrapped gift boxes, a wax-sealed envelope, a leather card case and a keyring",

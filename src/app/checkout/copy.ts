@@ -48,7 +48,7 @@ const phrases = {
   "Color": ["Couleur", "Farbe", "Color"],
   "Default (same as billing address)": ["Par défaut (adresse de facturation)", "Standard (wie Rechnungsadresse)", "Predeterminada (misma que facturación)"],
   "Add an alternative delivery address": ["Ajouter une autre adresse de livraison", "Alternative Lieferadresse hinzufügen", "Añadir otra dirección de entrega"],
-  "I agree to receive information, special offers and promotions from Coach": ["J'accepte de recevoir des informations, offres et promotions de Coach", "Ich stimme dem Erhalt von Informationen und Angeboten von Coach zu", "Acepto recibir información, ofertas y promociones de Coach"],
+  "I agree to receive information, special offers and promotions from MIDAS": ["J'accepte de recevoir des informations, offres et promotions de MIDAS", "Ich stimme dem Erhalt von Informationen und Angeboten von MIDAS zu", "Acepto recibir información, ofertas y promociones de MIDAS"],
   "Payment": ["Paiement", "Zahlung", "Pago"],
   "Secure encrypted transaction": ["Transaction cryptée sécurisée", "Sichere verschlüsselte Transaktion", "Transacción cifrada segura"],
   "Choose your preferred payment option": ["Choisissez votre mode de paiement", "Wählen Sie Ihre Zahlungsart", "Elija su forma de pago preferida"],

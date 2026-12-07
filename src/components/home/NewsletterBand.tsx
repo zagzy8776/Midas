@@ -14,7 +14,7 @@ export default function NewsletterBand() {
           Mailing List
         </p>
         <h2 className="headline-serif text-3xl sm:text-4xl text-ink mb-4">
-          Join the world of COACH
+          Join the world of MIDAS
         </h2>
         <p className="text-sm text-ink-soft leading-relaxed mb-9 max-w-lg mx-auto">
           New arrivals, private previews, and stories from the studio — a

@@ -40,13 +40,13 @@ const EASE = [0.32, 0.72, 0, 1] as const;
 export default function Hero({
   mobileImageSrc = "/home/holiday/hero-mobile.jpg",
   desktopImageSrc = "/home/holiday/hero-desktop.jpg",
-  title = "You deserve the best.",
-  subtitle,
-  primaryCtaText = "Shop All",
-  primaryCtaLink = "/category/sale",
-  secondaryCtaText = "Shop Favourites",
-  secondaryCtaLink = "/category/bestsellers",
-  alt = "A cognac leather tote resting on a marble ledge beside wrapped gifts",
+  title = "New drops. Everyday prices.",
+  subtitle = "Fresh fashion, bags and shoes — added daily.",
+  primaryCtaText = "Shop New In",
+  primaryCtaLink = "/category/new-arrivals",
+  secondaryCtaText = "Shop Sale",
+  secondaryCtaLink = "/category/sale",
+  alt = "Model wearing a new-season look from the MIDAS collection",
 }: HeroProps) {
   return (
     <section className="w-full bg-canvas">

@@ -1,36 +1,41 @@
 @import "tailwindcss";
 
 /* ────────────────────────────────────────────────────────────────────────────
-   COACH — Luxury fashion design tokens
-   A restrained, editorial, image-driven system inspired by premium fashion
-   houses: white space, black ink, hairline rules, tracked uppercase labels.
+   MIDAS — modern marketplace design system
+   One coherent identity: crisp white grounds, near-black ink, a warm gold
+   brand accent and a single sale red. Bold sans display type, tracked
+   uppercase labels, tidy dense grids. No second brand, no borrowed storefront.
    ──────────────────────────────────────────────────────────────────────────── */
 
 @theme inline {
   --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  /* Reference storefront reads as a transitional serif at headline sizes. */
-  --font-serif: Georgia, "Times New Roman", Times, serif;
+  /* MIDAS has no serif voice — display and body share one confident sans. */
+  --font-serif: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  --color-ink: #2e2e2e;
-  --color-ink-soft: #4a4a4a;
-  --color-muted: #757575;
-  --color-hairline: #d8d8d8;
+  --color-ink: #141414;
+  --color-ink-soft: #3d3d3d;
+  --color-muted: #767676;
+  --color-hairline: #e4e4e4;
   --color-paper: #ffffff;
-  --color-canvas: #f5f5f5;
-  --color-plp: #f3f3f3;
-  --color-sale: #CC0000;
-  --color-alert: #a8231a;
+  --color-canvas: #f6f5f2;
+  --color-plp: #f6f5f2;
+  --color-sale: #d21f2b;
+  --color-alert: #b3261e;
   /* Promotion savings copy on the product page ("Save €70 — 13% off"). */
   --color-promo: #0b7a3b;
 
-  /* Storefront chrome */
-  --color-onyx: #303030;      /* charcoal header bar */
-  --color-onyx-deep: #000000; /* promo / announcement band */
-  --color-shop: #efefef;      /* product grid backdrop */
-  --color-line: #dcdcd8;      /* footer & consent hairlines */
+  /* Brand accent — Midas gold */
+  --color-gold: #b8892b;
+  --color-gold-soft: #efe3c6;
 
-  --tracking-nav: 0.12em;
-  --tracking-label: 0.16em;
+  /* Storefront chrome */
+  --color-onyx: #141414;      /* header bar */
+  --color-onyx-deep: #000000; /* promo / announcement band */
+  --color-shop: #f6f5f2;      /* product grid backdrop */
+  --color-line: #e4e4e4;      /* footer & consent hairlines */
+
+  --tracking-nav: 0.1em;
+  --tracking-label: 0.14em;
 
   --radius-pill: 999px;
 }
@@ -42,7 +47,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #2e2e2e;
+  --foreground: #141414;
 }
 
 @keyframes coach-card-shake {
@@ -207,18 +212,18 @@ body {
 
 /* Editorial serif headline — storytelling sections */
 .headline-serif {
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  line-height: 1.15;
+  font-family: var(--font-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
 }
 
 /* Heavier cut for promotional headlines ("Black Friday Sale") */
 .headline-serif-bold {
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 700;
-  letter-spacing: 0.005em;
-  line-height: 1.08;
+  font-family: var(--font-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
 }
 
 @keyframes fadeUp {
@@ -235,22 +240,22 @@ body {
 /* ── Wordmark ──────────────────────────────────────────────────────────────── */
 
 .wordmark {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
   text-transform: uppercase;
-  font-weight: 500;
-  letter-spacing: 0.32em;
+  font-weight: 800;
+  letter-spacing: 0.2em;
   /* Compensate for trailing tracking so the mark reads optically centered */
-  margin-right: -0.32em;
+  margin-right: -0.2em;
 }
 
 /* Wordmark inside the white header card — heavier and tighter, the way a
    house monogram reads at 16–22px. */
 .wordmark-card {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
   text-transform: uppercase;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  margin-right: -0.12em;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  margin-right: -0.14em;
 }
 
 /* Persistent editorial underline — used for "Shop Now", "Shop All",
@@ -290,27 +295,28 @@ body {
   transform: translateX(0);
 }
 
-/* Primary button — rectangular black, uppercase, tracked */
+/* Primary button — solid ink, uppercase, tracked, gold on hover */
 .btn-primary {
-  border-radius: 0;
+  border-radius: 2px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: #2e2e2e;
+  background: #141414;
   color: #ffffff;
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
   padding: 0.9375rem 2.25rem;
-  border: 1px solid #2e2e2e;
+  border: 1px solid #141414;
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
   cursor: pointer;
 }
 .btn-primary:hover {
-  background: #333333;
-  border-color: #333333;
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: #141414;
 }
 .btn-primary:disabled {
   opacity: 0.45;
@@ -319,24 +325,24 @@ body {
 
 /* Secondary button — hairline outline */
 .btn-outline {
-  border-radius: 0;
+  border-radius: 2px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   background: transparent;
-  color: #2e2e2e;
+  color: #141414;
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
   padding: 0.9375rem 2.25rem;
-  border: 1px solid #2e2e2e;
+  border: 1px solid #141414;
   transition: background-color 0.25s ease, color 0.25s ease;
   cursor: pointer;
 }
 .btn-outline:hover {
-  background: #2e2e2e;
+  background: #141414;
   color: #ffffff;
 }
 .btn-outline:disabled {

@@ -276,7 +276,7 @@ function Shell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-canvas px-4 py-10 text-ink sm:px-6">
       <div className="mx-auto mb-8 flex justify-center">
         <Link href="/" className="wordmark text-[22px] text-ink">
-          COACH
+          MIDAS
         </Link>
       </div>
       {children}

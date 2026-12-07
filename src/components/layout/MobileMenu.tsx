@@ -11,7 +11,7 @@ interface MobileMenuProps { isOpen: boolean; onClose: () => void; onSearch?: () 
 
 const TAB_CONFIG = [
   { label: "New", source: "New Arrivals" }, { label: "Women", source: "Women" }, { label: "Men", source: "Men" },
-  { label: "Get Inspired", source: "Coach World" }, { label: "Gifts", source: "Gifts" }, { label: "World", source: "Coach World" },
+  { label: "Get Inspired", source: "MIDAS WORLD" }, { label: "Gifts", source: "Gifts" }, { label: "World", source: "MIDAS WORLD" },
 ];
 
 const getItem = (label: string): NavItem => NAV_ITEMS.find((item) => item.label === label) ?? NAV_ITEMS[0];

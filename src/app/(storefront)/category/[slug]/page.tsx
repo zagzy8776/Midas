@@ -144,14 +144,14 @@ export async function generateMetadata({
 
   return {
     title,
-    description: `Shop ${title} at COACH — hand-picked luxury bags, shoes, and accessories with complimentary shipping and 30-day returns.`,
+    description: `Shop ${title} at MIDAS — on-trend fashion, bags, shoes, and accessories at everyday prices with fast worldwide shipping and 30-day returns.`,
     alternates: { canonical: `/category/${slug}` },
     // A filtered view is a view, not a page: keep it out of the index but let
     // the crawler follow the product links inside it.
     ...(permuted ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
-      title: `${title} | COACH`,
-      description: `Shop ${title} at COACH.`,
+      title: `${title} | MIDAS`,
+      description: `Shop ${title} at MIDAS.`,
     },
   };
 }

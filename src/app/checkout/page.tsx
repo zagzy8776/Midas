@@ -323,8 +323,8 @@ function CheckoutInner() {
     <form onSubmit={submit} className="checkout-page mx-auto max-w-[1100px] text-[13px]">
       {/* Header: logo left, language right */}
       <header className="flex items-center justify-between border-b border-neutral-300 py-4">
-        <Link href="/" aria-label="Coach home" className="inline-flex items-center">
-          <span className="wordmark text-[25px] text-ink">Coach</span>
+        <Link href="/" aria-label="MIDAS home" className="inline-flex items-center">
+          <span className="wordmark text-[25px] text-ink">Midas</span>
         </Link>
         <label className="flex items-center gap-2 text-[13px]">
           {t("Change Language")}
@@ -407,7 +407,7 @@ function CheckoutInner() {
             <label className="flex items-center gap-2"><input type="radio" name="delivery-address" checked={!sameAsBilling} onChange={() => setSameAsBilling(false)} />{t("Add an alternative delivery address")}</label>
           </div>
           {!sameAsBilling && <div className="mt-5"><AddressBlock kind="delivery" address={delivery} errors={fieldErrors} onChange={updateAddress} t={t} /></div>}
-          <label className="mt-7 flex items-start gap-2 text-[13px]"><input type="checkbox" className="mt-1" checked={marketing} onChange={e => setMarketing(e.target.checked)} /><span>{t("I agree to receive information, special offers and promotions from Coach")}</span></label>
+          <label className="mt-7 flex items-start gap-2 text-[13px]"><input type="checkbox" className="mt-1" checked={marketing} onChange={e => setMarketing(e.target.checked)} /><span>{t("I agree to receive information, special offers and promotions from MIDAS")}</span></label>
         </section>
       </div>
       <section>

@@ -41,7 +41,7 @@ export default function OrderMessages({ number, admin = false }: { number: strin
       Messages sent by our customer care team appear here and on your order page.
     </p>
     <ul className="my-3 space-y-2">{thread.messages?.map(message => <li key={message.id} className="break-words">
-      <strong>{message.senderRole === "ADMIN" ? "COACH customer care" : "You"}</strong> · {message.body}
+      <strong>{message.senderRole === "ADMIN" ? "MIDAS customer care" : "You"}</strong> · {message.body}
     </li>)}</ul>
     <form onSubmit={async event => {
       event.preventDefault();

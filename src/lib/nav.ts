@@ -90,14 +90,14 @@ const RAW_NAV: NavItem[] = [
     megaMenuImage: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&q=80",
   },
   {
-    label: "COACH WORLD",
+    label: "MIDAS WORLD",
     href: "/category/coach-world",
     children: [
       { label: "Live Your Story", href: "/coach-world/live-your-story" },
       { label: "Explore Your Story", href: "/coach-world/explore" },
       { label: "Revive Your Courage", href: "/coach-world/revive" },
       { label: "On Your Own Time", href: "/coach-world/own-time" },
-      { label: "@Coach", href: "/coach-world/social" },
+      { label: "@Midas", href: "/coach-world/social" },
     ],
     megaMenuImage: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80",
   },

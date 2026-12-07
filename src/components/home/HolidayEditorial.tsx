@@ -2,13 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 
 const TILES = [
-  { label: "Shop Women's", href: "/category/women", image: "/hero-tabby-street.png", alt: "Women's Coach bags" },
-  { label: "Shop New Arrivals", href: "/category/new-arrivals", image: "/shoulder-bags.png", alt: "Coach new arrivals" },
-  { label: "Shop Wallets & Wristlets", href: "/category/wallets", image: "/hero-tabby-street.png", alt: "Coach wallets and wristlets" },
-  { label: "Shop Shoes", href: "/category/shoes", image: "/shoulder-bags.png", alt: "Coach shoes" },
-  { label: "Shop Shoulder Bags", href: "/category/women-bags-shoulder-bags", image: "/hero-tabby-street.png", alt: "Coach shoulder bags" },
-  { label: "Shop Men's", href: "/category/men", image: "/hero-tabby-street.png", alt: "Men's Coach bags" },
-  { label: "Shop Gifts", href: "/category/gifts", image: "/shoulder-bags.png", alt: "Coach gifts" },
+  { label: "Shop Women's", href: "/category/women", image: "/hero-tabby-street.png", alt: "Women's Midas bags" },
+  { label: "Shop New Arrivals", href: "/category/new-arrivals", image: "/shoulder-bags.png", alt: "Midas new arrivals" },
+  { label: "Shop Wallets & Wristlets", href: "/category/wallets", image: "/hero-tabby-street.png", alt: "Midas wallets and wristlets" },
+  { label: "Shop Shoes", href: "/category/shoes", image: "/shoulder-bags.png", alt: "Midas shoes" },
+  { label: "Shop Shoulder Bags", href: "/category/women-bags-shoulder-bags", image: "/hero-tabby-street.png", alt: "Midas shoulder bags" },
+  { label: "Shop Men's", href: "/category/men", image: "/hero-tabby-street.png", alt: "Men's Midas bags" },
+  { label: "Shop Gifts", href: "/category/gifts", image: "/shoulder-bags.png", alt: "Midas gifts" },
 ];
 
 function EditorialTile({ tile, wide = false }: { tile: (typeof TILES)[number]; wide?: boolean }) {

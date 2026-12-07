@@ -117,7 +117,7 @@ export async function POST(request: Request) {
         images,
         sku: body.sku ? String(body.sku) : null,
         gtin: body.gtin ? String(body.gtin) : null,
-        brand: body.brand ? String(body.brand) : "Coach",
+        brand: body.brand ? String(body.brand) : "MIDAS",
         sourceUrl: body.sourceUrl ? String(body.sourceUrl) : null,
         sourceHash: body.sourceHash ? String(body.sourceHash) : null,
         agentId: body.agentId ? String(body.agentId) : null,

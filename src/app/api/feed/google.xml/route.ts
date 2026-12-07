@@ -33,9 +33,9 @@ export async function GET() {
   const header = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
 <channel>
-  <title>World Coach</title>
+  <title>MIDAS</title>
   <link>${esc(BASE)}</link>
-  <description>Authentic Coach bags, shipped worldwide.</description>
+  <description>On-trend fashion, bags, shoes and accessories at everyday prices, shipped worldwide.</description>
 `;
 
   if (!hasDatabase()) {
@@ -91,7 +91,7 @@ ${extraImages}
         : ""
     }
     <g:condition>new</g:condition>
-    <g:brand>${esc(product.brand ?? "Coach")}</g:brand>
+    <g:brand>${esc(product.brand ?? "MIDAS")}</g:brand>
     <g:product_type>${esc(product.category)}${product.subcategory ? ` &gt; ${esc(product.subcategory)}` : ""}</g:product_type>
     <g:google_product_category>Apparel &amp; Accessories &gt; Handbags</g:google_product_category>
 ${identifier}

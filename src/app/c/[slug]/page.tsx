@@ -99,7 +99,7 @@ export default async function LandingPageView({ params }: PageProps) {
     name: page.title,
     description: page.metaDesc,
     url: `${BASE}/c/${page.slug}`,
-    isPartOf: { "@type": "WebSite", name: "World Coach", url: BASE },
+    isPartOf: { "@type": "WebSite", name: "MIDAS", url: BASE },
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: ordered.length,

@@ -20,7 +20,7 @@ export default function SecurityGuard() {
       consoleStyle2
     );
     console.log(
-      "%c© 2026 COACH — All rights reserved.",
+      "%c© 2026 MIDAS — All rights reserved.",
       consoleStyle3
     );
   }, []);

@@ -294,7 +294,7 @@ export default function OrderTracker({
       <header className="bg-white border-b border-hairline px-4 sm:px-8 py-3.5 sticky top-0 z-30">
         <div className="max-w-2xl mx-auto flex items-center justify-between gap-2">
           <span className="text-label text-muted">Order {orderNumber}</span>
-          <span className="wordmark text-[19px] sm:text-[21px] text-ink">COACH</span>
+          <span className="wordmark text-[19px] sm:text-[21px] text-ink">MIDAS</span>
           <div className="w-20" />
         </div>
       </header>

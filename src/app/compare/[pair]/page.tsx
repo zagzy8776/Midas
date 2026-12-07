@@ -167,7 +167,7 @@ export async function generateMetadata({ params }: ComparePageProps): Promise<Me
     title,
     description,
     alternates: { canonical: `/compare/${pair}` },
-    openGraph: { title: `${title} | World Coach`, description },
+    openGraph: { title: `${title} | MIDAS`, description },
   };
 }
 

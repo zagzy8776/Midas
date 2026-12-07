@@ -485,7 +485,7 @@ export default function AdminPage() {
           {/* Brand Identity */}
           <div className="border-b border-slate-800 pb-6">
             <Link href="/" className="font-serif text-2xl font-bold uppercase tracking-widest text-white block">
-              COACH
+              MIDAS
             </Link>
             <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400 block mt-1">
               Store Manager
@@ -564,7 +564,7 @@ export default function AdminPage() {
               C1
             </div>
             <div>
-              <p className="font-semibold text-white">Coach Admin</p>
+              <p className="font-semibold text-white">Midas Admin</p>
               <p className="text-[10px] text-slate-500 font-mono">Store Manager</p>
             </div>
           </div>
@@ -577,7 +577,7 @@ export default function AdminPage() {
           <div className="w-64 bg-slate-900 text-white flex flex-col justify-between p-6 h-full">
             <div className="space-y-6">
               <div className="flex justify-between items-center border-b border-slate-800 pb-4">
-                <span className="font-serif text-xl font-bold uppercase tracking-widest text-white">COACH</span>
+                <span className="font-serif text-xl font-bold uppercase tracking-widest text-white">MIDAS</span>
                 <button onClick={() => setMobileSidebarOpen(false)} className="text-slate-400 hover:text-white">
                   <X size={20} />
                 </button>

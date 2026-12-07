@@ -1,6 +1,7 @@
 "use client";
 
 import { Search, Globe2 } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import BrandSwitcher from "./BrandSwitcher";
 import CartDrawer from "./CartDrawer";
@@ -26,10 +27,9 @@ export default function Navbar() {
 
   return <>
     <header className="sticky inset-x-0 top-0 z-50 bg-white">
-      <div className="hidden h-[49px] bg-onyx text-white lg:block"><div className="flex h-full items-end justify-center"><BrandSwitcher /></div></div>
       <div className="hidden h-[70px] border-b border-hairline bg-white lg:block"><div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-8 xl:px-12">
         <button type="button" className="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-ink-soft hover:text-ink" aria-label="Choose country and language"><Globe2 className="h-4 w-4" strokeWidth={1.2} /> Portugal / English</button>
-        <span className="wordmark text-[25px] text-ink">Coach</span>
+        <Link href="/" aria-label="MIDAS home" className="wordmark text-[25px] text-ink">Midas</Link>
         <div className="flex items-center gap-5 text-ink"><button type="button" onClick={() => setIsSearchOpen(true)} aria-label="Search" className="flex items-center gap-2 border-b border-ink pb-1 text-[10px] uppercase tracking-[0.14em]">Search <Search className="h-4 w-4" strokeWidth={1.2} /></button><WishlistButton /><AccountButton /><ShoppingBagButton count={totalItems} onOpen={() => setIsCartOpen(true)} /></div>
       </div></div>
       <div className="hidden bg-white lg:block"><DesktopNav /></div>

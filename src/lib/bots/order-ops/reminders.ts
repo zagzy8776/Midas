@@ -7,7 +7,7 @@ interface ReminderTemplate {
 
 const REMINDER_TEMPLATES: Record<number, ReminderTemplate> = {
   [STALE_THRESHOLDS.REMINDER_1]: {
-    subject: "Complete your Coach order #{{orderNumber}}",
+    subject: "Complete your MIDAS order #{{orderNumber}}",
     body: `Hi {{customerName}},
 
 Your order #{{orderNumber}} for {{total}} {{currency}} is still awaiting payment via {{paymentMethod}}.
@@ -17,7 +17,7 @@ Please complete your payment within the next 24 hours to secure your items.
 If you've already paid, please reply to this email with your transaction details.
 
 Thanks,
-The Coach Team`,
+The MIDAS Team`,
   },
   [STALE_THRESHOLDS.REMINDER_2]: {
     subject: "URGENT: Payment needed for order #{{orderNumber}}",
@@ -30,7 +30,7 @@ Your payment via {{paymentMethod}} has not been received yet. This order will be
 Please make your payment now or contact us if you need assistance.
 
 Thanks,
-The Coach Team`,
+The MIDAS Team`,
   },
   [STALE_THRESHOLDS.REMINDER_3]: {
     subject: "FINAL NOTICE: Order #{{orderNumber}} will be cancelled",
@@ -43,7 +43,7 @@ Your payment via {{paymentMethod}} is still outstanding. This order will be auto
 To save your order, please complete payment immediately.
 
 Thanks,
-The Coach Team`,
+The MIDAS Team`,
   },
 };
 

@@ -76,14 +76,14 @@ export async function generateMetadata({ params }: BagPageProps): Promise<Metada
   const product = entry.row;
   const description =
     product.description ??
-    `Shop the ${product.name} at World Coach — authentic Coach, tracked worldwide shipping, 30-day returns.`;
+    `Shop the ${product.name} at MIDAS — on-trend fashion, tracked worldwide shipping, 30-day returns.`;
 
   return {
     title: `${product.name} — ${formatPrice(product.price.toNumber(), product.currency)}`,
     description,
     alternates: { canonical: `/bag/${product.slug}` },
     openGraph: {
-      title: `${product.name} | World Coach`,
+      title: `${product.name} | MIDAS`,
       description,
       images: product.images.length > 0 ? [{ url: product.images[0] }] : undefined,
       type: "website",
@@ -117,7 +117,7 @@ export default async function BagPage({ params }: BagPageProps) {
     sku: product.sku ?? product.id,
     mpn: product.sku ?? product.id,
     category: product.category,
-    brand: { "@type": "Brand", name: "Coach" },
+    brand: { "@type": "Brand", name: product.brand ?? "MIDAS" },
     image: product.images.length > 0 ? product.images : undefined,
     url: `${BASE}/bag/${product.slug}`,
     offers: {
@@ -128,7 +128,7 @@ export default async function BagPage({ params }: BagPageProps) {
       itemCondition: "https://schema.org/NewCondition",
       availability:
         product.inventory > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-      seller: { "@type": "Organization", name: "World Coach", url: BASE },
+      seller: { "@type": "Organization", name: "MIDAS", url: BASE },
     },
     // Only verifiable reviews: sample content must never claim a rating.
     ...(summary.count > 0 && !summary.isDemonstration

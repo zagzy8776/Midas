@@ -12,8 +12,7 @@ import { NAV_ITEMS, NavItem } from "@/lib/nav";
 const findItem = (label: string): NavItem =>
   NAV_ITEMS.find((item) => item.label.toLowerCase() === label.toLowerCase()) ?? NAV_ITEMS[0];
 /**
- * Primary row, in the reference storefront's order and wording:
- * New · Women · Men · Get Inspired · Gifts · Coach World.
+ * Primary row: New · Women · Men · Get Inspired · Gifts · Midas World.
  * `label` only changes what is rendered — the menu, href and children always
  * come from the matching NAV_ITEMS entry.
  */
@@ -23,7 +22,7 @@ const DESKTOP_ITEMS: NavItem[] = [
   findItem("MEN"),
   { ...findItem("GET INSPIRED"), label: "Get Inspired" },
   findItem("GIFTS"),
-  { ...findItem("COACH WORLD"), label: "Coach World" },
+  { ...findItem("MIDAS WORLD"), label: "Midas World" },
 ];
 const HOVER_DELAY = 90;
 
