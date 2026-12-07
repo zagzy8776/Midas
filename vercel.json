@@ -1,5 +1,4 @@
 {
-  "dotenv": ".env.production.local",
   "framework": "nextjs",
   "functions": {
     "api/.*": {
