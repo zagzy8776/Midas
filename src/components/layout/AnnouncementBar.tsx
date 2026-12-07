@@ -6,7 +6,7 @@ import Link from "next/link";
  */
 export default function AnnouncementBar() {
   return (
-    <section className="bg-onyx-deep text-white" aria-label="Season promotion">
+    <section className="bg-accent text-white" aria-label="Season promotion">
       <div className="mx-auto max-w-[1600px] px-4 pb-4 pt-6 text-center sm:pb-5 sm:pt-7">
         <h2 className="headline-serif-bold text-[29px] leading-[1.05] sm:text-[34px]">
           New Season Drop

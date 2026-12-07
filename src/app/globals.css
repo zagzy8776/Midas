@@ -1,41 +1,41 @@
 @import "tailwindcss";
 
 /* ────────────────────────────────────────────────────────────────────────────
-   MIDAS — modern marketplace design system
-   One coherent identity: crisp white grounds, near-black ink, a warm gold
-   brand accent and a single sale red. Bold sans display type, tracked
-   uppercase labels, tidy dense grids. No second brand, no borrowed storefront.
+   MIDAS — "Electric Editorial" design system
+   A bold, high-contrast marketplace identity: heavy condensed display type,
+   clean grotesque body, electric cobalt accent, magenta sale colour, pill
+   controls and magazine-poster energy. One brand, one system.
    ──────────────────────────────────────────────────────────────────────────── */
 
 @theme inline {
-  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  /* MIDAS has no serif voice — display and body share one confident sans. */
-  --font-serif: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-body), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Display face is the bold condensed poster face (Anton via next/font). */
+  --font-serif: var(--font-display), "Anton", "Arial Narrow", Impact, sans-serif;
 
-  --color-ink: #141414;
-  --color-ink-soft: #3d3d3d;
-  --color-muted: #767676;
-  --color-hairline: #e4e4e4;
+  --color-ink: #0e0e12;
+  --color-ink-soft: #3b3b44;
+  --color-muted: #6d6d78;
+  --color-hairline: #e7e7ec;
   --color-paper: #ffffff;
-  --color-canvas: #f6f5f2;
-  --color-plp: #f6f5f2;
-  --color-sale: #d21f2b;
+  --color-canvas: #f4f4f7;
+  --color-plp: #f4f4f7;
+  --color-sale: #d6006e;
   --color-alert: #b3261e;
   /* Promotion savings copy on the product page ("Save €70 — 13% off"). */
   --color-promo: #0b7a3b;
 
-  /* Brand accent — Midas gold */
-  --color-gold: #b8892b;
-  --color-gold-soft: #efe3c6;
+  /* Brand accent — electric cobalt */
+  --color-accent: #1b3bff;
+  --color-accent-soft: #e6e9ff;
 
   /* Storefront chrome */
-  --color-onyx: #141414;      /* header bar */
-  --color-onyx-deep: #000000; /* promo / announcement band */
-  --color-shop: #f6f5f2;      /* product grid backdrop */
-  --color-line: #e4e4e4;      /* footer & consent hairlines */
+  --color-onyx: #0e0e12;      /* header bar */
+  --color-onyx-deep: #0e0e12; /* promo / announcement band */
+  --color-shop: #f4f4f7;      /* product grid backdrop */
+  --color-line: #e7e7ec;      /* footer & consent hairlines */
 
-  --tracking-nav: 0.1em;
-  --tracking-label: 0.14em;
+  --tracking-nav: 0.08em;
+  --tracking-label: 0.12em;
 
   --radius-pill: 999px;
 }
@@ -47,7 +47,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #141414;
+  --foreground: #0e0e12;
 }
 
 @keyframes coach-card-shake {
@@ -66,7 +66,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-body), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -141,7 +141,7 @@ body {
   margin: 0;
   padding: 28px 12px 46px;
   text-align: center;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-display), "Anton", "Arial Narrow", Impact, sans-serif;
   font-size: clamp(1.55rem, 6vw, 2rem);
   font-weight: 400;
   letter-spacing: 0;
@@ -198,7 +198,7 @@ body {
 /* ── Typography helpers ────────────────────────────────────────────────────── */
 
 .font-serif {
-  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), "Anton", "Arial Narrow", Impact, sans-serif;
 }
 
 /* Small tracked uppercase label — navigation, eyebrows, buttons */
@@ -210,20 +210,22 @@ body {
   font-weight: 500;
 }
 
-/* Editorial serif headline — storytelling sections */
+/* Display headline — heavy condensed poster type (Anton) */
 .headline-serif {
-  font-family: var(--font-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.08;
+  font-family: var(--font-display), "Anton", "Arial Narrow", Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.98;
 }
 
-/* Heavier cut for promotional headlines ("Black Friday Sale") */
+/* Heavier cut for promotional headlines ("New Season Drop") */
 .headline-serif-bold {
-  font-family: var(--font-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
+  font-family: var(--font-display), "Anton", "Arial Narrow", Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: 0.92;
 }
 
 @keyframes fadeUp {
@@ -240,22 +242,22 @@ body {
 /* ── Wordmark ──────────────────────────────────────────────────────────────── */
 
 .wordmark {
-  font-family: var(--font-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-display), "Anton", "Arial Narrow", Impact, sans-serif;
   text-transform: uppercase;
-  font-weight: 800;
-  letter-spacing: 0.2em;
+  font-weight: 400;
+  letter-spacing: 0.06em;
   /* Compensate for trailing tracking so the mark reads optically centered */
-  margin-right: -0.2em;
+  margin-right: -0.06em;
 }
 
 /* Wordmark inside the white header card — heavier and tighter, the way a
    house monogram reads at 16–22px. */
 .wordmark-card {
-  font-family: var(--font-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-display), "Anton", "Arial Narrow", Impact, sans-serif;
   text-transform: uppercase;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  margin-right: -0.14em;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  margin-right: -0.04em;
 }
 
 /* Persistent editorial underline — used for "Shop Now", "Shop All",
@@ -295,54 +297,54 @@ body {
   transform: translateX(0);
 }
 
-/* Primary button — solid ink, uppercase, tracked, gold on hover */
+/* Primary button — electric cobalt pill, uppercase, tracked */
 .btn-primary {
-  border-radius: 2px;
+  border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: #141414;
+  background: var(--color-accent);
   color: #ffffff;
   font-size: 0.6875rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 600;
   padding: 0.9375rem 2.25rem;
-  border: 1px solid #141414;
+  border: 1px solid var(--color-accent);
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
   cursor: pointer;
 }
 .btn-primary:hover {
-  background: var(--color-gold);
-  border-color: var(--color-gold);
-  color: #141414;
+  background: #122bdb;
+  border-color: #122bdb;
+  color: #ffffff;
 }
 .btn-primary:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
-/* Secondary button — hairline outline */
+/* Secondary button — pill outline */
 .btn-outline {
-  border-radius: 2px;
+  border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   background: transparent;
-  color: #141414;
+  color: #0e0e12;
   font-size: 0.6875rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 600;
   padding: 0.9375rem 2.25rem;
-  border: 1px solid #141414;
+  border: 1px solid #0e0e12;
   transition: background-color 0.25s ease, color 0.25s ease;
   cursor: pointer;
 }
 .btn-outline:hover {
-  background: #141414;
+  background: #0e0e12;
   color: #ffffff;
 }
 .btn-outline:disabled {
@@ -473,7 +475,7 @@ body {
   display: inline-flex;
   align-items: baseline;
   line-height: 1;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   text-transform: uppercase;
 }
 
