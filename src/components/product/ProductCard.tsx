@@ -96,7 +96,7 @@ export default function ProductCard({
           }}>
           {(slides.length ? slides : [""]).map((src, index) => (
             <Link href={`/product/${id}`} key={src} aria-label={name} tabIndex={index === position ? 0 : -1}
-              className="relative block aspect-[3/4] w-full shrink-0 snap-start bg-shop">
+              className="relative block aspect-[3/4] w-full shrink-0 snap-start overflow-hidden rounded-xl bg-shop">
               <CatalogPhoto src={src} alternatives={slides} alt={name} sizes="(max-width: 767px) 50vw, 25vw" priority={priority && index === 0} />
             </Link>
           ))}
@@ -111,18 +111,18 @@ export default function ProductCard({
         </div>}
         <div className="card-badges">
         {unavailable ? (
-          <span className="absolute top-3 left-3 bg-white/95 px-2.5 py-1.5 text-[9.5px] font-medium uppercase tracking-[0.16em] text-ink">
+          <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-ink shadow-sm">
             Sold Out
           </span>
         ) : (
           <>
             {isNew && (
-              <span className="absolute top-3 left-3 bg-white/95 px-2.5 py-1.5 text-[9.5px] font-medium uppercase tracking-[0.16em] text-ink">
+              <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-ink shadow-sm">
                 New
               </span>
             )}
             {onSale && (
-              <span className="absolute top-10 left-3 bg-white/95 px-2.5 py-1.5 text-[9.5px] font-medium uppercase tracking-[0.16em] text-sale">
+              <span className="absolute top-10 left-3 rounded-full bg-accent px-3 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-white shadow-sm">
                 Sale
               </span>
             )}
@@ -138,7 +138,7 @@ export default function ProductCard({
               type="button"
               onClick={handleQuickAdd}
               disabled={unavailable}
-              className="w-full bg-white/95 backdrop-blur-sm text-ink border border-hairline py-3 text-[10.5px] font-medium uppercase tracking-[0.16em] hover:bg-ink hover:text-white hover:border-ink transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full rounded-full bg-accent py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-white shadow-sm transition-colors hover:bg-[#e23f22] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {added ? (
                 <span className="inline-flex items-center gap-2">

@@ -74,10 +74,10 @@ const SHOWCASE: ShowcaseTile[] = [
  */
 export default function HomeProductShowcase() {
   return (
-    <section className="sheet" aria-label="Shop the collection">
-      <ul className="grid grid-cols-2 gap-0 lg:grid-cols-4">
+    <section className="bg-white px-3 pb-8 sm:px-6" aria-label="Shop the collection">
+      <ul className="mx-auto grid max-w-[1500px] grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {SHOWCASE.map((tile, index) => (
-          <li key={`${tile.href}-${index}`} className="image-tile">
+          <li key={`${tile.href}-${index}`} className="overflow-hidden rounded-2xl bg-canvas">
             <Link href={tile.href} className="group block h-full">
               <span className="relative block aspect-[3/4] w-full overflow-hidden">
                 <Image
@@ -86,14 +86,14 @@ export default function HomeProductShowcase() {
                   fill
                   priority={index < 2}
                   sizes="(max-width: 1023px) 50vw, 25vw"
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
-              </span>
-              <span className="flex items-center justify-center pt-4 pb-12 sm:pt-5 sm:pb-16">
-                <span className="link-rule text-[18px] leading-none text-ink">
-                  Shop Now
+                <span className="absolute inset-x-0 bottom-0 flex items-center justify-center bg-gradient-to-t from-black/55 to-transparent pb-4 pt-10">
+                  <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-white">
+                    Shop Now
+                  </span>
+                  <span className="sr-only"> — {tile.alt}</span>
                 </span>
-                <span className="sr-only"> — {tile.alt}</span>
               </span>
             </Link>
           </li>

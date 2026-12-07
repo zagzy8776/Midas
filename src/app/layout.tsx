@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import SecurityGuard from "@/components/layout/SecurityGuard";
 import PushProvider from "@/components/notifications/PushProvider";
 
-const displayFont = Anton({
+const displayFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["600", "700", "800"],
   variable: "--font-display",
   display: "swap",
 });

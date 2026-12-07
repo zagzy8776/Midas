@@ -56,25 +56,25 @@ const CATEGORIES = [
  */
 export default function CategoryStrip() {
   return (
-    <section className="sheet" aria-label="Shop by category">
-      <h2 className="py-9 text-center text-[11px] font-medium uppercase tracking-[0.14em] text-ink sm:py-10 sm:text-[12px]">
-        Shop by Category
+    <section className="bg-white px-3 pb-10 sm:px-6" aria-label="Shop by category">
+      <h2 className="mx-auto max-w-[1500px] py-7 text-[17px] font-bold tracking-tight text-ink sm:text-xl">
+        Shop by category
       </h2>
 
-      <ul className="grid grid-cols-2 gap-0 lg:grid-cols-4">
+      <ul className="mx-auto grid max-w-[1500px] grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {CATEGORIES.map((category) => (
-          <li key={category.label} className="image-tile">
-            <Link href={category.href} className="group block">
-              <span className="relative block aspect-[3/4] w-full overflow-hidden bg-shop">
+          <li key={category.label}>
+            <Link href={category.href} className="group block overflow-hidden rounded-2xl bg-canvas">
+              <span className="relative block aspect-[3/4] w-full overflow-hidden">
                 <Image
                   src={category.image}
                   alt={category.alt}
                   fill
                   sizes="(max-width: 1023px) 50vw, 25vw"
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </span>
-              <span className="block py-4 text-center text-[12.5px] font-medium text-ink sm:py-5 sm:text-[14.5px]">
+              <span className="block px-4 py-3.5 text-[13px] font-semibold text-ink sm:text-[14px]">
                 {category.label}
               </span>
             </Link>

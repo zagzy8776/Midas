@@ -49,8 +49,8 @@ export default function Hero({
   alt = "Model wearing a new-season look from the MIDAS collection",
 }: HeroProps) {
   return (
-    <section className="w-full bg-canvas">
-      <div className="relative aspect-[4/5] w-full overflow-hidden sm:aspect-[3/4] lg:aspect-[16/9]">
+    <section className="w-full bg-white px-3 py-3 sm:px-5 sm:py-4">
+      <div className="relative mx-auto aspect-[4/5] w-full max-w-[1500px] overflow-hidden rounded-3xl sm:aspect-[3/4] lg:aspect-[16/9]">
         <Image
           src={mobileImageSrc}
           alt={alt}
