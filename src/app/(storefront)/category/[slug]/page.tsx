@@ -188,8 +188,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   return (
     <div className="catalog-list">
-      <header className="mx-auto max-w-lg px-6 pb-7 pt-8 text-center lg:py-12">
-        <h1 className="mx-auto max-w-[23ch] text-[clamp(1.65rem,5.8vw,2.5rem)] font-bold leading-[1.07]">{categoryTitle}</h1>
+      <header className="midas-catalog-heading">
+        <span>DISCOVER MIDAS</span>
+        <h1>{categoryTitle}</h1>
+        <p>Pieces selected to make everyday dressing feel considered.</p>
       </header>
 
       <div className="pb-20 lg:pb-24">
