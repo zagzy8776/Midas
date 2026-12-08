@@ -1,6 +1,6 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { Search, Menu } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import BrandSwitcher from "./BrandSwitcher";
@@ -15,9 +15,7 @@ import { useCart } from "@/context/CartContext";
 
 const ICON_BTN = "inline-flex items-center justify-center p-1 transition-opacity hover:opacity-60";
 
-function MobileUtilityGlyph() {
-  return <span className="flex items-center gap-[3px]"><span aria-hidden="true" className="flex h-[11px] w-[13px] flex-col justify-between"><span className="h-px w-full bg-current" /><span className="h-px w-full bg-current" /><span className="h-px w-full bg-current" /></span><Search className="h-5 w-5" strokeWidth={1.2} /></span>;
-}
+
 
 export default function Navbar() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -33,7 +31,18 @@ export default function Navbar() {
         <div className="ml-auto flex shrink-0 items-center gap-4 text-ink"><WishlistButton /><AccountButton /><ShoppingBagButton count={totalItems} onOpen={() => setIsCartOpen(true)} /></div>
       </div></div>
       <div className="hidden bg-white lg:block"><DesktopNav /></div>
-      <div className="flex h-[59px] items-stretch justify-between bg-onyx px-3 text-white sm:px-5 lg:hidden"><BrandSwitcher /><div className="flex items-center gap-3"><ShoppingBagButton count={totalItems} tone="dark" onOpen={() => setIsCartOpen(true)} /><button type="button" onClick={() => setIsMenuOpen(true)} aria-label="Open menu and search" aria-expanded={isMenuOpen} className={ICON_BTN}><MobileUtilityGlyph /></button></div></div>
+      <div className="flex h-[64px] items-center justify-between border-b border-white/10 bg-onyx px-4 text-white sm:px-6 lg:hidden">
+        <BrandSwitcher />
+        <div className="flex h-full items-center gap-4">
+          <button type="button" onClick={() => setIsSearchOpen(true)} aria-label="Search products" className="flex h-11 w-9 items-center justify-center text-white/90 transition-opacity hover:opacity-60">
+            <Search className="h-[19px] w-[19px]" strokeWidth={1.45} />
+          </button>
+          <ShoppingBagButton count={totalItems} tone="dark" onOpen={() => setIsCartOpen(true)} />
+          <button type="button" onClick={() => setIsMenuOpen(true)} aria-label="Open menu" aria-expanded={isMenuOpen} className="flex h-11 w-9 items-center justify-center text-white/90 transition-opacity hover:opacity-60">
+            <Menu className="h-[21px] w-[21px]" strokeWidth={1.35} />
+          </button>
+        </div>
+      </div>
     </header>
     <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} onSearch={() => setIsSearchOpen(true)} />
