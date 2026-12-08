@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDAS — Cart & Checkout (Desktop)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="midas.css">
+<script src="midas.js"></script>
+<script>mountChrome();</script>
+</head>
+<body>
+
+<div class="pkg-top"><div class="pkg-top-inner">
+  <span class="pkg-crumb">Storefront · Bag → Checkout → Confirmation</span>
+  <div class="pkg-nav-links">
+    <a href="index.html">Cover</a><a href="storefront-home.html">Home</a>
+    <a href="storefront-product.html">PDP</a><a href="storefront-account.html">Account</a><a href="storefront-mobile.html">Mobile</a>
+  </div>
+</div></div>
+
+<div id="midas-header"></div>
+
+<!-- ══════════ 1 · SHOPPING BAG ══════════ -->
+<div class="container cart-layout">
+  <div>
+    <div class="section-head" style="margin-bottom:8px"><div><span class="text-label eyebrow" style="color:var(--gold-600)">Step 1</span><h2>Your bag</h2></div>
+      <a class="link-rule small" href="#" style="font-weight:600">Continue shopping</a></div>
+    <div class="cart-table">
+      <div class="cart-row">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?q=80&w=300&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></div>
+        <div class="info">
+          <h3>Structured Leather Tote</h3>
+          <div class="meta"><span>Marchesa Blu · Tan · One size</span><span>SKU MB-1042-TAN · In stock, ships from New Jersey</span></div>
+        </div>
+        <div class="right">
+          <div class="qty-stepper"><button>−</button><span class="qty">1</span><button>+</button></div>
+          <b>$248.00</b> <del class="muted small">$310.00</del>
+          <button class="remove">Remove</button>
+        </div>
+      </div>
+      <div class="cart-row">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1595475207225-428b62bda831?q=80&w=300&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></div>
+        <div class="info">
+          <h3>HD Lace Frontal Wig — Body Wave 20″</h3>
+          <div class="meta"><span>Luxe Mane · 1B natural black · HD lace · 180% density</span><span>SKU LM-8820-1B · Quality-checked before dispatch</span></div>
+        </div>
+        <div class="right">
+          <div class="qty-stepper"><button>−</button><span class="qty">1</span><button>+</button></div>
+          <b>$289.00</b> <del class="muted small">$350.00</del>
+          <button class="remove">Remove</button>
+        </div>
+      </div>
+      <div class="cart-row">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=300&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></div>
+        <div class="info">
+          <h3>Ambre Nuit Eau de Parfum 50ml</h3>
+          <div class="meta"><span>Maison Sillages · One size</span><span>SKU MS-AN50 · Ships from London hub</span></div>
+        </div>
+        <div class="right">
+          <div class="qty-stepper"><button>−</button><span class="qty">1</span><button>+</button></div>
+          <b>$124.00</b>
+          <button class="remove">Remove</button>
+        </div>
+      </div>
+    </div>
+    <div class="pkg-note mt-6" style="margin-top:24px">Bag drawer (mini version) is specified in <a href="components.html">components 2.4</a>. Quantity changes animate the total; remove shows an undo toast for 7s.</div>
+  </div>
+  <aside class="summary-panel">
+    <h3>Order summary</h3>
+    <div class="sum-row"><span>Subtotal (3 items)</span><span>$661.00</span></div>
+    <div class="sum-row"><span>Autumn Event savings</span><span style="color:var(--success-600)">−$123.00</span></div>
+    <div class="sum-row"><span>Estimated shipping</span><span>$9.90</span></div>
+    <div class="sum-row"><span>Estimated tax</span><span class="note">Calculated at payment</span></div>
+    <div class="coupon-row">
+      <input class="input" placeholder="Discount code" value="MIDAS40">
+      <button class="btn btn--outline btn--sm" style="height:44px">Apply</button>
+    </div>
+    <div class="promo-note">✓ MIDAS40 applied — 20% off Autumn Event items</div>
+    <div class="sum-row total"><span>Total</span><span>$547.90</span></div>
+    <a class="btn btn--primary btn--block btn--lg" href="#">Proceed to checkout</a>
+    <span class="secure-note">🔒 Encrypted checkout · Visa · Mastercard · Amex · PayPal · Apple Pay · Klarna</span>
+  </aside>
+</div>
+
+<div style="border-top:1px solid var(--line-100)"></div>
+
+<!-- ══════════ 2 · CHECKOUT — INTERNATIONAL ══════════ -->
+<div class="container checkout-layout">
+  <div>
+    <div class="checkout-steps">
+      <div class="checkout-step is-done"><span class="n">✓</span> Bag</div>
+      <div class="checkout-step is-current"><span class="n">2</span> Delivery</div>
+      <div class="checkout-step"><span class="n">3</span> Payment</div>
+      <div class="checkout-step"><span class="n">4</span> Review</div>
+    </div>
+
+    <!-- Country-aware address -->
+    <div class="fieldset-block">
+      <h3><span class="step-n">2</span> Delivery address</h3>
+      <div class="form-grid">
+        <div class="field span-2">
+          <label>Country / Region</label>
+          <select class="select"><option>🇺🇸 United States</option><option>🇬🇧 United Kingdom</option><option>🇩🇪 Germany</option><option>🇫🇷 France</option><option>🇳🇬 Nigeria</option><option>🇦🇺 Australia — +35 more</option></select>
+        </div>
+        <div class="field"><label>First name</label><input class="input" value="Amelia"></div>
+        <div class="field"><label>Last name</label><input class="input" value="Hart"></div>
+        <div class="field span-2"><label>Street address</label><input class="input" value="482 Mercer Street, Floor 3"></div>
+        <div class="field span-2"><label>Apartment, suite, unit <em class="muted" style="font-style:normal">(optional)</em></label><input class="input" placeholder="Apt 12B"></div>
+        <div class="field"><label>City</label><input class="input" value="New York"></div>
+        <div class="field">
+          <label>State / Province / Region</label>
+          <select class="select"><option>NY — New York</option><option>CA — California</option><option>NJ — New Jersey</option><option>…</option></select>
+        </div>
+        <div class="field"><label>ZIP / Postal code</label><input class="input" value="10012"></div>
+        <div class="field">
+          <label>Phone <em class="muted" style="font-style:normal">(for delivery updates)</em></label>
+          <div style="display:flex;gap:8px">
+            <select class="select" style="width:110px"><option>+1 🇺🇸</option><option>+44 🇬🇧</option><option>+49 🇩🇪</option><option>+234 🇳🇬</option></select>
+            <input class="input" value="(212) 555-0148" style="flex:1">
+          </div>
+        </div>
+        <div class="field span-2"><label>Email</label><input class="input" type="email" value="amelia@example.com"></div>
+      </div>
+      <div class="pkg-note mt-4" style="margin-top:16px">
+        <b>Adaptive address formats.</b> Selecting 🇬🇧 United Kingdom swaps State→County, ZIP→Postcode (e.g. "SW1A 1AA"), phone code +44, and shows "House name (optional)". 🇩🇪 adds Hausnummer to the street field and drops the state entirely. Formats are data-driven per country — the design never assumes one structure.
+      </div>
+    </div>
+
+    <!-- Delivery methods -->
+    <div class="fieldset-block">
+      <h3><span class="step-n">2b</span> Delivery method</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <label class="radio-card is-selected"><input type="radio" checked>
+          <span class="rc-body"><span class="rc-title">Express — tracked &amp; insured <span class="rc-price">$9.90</span></span>
+          <span class="rc-sub">2–4 business days to United States · duties prepaid · signature on delivery</span></span>
+        </label>
+        <label class="radio-card"><input type="radio">
+          <span class="rc-body"><span class="rc-title">Standard <span class="rc-price">Free over $150</span></span>
+          <span class="rc-sub">5–8 business days · tracked</span></span>
+        </label>
+        <label class="radio-card"><input type="radio">
+          <span class="rc-body"><span class="rc-title">Premium — white glove <span class="rc-price">$24.90</span></span>
+          <span class="rc-sub">2–3 days, AM/PM window, hair products colour-checked at hub</span></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Payment -->
+    <div class="fieldset-block">
+      <h3><span class="step-n">3</span> Payment</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <label class="radio-card is-selected"><input type="radio" checked>
+          <span class="rc-body"><span class="rc-title">💳 Card <span class="card-brand-tag">VISA MASTERCARD AMEX</span></span>
+          <span class="rc-sub">Tokenized — card details are encrypted in your browser and never touch our servers raw.</span></span>
+        </label>
+        <div class="card-fields" style="margin-left:44px">
+          <div class="field"><label>Card number</label><input class="input" value="4242 4242 4242 4242" inputmode="numeric"></div>
+          <div class="field"><label>Expiry</label><input class="input" value="08 / 28"></div>
+          <div class="field"><label>Security code</label><input class="input" value="•••" inputmode="numeric"></div>
+          <div class="field" style="justify-content:flex-end"><label>&nbsp;</label><button class="btn btn--outline btn--sm" style="height:44px">Use new card</button></div>
+        </div>
+        <label class="radio-card"><input type="radio">
+          <span class="rc-body"><span class="rc-title"> Apple Pay / Google Pay — instant</span>
+          <span class="rc-sub">Confirm with your device; no card entry.</span></span>
+        </label>
+        <label class="radio-card"><input type="radio">
+          <span class="rc-body"><span class="rc-title">PayPal</span>
+          <span class="rc-sub">Redirects to PayPal, returns on completion.</span></span>
+        </label>
+        <label class="radio-card"><input type="radio">
+          <span class="rc-body"><span class="rc-title">Klarna — 4 interest-free payments <span class="rc-price">$136.98 ×4</span></span>
+          <span class="rc-sub">Soft credit check; instant decision.</span></span>
+        </label>
+      </div>
+      <p class="small muted mt-4" style="margin-top:16px">🔒 PCI DSS compliant. We store only the last 4 digits and card brand; the full number is vaulted in the encrypted token store — mirroring the existing card-vault architecture (AES-256-GCM, no raw PAN/CVV at rest).</p>
+    </div>
+
+    <button class="btn btn--primary btn--lg" style="width:100%">Pay $547.90 securely</button>
+    <p class="small muted" style="text-align:center;margin-top:12px">By ordering you agree to the Midas <a class="link-rule" href="#">terms</a> and <a class="link-rule" href="#">returns policy</a>.</p>
+  </div>
+
+  <aside class="summary-panel">
+    <h3>Order summary</h3>
+    <div class="cart-row" style="grid-template-columns:64px 1fr auto;padding:12px 0">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?q=80&w=200&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></div>
+      <div class="info"><h3 style="font-size:13px">Structured Leather Tote</h3><div class="meta"><span>Tan · ×1</span></div></div><b class="small">$248</b>
+    </div>
+    <div class="cart-row" style="grid-template-columns:64px 1fr auto;padding:12px 0">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1595475207225-428b62bda831?q=80&w=200&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></div>
+      <div class="info"><h3 style="font-size:13px">HD Lace Frontal Wig 20″</h3><div class="meta"><span>1B · ×1</span></div></div><b class="small">$289</b>
+    </div>
+    <div class="cart-row" style="grid-template-columns:64px 1fr auto;padding:12px 0">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=200&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></div>
+      <div class="info"><h3 style="font-size:13px">Ambre Nuit 50ml</h3><div class="meta"><span>×1</span></div></div><b class="small">$124</b>
+    </div>
+    <div class="sum-row"><span>Subtotal</span><span>$661.00</span></div>
+    <div class="sum-row"><span>MIDAS40 (20%)</span><span style="color:var(--success-600)">−$132.20</span></div>
+    <div class="sum-row"><span>Express to 🇺🇸</span><span>$9.90</span></div>
+    <div class="sum-row"><span>Estimated tax (NY)</span><span>$9.20</span></div>
+    <div class="sum-row total"><span>Total</span><span>$547.90</span></div>
+    <span class="secure-note">🛡️ Midas guarantee — authentic products, 30-day returns, 24/7 support</span>
+  </aside>
+</div>
+
+<!-- ══════════ 3 · CONFIRMATION ══════════ -->
+<div style="border-top:1px solid var(--line-100)"></div>
+<div class="container confirmation">
+  <div class="big-check">✓</div>
+  <span class="text-label" style="color:var(--gold-600)">Order confirmed</span>
+  <h1 class="font-display" style="font-size:var(--text-display-2);font-weight:500;margin-top:14px">Thank you, Amelia</h1>
+  <p class="muted" style="margin-top:12px;max-width:52ch;margin-inline:auto">Order <b>MID-78241</b> is confirmed. A receipt is on its way to <b>amelia@example.com</b>.<br>Estimated delivery to New York, NY: <b>Nov 12–14</b>.</p>
+  <div class="flex gap-4 center" style="justify-content:center;margin-top:28px;flex-wrap:wrap">
+    <a class="btn btn--primary" href="#">Track order</a>
+    <a class="btn btn--outline" href="#">Continue shopping</a>
+  </div>
+
+  <!-- Fulfilment pipeline (mirrors admin workflow) -->
+  <div class="order-status-track">
+    <div class="track-step is-done"><div class="rail"><div class="node">✓</div><div class="line"></div></div>
+      <div class="t-body"><h4>Order placed</h4><p>Payment captured · tokenized card •••• 4242</p><span class="t-when">Nov 8, 14:22 UTC</span></div></div>
+    <div class="track-step is-done"><div class="rail"><div class="node">✓</div><div class="line"></div></div>
+      <div class="t-body"><h4>Payment confirmed</h4><p>Funds verified; stock reserved</p><span class="t-when">Nov 8, 14:23 UTC</span></div></div>
+    <div class="track-step is-current"><div class="rail"><div class="node">2</div><div class="line"></div></div>
+      <div class="t-body"><h4>Sourcing &amp; quality check</h4><p>Wig colour-matched and 9-point checked at our New Jersey hub</p><span class="t-when">In progress — typically 1–2 days</span></div></div>
+    <div class="track-step"><div class="rail"><div class="node">3</div><div class="line"></div></div>
+      <div class="t-body"><h4>Shipped</h4><p>Tracked express · signature on delivery</p></div></div>
+    <div class="track-step"><div class="rail"><div class="node">4</div></div>
+      <div class="t-body"><h4>Delivered</h4><p>Est. Nov 12–14</p></div></div>
+  </div>
+</div>
+
+<!-- ══════════ SPEC NOTES ══════════ -->
+<div class="container" style="padding-block:48px 96px">
+  <div class="pkg-note">
+    <b>Checkout — interaction spec.</b> Steps validate per field on blur; errors shake (380ms) and pin a summary banner. Country changes morph the address grid (fields fade/slide 250ms, format + placeholders update). Delivery methods refresh the summary total with a counting animation. Payment card inputs auto-format (4-4-4-4) and mask CVV; "Pay" locks with shimmer and routes to confirmation on success — errors inline, never modal. Review step shows a full-line-items read-back before the final pay button. Confirmation + tracking states map 1:1 to the OrderStatus enum in the existing Prisma schema (PENDING_PAYMENT → CONFIRMED → PROCESSING → SHIPPED → DELIVERED).
+  </div>
+</div>
+
+<div id="midas-footer"></div>
+</body>
+</html>

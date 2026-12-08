@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDAS — Product Listing (Desktop)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="midas.css">
+<script src="midas.js"></script>
+<script>mountChrome();</script>
+</head>
+<body>
+
+<div class="pkg-top"><div class="pkg-top-inner">
+  <span class="pkg-crumb">Storefront · Listing (1440 frame)</span>
+  <div class="pkg-nav-links">
+    <a href="index.html">Cover</a><a href="storefront-home.html">Home</a>
+    <a href="storefront-product.html">PDP</a><a href="storefront-checkout.html">Checkout</a><a href="storefront-mobile.html">Mobile</a>
+  </div>
+</div></div>
+
+<div id="midas-header"></div>
+
+<!-- ══════════ PLP 1 — HAIR DEPARTMENT (specialised attributes) ══════════ -->
+<div class="container plp-head">
+  <nav class="breadcrumb"><a href="#">Home</a><span>/</span><a href="#">Hair</a><span>/</span><span>Wigs &amp; Hair</span></nav>
+  <div class="plp-title-row">
+    <div>
+      <h1 class="plp-title">Wigs &amp; Hair</h1>
+      <p class="plp-count">412 products · 38 new this week · updated 2 hours ago by our catalogue sync</p>
+    </div>
+    <div class="chip-row">
+      <span class="chip is-active">All wigs</span><span class="chip">Lace front</span><span class="chip">360 lace</span>
+      <span class="chip">Glueless</span><span class="chip">Closure sets</span>
+    </div>
+  </div>
+  <div class="plp-banner">
+    <img src="https://images.unsplash.com/photo-1595475207225-428b62bda831?q=80&w=1400&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+    <div class="shade"></div>
+    <div class="content">
+      <span class="text-label" style="color:var(--gold-300);display:block;margin-bottom:8px">The Hair Bar</span>
+      <h2>HD Lace Season — every wig colour-matched &amp; quality-checked</h2>
+      <p class="small" style="margin-top:10px;color:rgba(255,255,255,.8)">Bundles &amp; closures: buy 3, save 15% automatically at checkout.</p>
+    </div>
+  </div>
+</div>
+
+<div class="container plp-layout">
+  <!-- FILTERS — hair specialised -->
+  <aside class="filters">
+    <div class="filter-group" open>
+      <summary>Texture</summary>
+      <div class="filter-body">
+        <label class="checkbox-row"><input type="checkbox" checked><span>Straight <em class="muted" style="font-style:normal">(96)</em></span></label>
+        <label class="checkbox-row"><input type="checkbox" checked><span>Body wave <em class="muted" style="font-style:normal">(118)</em></span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>Deep wave <em class="muted" style="font-style:normal">(74)</em></span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>Kinky curly <em class="muted" style="font-style:normal">(61)</em></span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>Yaki <em class="muted" style="font-style:normal">(38)</em></span></label>
+      </div>
+    </div>
+    <div class="filter-group" open>
+      <summary>Length</summary>
+      <div class="filter-body"><div class="chip-row">
+        <span class="chip">10″</span><span class="chip">12″</span><span class="chip">14″</span>
+        <span class="chip is-active">20″</span><span class="chip">24″</span><span class="chip">28″</span><span class="chip">32″+</span>
+      </div></div>
+    </div>
+    <div class="filter-group" open>
+      <summary>Lace type</summary>
+      <div class="filter-body">
+        <label class="checkbox-row"><input type="checkbox" checked><span>HD lace</span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>Transparent</span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>Swiss lace</span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>No lace (u-part)</span></label>
+      </div>
+    </div>
+    <div class="filter-group">
+      <summary>Density</summary>
+      <div class="filter-body"><div class="chip-row">
+        <span class="chip">150%</span><span class="chip is-active">180%</span><span class="chip">200%</span><span class="chip">250%</span>
+      </div></div>
+    </div>
+    <div class="filter-group">
+      <summary>Colour</summary>
+      <div class="filter-body"><div class="flex" style="gap:8px;flex-wrap:wrap">
+        <span class="swatch is-active" style="background:#0d0a09" title="1B natural black"></span>
+        <span class="swatch" style="background:#3a2a1c" title="2 dark brown"></span>
+        <span class="swatch" style="background:#6f512e" title="4 chestnut"></span>
+        <span class="swatch" style="background:#c8a86b" title="613 blonde"></span>
+        <span class="swatch" style="background:#9c4a2e" title="99J burgundy"></span>
+      </div></div>
+    </div>
+    <div class="filter-group">
+      <summary>Material</summary>
+      <div class="filter-body">
+        <label class="checkbox-row"><input type="checkbox" checked><span>100% human hair</span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>Virgin hair</span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>Raw hair</span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>HD synthetic blend</span></label>
+      </div>
+    </div>
+    <div class="filter-group">
+      <summary>Bundle count</summary>
+      <div class="filter-body"><div class="chip-row">
+        <span class="chip">Single</span><span class="chip is-active">3 bundles</span><span class="chip">4 bundles</span><span class="chip">Bundle + closure</span>
+      </div></div>
+    </div>
+    <div class="filter-group">
+      <summary>Price</summary>
+      <div class="filter-body"><div class="filter-price">
+        <input class="input" placeholder="Min" value="$120"><span class="muted">–</span><input class="input" placeholder="Max" value="$350">
+      </div></div>
+    </div>
+    <div class="filter-group">
+      <summary>Availability &amp; rating</summary>
+      <div class="filter-body">
+        <label class="checkbox-row"><input type="checkbox" checked><span>In stock only</span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>4★ &amp; above</span></label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RESULTS -->
+  <div>
+    <div class="plp-toolbar">
+      <span class="result-meta"><b>64 of 412</b> products</span>
+      <div class="flex gap-3">
+        <select class="sort-select"><option>Sort: Recommended</option><option>Newest</option><option>Price ↑</option><option>Price ↓</option><option>Top rated</option></select>
+      </div>
+    </div>
+    <div class="active-chips">
+      <span class="active-chip">Texture: Straight ✕</span>
+      <span class="active-chip">Texture: Body wave ✕</span>
+      <span class="active-chip">Lace: HD ✕</span>
+      <span class="active-chip">Length: 20″ ✕</span>
+      <span class="active-chip">In stock ✕</span>
+      <a class="small link-rule" href="#" style="align-self:center;font-weight:600">Clear all</a>
+    </div>
+    <script>document.write(productGrid(["wig1","wig2","closure","bundles","wig1","bundles","wig2","closure"], "grid-products"))</script>
+
+    <div class="skeleton-grid mt-8" style="margin-top:48px">
+      <div><div class="skeleton skeleton--card"></div><div class="skeleton skeleton--line" style="width:65%"></div><div class="skeleton skeleton--line" style="width:40%"></div></div>
+      <div><div class="skeleton skeleton--card"></div><div class="skeleton skeleton--line" style="width:65%"></div><div class="skeleton skeleton--line" style="width:40%"></div></div>
+      <div><div class="skeleton skeleton--card"></div><div class="skeleton skeleton--line" style="width:65%"></div><div class="skeleton skeleton--line" style="width:40%"></div></div>
+      <div><div class="skeleton skeleton--card"></div><div class="skeleton skeleton--line" style="width:65%"></div><div class="skeleton skeleton--line" style="width:40%"></div></div>
+    </div>
+    <div class="load-more">
+      <button class="btn btn--outline">Load 64 more</button>
+      <p class="small muted mt-4">Progressive loading on scroll (16-up batches) — pagination available via sort menu on low-bandwidth connections.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PLP 2 — WOMEN'S FASHION (standard filters) ══════════ -->
+<div style="border-top:1px solid var(--line-100)"></div>
+<div class="container plp-head">
+  <nav class="breadcrumb"><a href="#">Home</a><span>/</span><a href="#">Women</a><span>/</span><span>All clothing</span></nav>
+  <div class="plp-title-row">
+    <div>
+      <h1 class="plp-title">Women's Fashion</h1>
+      <p class="plp-count">1,846 products · standard department filters shown below</p>
+    </div>
+  </div>
+</div>
+<div class="container plp-layout">
+  <aside class="filters">
+    <div class="filter-group" open><summary>Category</summary>
+      <div class="filter-body">
+        <label class="checkbox-row"><input type="checkbox"><span>View all</span></label>
+        <label class="checkbox-row"><input type="checkbox" checked><span>Dresses</span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>Coats &amp; jackets</span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>Knitwear</span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>Denim</span></label>
+      </div>
+    </div>
+    <div class="filter-group" open><summary>Size — clothing</summary>
+      <div class="filter-body"><div class="size-row">
+        <button class="size-btn">XS</button><button class="size-btn is-active">S</button>
+        <button class="size-btn">M</button><button class="size-btn is-out">L</button><button class="size-btn">XL</button>
+      </div></div>
+    </div>
+    <div class="filter-group"><summary>Colour</summary>
+      <div class="filter-body"><div class="flex" style="gap:8px;flex-wrap:wrap">
+        <span class="swatch is-active" style="background:#1b1b1f"></span><span class="swatch" style="background:#7a4a3a"></span>
+        <span class="swatch" style="background:#d9c7a7"></span><span class="swatch" style="background:#f2f0ec"></span>
+        <span class="swatch" style="background:#5c6b7a"></span><span class="swatch" style="background:#3f4a3a"></span>
+      </div></div>
+    </div>
+    <div class="filter-group"><summary>Price</summary>
+      <div class="filter-body"><div class="filter-price">
+        <input class="input" placeholder="Min" value="$60"><span class="muted">–</span><input class="input" placeholder="Max" value="$400">
+      </div></div>
+    </div>
+    <div class="filter-group"><summary>Brand</summary>
+      <div class="filter-body">
+        <label class="checkbox-row"><input type="checkbox" checked><span>Maison Aurelle</span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>Atelier Nord</span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>Casa Milano</span></label>
+      </div>
+    </div>
+    <div class="filter-group"><summary>Rating &amp; availability</summary>
+      <div class="filter-body">
+        <label class="checkbox-row"><input type="checkbox" checked><span>In stock only</span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>On sale</span></label>
+        <label class="checkbox-row"><input type="checkbox"><span>New arrivals</span></label>
+      </div>
+    </div>
+  </aside>
+  <div>
+    <div class="plp-toolbar">
+      <span class="result-meta"><b>32 of 1,846</b> products</span>
+      <select class="sort-select"><option>Sort: Recommended</option><option>Newest</option><option>Price ↑</option><option>Price ↓</option></select>
+    </div>
+    <script>document.write(productGrid(["trendDress","coat","menJacket","menTee","trendDress","coat"], "grid-products", {}))</script>
+    <div class="load-more">
+      <nav class="flex center between" style="max-width:420px;margin:0 auto;align-items:center">
+        <button class="btn btn--ghost btn--sm">←</button>
+        <span class="size-btn is-active" style="border:0">1</span>
+        <span class="size-btn" style="border:0">2</span>
+        <span class="size-btn" style="border:0">3</span>
+        <span class="muted">…</span>
+        <span class="size-btn" style="border:0">29</span>
+        <button class="btn btn--ghost btn--sm">→</button>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SPEC NOTES ══════════ -->
+<div class="container" style="padding-block:48px 96px">
+  <div class="pkg-note">
+    <b>Listing — interaction spec.</b> Filters update the grid instantly (optimistic) with a 250ms grid crossfade; server facets refresh counts. Active chips remove filters with an "unstick" animation. Sort changes trigger a skeleton pass (≤300ms). Hair PLPs add Texture/Length/Lace/Density/Colour/Material/Bundle-count facets — these map to the hair attribute block defined for PDPs. Mobile replaces the sidebar with a bottom sheet (see Mobile page). "Load more" appends in 16-product batches with fade-up; URL deep-links every filter state.
+  </div>
+</div>
+
+<div id="midas-footer"></div>
+</body>
+</html>

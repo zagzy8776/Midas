@@ -1,0 +1,596 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  name          String
+  description   String?
+  price         Decimal   @db.Decimal(10, 2)
+  compareAtPrice Decimal? @db.Decimal(10, 2)
+  currency      String    @default("EUR")
+  category      String    @default("Bags")
+  subcategory   String?
+  gender        String    @default("Unisex")
+  collection    String?
+  images        String[]
+  sku           String?
+  inventory     Int       @default(0)
+  isNew         Boolean   @default(false)
+  isFeatured    Boolean   @default(false)
+  status        String    @default("ACTIVE")
+  brand         String    @default("Coach")
+  sourceUrl     String?
+  sourceHash    String?   @unique
+  gtin          String?
+  lastSyncedAt  DateTime?
+  agentId       String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Warden (bot 7) — catalog truth + price guard
+  lastStockCheck  DateTime?
+  stockCheckFails Int       @default(0)
+  marketPrice     Decimal?  @db.Decimal(10, 2)
+  marketPriceAt   DateTime?
+
+  // Amplifier (bot 8) — social proof
+  ratingAvg       Decimal?  @db.Decimal(3, 2)
+  ratingCount     Int       @default(0)
+
+  orderItems    OrderItem[]
+  badges        ProductBadge[]
+  priceCampaigns ProductPriceCampaign[]
+  priceSnapshots PriceSnapshot[]
+  priceHistory  PriceHistory[]
+  stockChecks   StockCheck[]
+  reviews       Review[]
+  pins          PinterestPin[]
+
+  @@index([sku])
+  @@index([status])
+  @@index([sourceUrl])
+}
+
+model Campaign {
+  id           String   @id @default(cuid())
+  title        String
+  subtitle     String?
+  image        String
+  link         String   @default("#")
+  isFeatured   Boolean  @default(false)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model NewsletterSubscription {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  consent   Boolean  @default(false)
+  source    String   @default("footer")
+  createdAt DateTime @default(now())
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String?
+  message   String
+  createdAt DateTime @default(now())
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CARD
+  BITCOIN
+  ZELLE
+  CHIME
+  CASHAPP
+  GIFT_CARD
+  // Legacy value still present in the database enum. No code path writes it,
+  // but dropping it from the Postgres enum would fail the migration outright
+  // if any historical Order row still carries it — so it stays declared here.
+  APPLE_PAY
+}
+
+enum GiftCardStatus {
+  SUBMITTED
+  VERIFIED
+  REJECTED
+}
+
+model GiftCardSubmission {
+  id            String         @id @default(cuid())
+  orderId       String
+  brand         String
+  codeEncrypted String
+  codeLast4     String
+  pinEncrypted  String?
+  claimedValue  Decimal?       @db.Decimal(10, 2)
+  status        GiftCardStatus @default(SUBMITTED)
+  reviewNotes   String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  order         Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+}
+
+model OrderMessage {
+  id             String       @id @default(cuid())
+  orderId        String
+  senderRole     SenderRole   @default(CUSTOMER)
+  body           String
+  readByAdmin    Boolean      @default(false)
+  readByCustomer Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  order Order @relation("OrderOrderMessages", fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([createdAt])
+}
+
+enum SenderRole {
+  CUSTOMER
+  ADMIN
+}
+
+model Order {
+  id                 String               @id @default(cuid())
+  number             String               @unique
+  customerName       String
+  email              String
+  phone              String?
+  address            String
+  city               String
+  postalCode         String
+  country            String
+  itemsTotal         Decimal              @db.Decimal(10, 2)
+  shippingCost       Decimal              @default(0) @db.Decimal(10, 2)
+  taxTotal           Decimal              @default(0) @db.Decimal(10, 2)
+  total              Decimal              @db.Decimal(10, 2)
+  currency           String               @default("EUR")
+  status             OrderStatus          @default(PENDING_PAYMENT)
+  paymentMethod      PaymentMethod
+  notes              String?
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  paymentImage       String?
+  paymentNote        String?
+  customerPaidAt     DateTime?
+  // On-site card capture (no hosted provider): non-sensitive summary in plain
+  // columns, PAN + CVC only in `cardCipher` (AES-256-GCM, see lib/payments/card-vault).
+  cardBrand          String?
+  cardLast4          String?
+  cardHolder         String?
+  cardExpiry         String?
+  cardCipher         String?
+  giftCardSubmission GiftCardSubmission[]
+  items              OrderItem[]
+  orderMessages     OrderMessage[] @relation("OrderOrderMessages")
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  productId String?
+  name      String
+  sku       String?
+  price     Decimal @db.Decimal(10, 2)
+  currency  String  @default("EUR")
+  quantity  Int
+  image     String?
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id])
+}
+
+model ProductBadge {
+  id        String     @id @default(cuid())
+  productId String
+  type      BadgeType
+  source    String
+  createdAt DateTime   @default(now())
+  expiresAt DateTime?
+
+  product   Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, type])
+}
+
+model PriceCampaign {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  discountPct Int
+  startDate   DateTime
+  endDate     DateTime
+  isActive    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  products    ProductPriceCampaign[]
+}
+
+model ProductPriceCampaign {
+  id             String       @id @default(cuid())
+  campaignId     String
+  productId      String
+  originalPrice  Decimal      @db.Decimal(10, 2)
+  salePrice      Decimal      @db.Decimal(10, 2)
+  compareAtPrice Decimal      @db.Decimal(10, 2)
+
+  campaign       PriceCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  product        Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, productId])
+}
+
+enum BotType {
+  CATALOG
+  MERCHANDISING
+  PRICING
+  ORDER_OPS
+  SUPPORT
+  PARITY
+  IMPORT
+  FULFILMENT
+  MARGIN
+}
+
+enum BotRunStatus {
+  QUEUED
+  RUNNING
+  SUCCEEDED
+  FAILED
+  NEEDS_REVIEW
+  CANCELLED
+}
+
+enum BadgeType {
+  SOLD_OUT
+  ALMOST_GONE
+  TOP_RATED
+  NEW_ARRIVAL
+  BESTSELLER
+  SALE
+}
+
+model BotRun {
+  id        String       @id @default(cuid())
+  type      BotType
+  status    BotRunStatus @default(QUEUED)
+  trigger   String
+  summary   String?
+  details   Json?
+  startedAt DateTime?
+  finishedAt DateTime?
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+
+model BotSetting {
+  id        String   @id @default(cuid())
+  type      BotType  @unique
+  enabled   Boolean  @default(true)
+  schedule  String?
+  config    Json?
+  lastRunAt DateTime?
+  nextRunAt DateTime?
+  updatedAt DateTime @updatedAt
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Agent layer — the 6 robots. See BOTS_6_ROBOTS_PLAN.md.
+//
+// Publish gate: `Product.status` stays a String on purpose. "ACTIVE" is the
+// canonical live status (6 existing queries read it); "DRAFT" is the staging
+// status every writer bot emits; "LIVE" is accepted as an alias.
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum QueueStatus {
+  PENDING
+  RUNNING
+  DONE
+  FAILED
+  SKIPPED
+}
+
+enum PageType {
+  PRODUCT
+  COLLECTION
+  PRICE_BAND
+  COMPARE
+  GUIDE
+}
+
+/// Producer → consumer queue. Scout fills it, Writer drains it.
+model ScrapeQueue {
+  id        String      @id @default(cuid())
+  sourceUrl String      @unique
+  status    QueueStatus @default(PENDING)
+  payload   Json?
+  error     String?
+  attempts  Int         @default(0)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([status, createdAt])
+}
+
+/// One row per bot execution. This is what /admin/agents reads.
+model AgentRun {
+  id         String    @id @default(cuid())
+  bot        String
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+  created    Int       @default(0)
+  updated    Int       @default(0)
+  skipped    Int       @default(0)
+  errors     Int       @default(0)
+  notes      String?
+
+  @@index([bot, startedAt])
+}
+
+/// Query → page intent. Radar output, PSEO input.
+model KeywordTarget {
+  id         String   @id @default(cuid())
+  phrase     String   @unique
+  locale     String   @default("en-US")
+  volume     Int?
+  difficulty Int?
+  pageSlug   String?
+  createdAt  DateTime @default(now())
+
+  @@index([locale])
+}
+
+/// A programmatically generated, indexable page.
+model LandingPage {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  type      PageType
+  title     String
+  metaTitle String
+  metaDesc  String
+  intro     String?
+  blocks    Json
+  status    String   @default("DRAFT")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([type])
+}
+
+/// Price history. Feeds price-drop alerts and the ±40% sanity gate.
+model PriceSnapshot {
+  id        String   @id @default(cuid())
+  productId String
+  price     Decimal  @db.Decimal(10, 2)
+  at        DateTime @default(now())
+
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, at])
+}
+
+/// "Tell me if it drops below X."
+model PriceWatch {
+  id        String   @id @default(cuid())
+  productId String
+  email     String
+  threshold Decimal  @db.Decimal(10, 2)
+  notified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([productId])
+  @@index([notified])
+}
+
+/// Captured cart. The client cart lives in localStorage, so the server only
+/// learns about it when an email is captured — this is the recovery hook.
+model CartLead {
+  id        String   @id @default(cuid())
+  email     String
+  items     Json
+  stage     Int      @default(0)
+  recovered Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([recovered, stage, updatedAt])
+}
+
+/// Verified purchase review. `status` gates the aggregateRating JSON-LD — only
+/// `APPROVED` rows are public, so nothing sample-ish can claim a rating.
+model Review {
+  id          String    @id @default(cuid())
+  productId   String
+  /// Set when Amplifier (bot 8) opens a review from a delivered order.
+  orderId     String?
+  author      String
+  email       String?
+  rating      Int
+  title       String?
+  body        String
+  status      String    @default("PENDING") // PENDING | APPROVED | REJECTED
+  createdAt   DateTime  @default(now())
+  publishedAt DateTime?
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, status])
+  @@index([status, publishedAt])
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// BOT 7 — WARDEN (catalog truth + price guard)
+// ══════════════════════════════════════════════════════════════════════════════
+
+/// One re-check of a source URL — written every 4 hours per live product.
+model StockCheck {
+  id            String   @id @default(cuid())
+  productId     String
+  sourceUrl     String
+  /// HTTP status seen at the source: 200, 404, 410, 503…
+  status        Int
+  /// Page said "out of stock" / "sold out" even though it returned 200.
+  soldOutMarker Boolean  @default(false)
+  price         Decimal? @db.Decimal(10, 2)
+  /// Consecutive failures; 2+ flips the product to OUT_OF_STOCK.
+  failCount     Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([createdAt])
+}
+
+/// Price observed for a product, at the source or on the market.
+model PriceHistory {
+  id             String   @id @default(cuid())
+  productId      String
+  price          Decimal  @db.Decimal(10, 2)
+  sourcePrice    Decimal? @db.Decimal(10, 2)
+  /// Percentage difference from the recorded baseline.
+  driftPct       Decimal? @db.Decimal(5, 2)
+  /// Competitor median.
+  marketPrice    Decimal? @db.Decimal(10, 2)
+  marketPriceSrc String?
+  recordedAt     DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, recordedAt])
+}
+
+/// Operator-facing alert raised by a bot.
+model BotAlert {
+  id          String   @id @default(cuid())
+  /// STOCK_CHANGE | PRICE_DRIFT | IMAGE_BROKEN | MARKET_PRICE
+  type        String
+  productId   String?
+  severity    String   @default("WARN") // INFO | WARN | ERROR
+  title       String
+  body        String
+  readByAdmin Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([productId])
+  @@index([readByAdmin, createdAt])
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// BOT 8 — AMPLIFIER (social proof + visual distribution)
+// ══════════════════════════════════════════════════════════════════════════════
+
+/// A Pinterest pin queued or posted for one product image.
+model PinterestPin {
+  id             String    @id @default(cuid())
+  productId      String
+  /// Cloudinary transform URL, 1000×1500.
+  imageUrl       String
+  boardName      String
+  pinterestPinId String?
+  status         String    @default("DRAFT") // DRAFT | POSTED | FAILED
+  createdAt      DateTime  @default(now())
+  postedAt       DateTime?
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, boardName])
+  @@index([status])
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// WEB PUSH — Firebase Cloud Messaging
+//
+// FCM addressed web clients by "registration token" until the FID-based
+// registration landed: the browser calls `register()`, FCM hands back a Firebase
+// Installation ID through `onRegistered()`, and the Admin SDK sends to that id
+// with `fid`. There is no token column here on purpose — a token is the legacy
+// identifier, and storing one would mean writing an API the SDK now deprecates.
+// ══════════════════════════════════════════════════════════════════════════════
+
+/// One browser that has agreed to receive push notifications.
+///
+/// `fid` is unique because FCM can hand the same installation id back after a
+/// re-register: the row is then updated in place instead of duplicated. A
+/// visitor may enable push on several browsers, and several visitors may share
+/// one device — so neither `email` nor `userAgent` is unique.
+model PushInstallation {
+  id            String    @id @default(cuid())
+  /// Firebase Installation ID, delivered by `onRegistered()`.
+  fid           String    @unique
+  /// Reserved for a future account system. Null on every row today: this
+  /// storefront has no customer accounts, so identity is the order email below.
+  userId        String?
+  /// Order email the visitor linked this browser to (checkout / order tracker).
+  /// Null for an anonymous visitor who simply opted in to announcements.
+  email         String?
+  userAgent     String?
+  /// "desktop" | "mobile" | "tablet", sniffed server-side from the user agent.
+  platform      String?
+  locale        String?
+  timezone      String?
+  /// Announcement topics the visitor opted into: "orders", "drops", "editorial".
+  /// An empty array means "every announcement", matching the opt-in default.
+  topics        String[]  @default([])
+  enabled       Boolean   @default(true)
+  /// Bumped on every `register` call; a stale row is one nobody has seen in a
+  /// long time, which is the signal that a send should not be trusted blindly.
+  lastSeenAt    DateTime  @default(now())
+  /// Last delivery failure for this installation, if any.
+  lastError     String?
+  /// Consecutive send failures. FCM's INVALID_ARGUMENT/UNREGISTERED answers
+  /// disable the row instead of retrying a dead installation forever.
+  failureCount  Int       @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([email])
+  @@index([enabled, lastSeenAt])
+}
+
+/// One send, and what FCM actually said about it.
+///
+/// The admin console reads this instead of inventing statistics: `accepted` is
+/// the number of FIDs FCM took, never a claim that a human saw anything.
+model PushNotification {
+  id        String   @id @default(cuid())
+  /// ANNOUNCEMENT | TRANSACTIONAL | TEST
+  kind      String   @default("ANNOUNCEMENT")
+  title     String
+  body      String
+  url       String?
+  /// "all" | "email:<address>" | "fids:<count>"
+  audience  String
+  requested Int      @default(0)
+  accepted  Int      @default(0)
+  failed    Int      @default(0)
+  /// Per-FID outcomes, capped so one bad broadcast cannot bloat a row.
+  details   Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

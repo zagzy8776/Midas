@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDAS — Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="midas.css">
+<script src="midas.js"></script>
+<script>mountChrome();</script>
+</head>
+<body>
+
+<div class="pkg-top"><div class="pkg-top-inner">
+  <span class="pkg-crumb">Foundations</span>
+  <div class="pkg-nav-links">
+    <a href="index.html">Cover</a><a href="components.html">Components</a>
+    <a href="storefront-home.html">Storefront</a><a href="storefront-mobile.html">Mobile</a>
+    <a href="admin.html">Admin</a>
+  </div>
+</div></div>
+
+<div class="container" style="padding-block:64px">
+  <span class="text-label" style="color:var(--gold-600)">01 · Foundations</span>
+  <h1 class="font-display" style="font-size:var(--text-display-1);font-weight:500;margin-top:16px">Brand identity &amp; design tokens</h1>
+  <p class="muted" style="margin-top:12px;max-width:60ch">Every value below maps to a Figma variable collection (see FIGMA-SPEC.md). Names are final — implementation and Figma share them.</p>
+</div>
+
+<!-- BRAND -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><div><span class="text-label eyebrow" style="color:var(--gold-600)">1.1 Identity</span><h2>The Midas mark</h2></div></div>
+    <div class="spec-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="spec-card" style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+        <h4>Primary wordmark</h4>
+        <span class="wordmark"><span class="mark" style="font-size:2.6rem">MIDAS</span><span class="tag">Marketplace</span></span>
+        <p class="small muted">Playfair Display SemiBold · 0.34em tracking · optically centred. Sits on ivory; on dark surfaces the tag turns gold.</p>
+      </div>
+      <div class="spec-card" style="background:var(--ink-900);display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+        <h4 style="color:var(--paper)">On dark</h4>
+        <span class="wordmark"><span class="mark" style="font-size:2.6rem;color:var(--paper)">MIDAS</span><span class="tag" style="color:var(--gold-400)">Marketplace</span></span>
+        <p class="small" style="color:var(--ink-400)">Chrome, footer, admin sidebar, campaign bands.</p>
+      </div>
+      <div class="spec-card" style="background:linear-gradient(160deg,#1B1814,#2E2718);display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+        <h4 style="color:var(--paper)">Monogram tile</h4>
+        <div style="width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--gold-300),var(--gold-600));display:grid;place-items:center;font-family:var(--font-display);font-weight:600;font-size:1.7rem;color:#fff">M</div>
+        <p class="small" style="color:var(--ink-300)">Favicon, app icon, social avatar. Gold gradient on obsidian.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOR -->
+<section class="section section--canvas">
+  <div class="container">
+    <div class="section-head"><div><span class="text-label eyebrow" style="color:var(--gold-600)">1.2 Colour</span><h2>Warm ink, ivory paper, Midas gold</h2>
+      <p class="sub">Never pure black or white — the warmth is the brand. Gold is an accent, never a flood.</p></div></div>
+
+    <h5 class="text-label" style="color:var(--ink-500);margin-bottom:16px">Primitive · Ink</h5>
+    <div class="swatch-table">
+      <div class="swatch-cell"><div class="chip-view" style="background:#141210"></div><div class="sw-meta"><span class="sw-name">ink/900</span><code>#141210 · obsidian</code></div></div>
+      <div class="swatch-cell"><div class="chip-view" style="background:#211E1A"></div><div class="sw-meta"><span class="sw-name">ink/800</span><code>#211E1A</code></div></div>
+      <div class="swatch-cell"><div class="chip-view" style="background:#2E2A25"></div><div class="sw-meta"><span class="sw-name">ink/700</span><code>#2E2A25 · text</code></div></div>
+      <div class="swatch-cell"><div class="chip-view" style="background:#5C564E"></div><div class="sw-meta"><span class="sw-name">ink/500</span><code>#5C564E · text-soft</code></div></div>
+      <div class="swatch-cell"><div class="chip-view" style="background:#9C968C"></div><div class="sw-meta"><span class="sw-name">ink/300</span><code>#9C968C</code></div></div>
+      <div class="swatch-cell"><div class="chip-view" style="background:#E7E1D6;border-radius:4px"></div><div class="sw-meta"><span class="sw-name">line/100</span><code>#E7E1D6 · hairline</code></div></div>
+    </div>
+
+    <h5 class="text-label" style="color:var(--ink-500);margin:32px 0 16px">Primitive · Paper &amp; Canvas</h5>
+    <div class="swatch-table">
+      <div class="swatch-cell"><div class="chip-view" style="background:#FBFAF6;border-radius:4px"></div><div class="sw-meta"><span class="sw-name">paper</span><code>#FBFAF6 · surface</code></div></div>
+      <div class="swatch-cell"><div class="chip-view" style="background:#F5F2EB;border-radius:4px"></div><div class="sw-meta"><span class="sw-name">canvas</span><code>#F5F2EB · alt surface</code></div></div>
+      <div class="swatch-cell"><div class="chip-view" style="background:#EDE9DF;border-radius:4px"></div><div class="sw-meta"><span class="sw-name">canvas/deep</span><code>#EDE9DF</code></div></div>
+    </div>
+
+    <h5 class="text-label" style="color:var(--ink-500);margin:32px 0 16px">Primitive · Gold (accent family)</h5>
+    <div class="swatch-table">
+      <div class="swatch-cell"><div class="chip-view" style="background:#6F5626"></div><div class="sw-meta"><span class="sw-name">gold/700</span><code>#6F5626</code></div></div>
+      <div class="swatch-cell"><div class="chip-view" style="background:#8C6D32"></div><div class="sw-meta"><span class="sw-name">gold/600</span><code>#8C6D32 · accessible text</code></div></div>
+      <div class="swatch-cell"><div class="chip-view" style="background:#A8853E"></div><div class="sw-meta"><span class="sw-name">gold/500</span><code>#A8853E · primary accent</code></div></div>
+      <div class="swatch-cell"><div class="chip-view" style="background:#D9C08A"></div><div class="sw-meta"><span class="sw-name">gold/300</span><code>#D9C08A</code></div></div>
+      <div class="swatch-cell"><div class="chip-view" style="background:#F5EDDB;border-radius:4px"></div><div class="sw-meta"><span class="sw-name">gold/100</span><code>#F5EDDB · tint surface</code></div></div>
+    </div>
+
+    <h5 class="text-label" style="color:var(--ink-500);margin:32px 0 16px">Semantic · Support</h5>
+    <div class="swatch-table">
+      <div class="swatch-cell"><div class="chip-view" style="background:#A8292E"></div><div class="sw-meta"><span class="sw-name">sale</span><code>#A8292E · price + SALE</code></div></div>
+      <div class="swatch-cell"><div class="chip-view" style="background:#1F7A4D"></div><div class="sw-meta"><span class="sw-name">success</span><code>#1F7A4D · in stock</code></div></div>
+      <div class="swatch-cell"><div class="chip-view" style="background:#2D5DA8"></div><div class="sw-meta"><span class="sw-name">info</span><code>#2D5A4D→#2D5DA8</code></div></div>
+      <div class="swatch-cell"><div class="chip-view" style="background:#9A6B13"></div><div class="sw-meta"><span class="sw-name">warning</span><code>#9A6B13 · estimates</code></div></div>
+    </div>
+    <div class="pkg-note mt-6">Contrast: ink/700 on paper = 9.1:1 (AAA). gold/600 on paper = 4.8:1 (AA). paper on ink/900 = 15.8:1. Sale red reserved strictly for price urgency — never decoration.</div>
+  </div>
+</section>
+
+<!-- TYPOGRAPHY -->
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="text-label eyebrow" style="color:var(--gold-600)">1.3 Typography</span><h2>Editorial serif display, neutral UI sans</h2>
+      <p class="sub">Playfair Display carries emotion; Inter carries commerce. Substitutes: Georgia / Helvetica Neue when web fonts are unavailable — the repo's existing stacks already do this.</p></div></div>
+    <div class="type-row"><div class="t-meta">display/1 · Playfair 500<br>52 / 56 · -0.5%</div><div class="font-display" style="font-size:3.25rem;font-weight:500;line-height:1.08">The golden thread of style</div></div>
+    <div class="type-row"><div class="t-meta">display/2 · Playfair 500<br>38 / 43</div><div class="font-display" style="font-size:2.375rem;font-weight:500;line-height:1.12">The Hair Bar</div></div>
+    <div class="type-row"><div class="t-meta">title/1 · Playfair 500<br>28 / 33</div><div class="font-display" style="font-size:1.75rem;font-weight:500;line-height:1.18">Watches &amp; Jewellery</div></div>
+    <div class="type-row"><div class="t-meta">headline · Inter 600<br>17 / 25</div><div style="font-size:1.0625rem;font-weight:600;line-height:1.45">Structured Leather Tote</div></div>
+    <div class="type-row"><div class="t-meta">body · Inter 400<br>15 / 24</div><div style="font-size:0.9375rem;line-height:1.6">Free express shipping on orders over $150. Delivery to the United States in 2–4 business days, tracked door to door.</div></div>
+    <div class="type-row"><div class="t-meta">small · Inter 400<br>13 / 20</div><div style="font-size:0.8125rem;color:var(--ink-500)">HD lace · Body wave · 20″ · 180% density · 100% human hair</div></div>
+    <div class="type-row"><div class="t-meta">label · Inter 600<br>11 / 11 · 15% tracking</div><div class="text-label">Add to bag — $289</div></div>
+    <div class="type-row"><div class="t-meta">micro · Inter 500<br>10 / 12</div><div style="font-size:0.625rem;letter-spacing:0.04em;color:var(--ink-400)">SECURE TOKENIZED PAYMENT · PCI DSS</div></div>
+  </div>
+</section>
+
+<!-- SPACING / GRID / RADIUS / MOTION -->
+<section class="section section--canvas">
+  <div class="container">
+    <div class="section-head"><div><span class="text-label eyebrow" style="color:var(--gold-600)">1.4–1.7 Structure &amp; motion</span><h2>Spacing, grid, radius, motion</h2></div></div>
+    <div class="spec-grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="spec-card">
+        <h4>Spacing (4pt base)</h4>
+        <div class="spec-line"><span>space/1 → space/6</span><b>4 · 8 · 12 · 16 · 20 · 24</b></div>
+        <div class="spec-line"><span>space/8 → space/12</span><b>32 · 40 · 48</b></div>
+        <div class="spec-line"><span>section rhythm</span><b>72 desktop · 48 mobile</b></div>
+        <div class="spec-line"><span>section/large</span><b>104 (hero bands)</b></div>
+        <div class="spec-line"><span>page gutter</span><b>40 desktop · 20 mobile</b></div>
+      </div>
+      <div class="spec-card">
+        <h4>Layout grid</h4>
+        <div class="spec-line"><span>container max</span><b>1360px</b></div>
+        <div class="spec-line"><span>product grid</span><b>4-up desktop · 2-up tablet/mobile</b></div>
+        <div class="spec-line"><span>card aspect</span><b>3:4 media</b></div>
+        <div class="spec-line"><span>editorial grid</span><b>12-col · 20px gaps</b></div>
+        <div class="spec-line"><span>admin</span><b>248px sidebar + fluid</b></div>
+      </div>
+      <div class="spec-card">
+        <h4>Radius &amp; elevation</h4>
+        <div class="spec-line"><span>radius/xs → md</span><b>2 · 4 · 8</b></div>
+        <div class="spec-line"><span>radius/lg</span><b>14 — modals, bands</b></div>
+        <div class="spec-line"><span>radius/pill</span><b>999 — chips, badges</b></div>
+        <div class="spec-line"><span>elevation/1-4</span><b>warm rgba(20,18,16,…) tints</b></div>
+      </div>
+      <div class="spec-card">
+        <h4>Motion tokens</h4>
+        <div class="spec-line"><span>ease/out</span><b>cubic-bezier(.22,.61,.36,1)</b></div>
+        <div class="spec-line"><span>dur/fast → slow</span><b>150 · 250 · 400ms</b></div>
+        <div class="spec-line"><span>drawer &amp; page</span><b>320 · 300ms</b></div>
+        <div class="spec-line"><span>hero image zoom</span><b>600ms, 1.03 scale</b></div>
+        <div class="spec-line"><span>reduced motion</span><b>0.01ms global override</b></div>
+      </div>
+    </div>
+    <div class="overlay-demo">
+      <span class="demo-label">Interaction inventory (prototyped on following pages)</span>
+      <div class="spec-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="spec-card"><h4>Navigation</h4><div class="spec-line"><span>Mega menu</span><b>fade + slide 12px</b></div><div class="spec-line"><span>Nav underline</span><b>scaleX 250ms</b></div><div class="spec-line"><span>Search overlay</span><b>scale 0.98→1</b></div></div>
+        <div class="spec-card"><h4>Cards</h4><div class="spec-line"><span>Hover image</span><b>crossfade + 1.03 zoom</b></div><div class="spec-line"><span>Quick add</span><b>rise 8px, 250ms</b></div><div class="spec-line"><span>Wishlist</span><b>heart fill pulse</b></div></div>
+        <div class="spec-card"><h4>Commerce</h4><div class="spec-line"><span>Bag drawer</span><b>slide-in 320ms</b></div><div class="spec-line"><span>Item added</span><b>bag icon bounce</b></div><div class="spec-line"><span>Checkout errors</span><b>shake 380ms</b></div></div>
+        <div class="spec-card"><h4>System</h4><div class="spec-line"><span>Skeletons</span><b>shimmer 1.4s</b></div><div class="spec-line"><span>Toast</span><b>rise + fade 250ms</b></div><div class="spec-line"><span>Scroll reveal</span><b>fade-up 10px, once</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGERY -->
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="text-label eyebrow" style="color:var(--gold-600)">1.8 Imagery</span><h2>Photography direction</h2>
+      <p class="sub">Editorial lifestyle + clean studio. Every category has its own visual cue; nothing random, nothing clip-art.</p></div></div>
+    <div class="editorial-grid">
+      <figure class="ed-tile ed-tile--c4"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=900&auto=format&fit=crop" alt="" loading="lazy" onerror="imgFallback(this)"><div class="shade"></div><figcaption><span class="text-label">Fashion</span><h3>Natural light, movement</h3></figcaption></figure>
+      <figure class="ed-tile ed-tile--c4"><img src="https://images.unsplash.com/photo-1595475207225-428b62bda831?q=80&w=900&auto=format&fit=crop" alt="" loading="lazy" onerror="imgFallback(this)"><div class="shade"></div><figcaption><span class="text-label">Hair</span><h3>Celebration of texture</h3></figcaption></figure>
+      <figure class="ed-tile ed-tile--c4"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=900&auto=format&fit=crop" alt="" loading="lazy" onerror="imgFallback(this)"><div class="shade"></div><figcaption><span class="text-label">Watches</span><h3>Crisp studio macro</h3></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div id="midas-footer"></div>
+</body>
+</html>

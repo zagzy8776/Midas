@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDAS — Admin · Imports, Suppliers, Pricing, Marketing, Reports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="midas.css">
+<script src="midas.js"></script>
+</head>
+<body>
+
+<div class="pkg-top"><div class="pkg-top-inner">
+  <span class="pkg-crumb">Admin · Part 2 of 2 — Operations</span>
+  <div class="pkg-nav-links">
+    <a href="index.html">Cover</a><a href="admin.html">Admin Part 1</a>
+    <a href="storefront-home.html">Storefront</a>
+  </div>
+</div></div>
+
+<div class="admin">
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="admin-side">
+    <div class="admin-brand"><span class="mark">MIDAS</span><span class="env">ADMIN</span></div>
+    <nav class="admin-nav">
+      <span class="group-label">Business</span>
+      <a href="admin.html">Overview</a>
+      <a class="is-active" href="#reports">Reports &amp; economics</a>
+      <span class="group-label">Catalogue</span>
+      <a href="#">Products <span class="n-badge">12</span></a>
+      <a class="is-active" href="#imports">Imports &amp; review queue</a>
+      <a href="#">Publishing queue</a>
+      <a class="is-active" href="#suppliers">Suppliers</a>
+      <a class="is-active" href="#pricing">Pricing &amp; margins</a>
+      <a href="#">Inventory &amp; stock sync</a>
+      <span class="group-label">Orders</span>
+      <a href="#">All orders <span class="n-badge">3</span></a>
+      <a href="admin.html#orders">Fulfilment board</a>
+      <a href="#">Shipping &amp; rates</a>
+      <a href="#">Refunds &amp; disputes</a>
+      <span class="group-label">Customers</span>
+      <a href="#">Accounts</a>
+      <a href="#">Support inbox <span class="n-badge">1</span></a>
+      <span class="group-label">Growth</span>
+      <a class="is-active" href="#marketing">Campaigns &amp; marketing</a>
+      <a href="#">Traffic &amp; discovery</a>
+      <a href="#">Email &amp; notifications</a>
+      <span class="group-label">System</span>
+      <a class="is-active" href="#automation">Automation &amp; bots</a>
+      <a href="#">Alerts <span class="n-badge">5</span></a>
+      <a href="#settings">Settings &amp; roles</a>
+    </nav>
+    <div class="admin-foot">v1.0 · Kill switch: <b style="color:var(--success-600)">OFF</b></div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div class="search"><input class="input" placeholder="Search orders, products, suppliers…" style="border-radius:999px;padding:9px 18px"></div>
+      <span class="admin-crumb">Operations</span>
+      <div class="flex gap-4" style="margin-left:auto;align-items:center">
+        <span class="run-dot">All bots healthy</span>
+        <span class="icon-btn">🔔<span class="count" style="background:var(--sale-600)">5</span></span>
+        <span style="width:34px;height:34px;border-radius:50%;background:var(--ink-900);color:var(--gold-300);display:grid;place-items:center;font-weight:700;font-size:13px">ZM</span>
+      </div>
+    </div>
+
+    <!-- ══ IMPORTS ══ -->
+    <div class="admin-page-head" id="imports">
+      <div><h1>Imports &amp; acquisition</h1>
+      <p class="sub">Permitted product-page crawling plus authorised catalogue feeds. Every import passes dedupe, matching and the review gate before it can publish.</p></div>
+      <button class="btn btn--primary btn--sm">+ New import run</button>
+    </div>
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="kpi"><span class="k-label">Imported (30d)</span><div class="k-value">1,204</div><span class="k-delta up">▲ 18% <span>from 9 sources</span></span></div>
+      <div class="kpi"><span class="k-label">Duplicates caught</span><div class="k-value">87</div><span class="k-delta up">7.2% <span>catch rate</span></span></div>
+      <div class="kpi"><span class="k-label">Import errors</span><div class="k-value">14</div><span class="k-delta down">3 retries pending</span></div>
+      <div class="kpi"><span class="k-label">Auto-published</span><div class="k-value">641</div><span class="k-delta up">53% <span>trusted suppliers</span></span></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Acquisition sources</h3><a class="link small link-rule" href="#">Source settings</a></div>
+      <table class="data-table">
+        <thead><tr><th>Source</th><th>Mode</th><th>Products (30d)</th><th>Dedupe</th><th>Last run</th><th>State</th></tr></thead>
+        <tbody>
+          <tr><td><b>Luxe Mane Ltd</b></td><td><span class="source-tag">Authorised feed</span></td><td>412</td><td>98% clean</td><td>04:12 UTC · 2h ago</td><td><span class="status-tag st--delivered">Healthy</span></td></tr>
+          <tr><td><b>Crown Collective</b></td><td><span class="source-tag">Authorised feed</span></td><td>188</td><td>96% clean</td><td>04:10 UTC</td><td><span class="status-tag st--delivered">Healthy</span></td></tr>
+          <tr><td><b>velocita.example</b></td><td><span class="source-tag">Crawled pages</span></td><td>96</td><td>91% clean</td><td>03:58 UTC</td><td><span class="status-tag st--processing">Running</span></td></tr>
+          <tr><td><b>marchesablu.example</b></td><td><span class="source-tag">Crawled pages</span></td><td>61</td><td>89% clean</td><td>2 days ago</td><td><span class="status-tag st--pending">Paused — rate limit</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══ SUPPLIERS ══ -->
+    <div class="admin-page-head" id="suppliers">
+      <div><h1>Suppliers</h1><p class="sub">Reliability, matching records, purchasing status and shipping estimates per supplier. Not every retailer is a supplier — sources are explicitly approved here.</p></div>
+      <button class="btn btn--primary btn--sm">+ Add supplier</button>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Supplier directory</h3></div>
+      <table class="data-table">
+        <thead><tr><th>Supplier</th><th>Categories</th><th>Products live</th><th>Reliability</th><th>Avg dispatch</th><th>Ship to US/UK</th><th>Auto-publish</th></tr></thead>
+        <tbody>
+          <tr><td><b>Luxe Mane Ltd</b><br><span class="small muted">authorised · since Mar 2026</span></td><td>Hair · Extensions</td><td>1,842</td>
+            <td><span class="status-tag st--delivered">98.2%</span><span class="small muted"> · 61 reviews</span></td><td>1.4 days</td><td>2–4 days · duties prepaid</td>
+            <td><label class="checkbox-row"><input type="checkbox" checked><span></span></label></td></tr>
+          <tr><td><b>Crown Collective</b><br><span class="small muted">authorised · since Jul 2026</span></td><td>Hair</td><td>406</td>
+            <td><span class="status-tag st--delivered">96.7%</span><span class="small muted"> · 28 reviews</span></td><td>2.1 days</td><td>3–5 days</td>
+            <td><label class="checkbox-row"><input type="checkbox"><span></span></label></td></tr>
+          <tr><td><b>Velocità SRL</b><br><span class="small muted">crawled source · under review</span></td><td>Shoes</td><td>96</td>
+            <td><span class="status-tag st--processing">— needs 10 orders</span></td><td>—</td><td>4–7 days</td>
+            <td><label class="checkbox-row"><input type="checkbox"><span></span></label></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Supplier profile — Luxe Mane Ltd</h3><span class="small muted">Supplier matching &amp; purchase records</span></div>
+      <div class="panel-body" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px">
+        <div class="spec-card" style="margin:0"><h4>Contacts &amp; terms</h4>
+          <div class="spec-line"><span>Account manager</span><b>K. Osei</b></div>
+          <div class="spec-line"><span>Payment terms</span><b>Net 14 · card + bank</b></div>
+          <div class="spec-line"><span>Currency</span><b>USD</b></div>
+          <div class="spec-line"><span>MOQ</span><b>1 unit</b></div>
+        </div>
+        <div class="spec-card" style="margin:0"><h4>Purchasing (30d)</h4>
+          <div class="spec-line"><span>Purchase orders</span><b>142</b></div>
+          <div class="spec-line"><span>Supplier spend</span><b>$41,208</b></div>
+          <div class="spec-line"><span>Avg discount</span><b>12.5%</b></div>
+          <div class="spec-line"><span>Problem orders</span><b style="color:var(--warn-600)">3 (2.1%)</b></div>
+        </div>
+        <div class="spec-card" style="margin:0"><h4>Reliability trend</h4>
+          <div class="chart" style="height:110px">
+            <div class="bar-col"><div class="bar" style="height:82%"></div></div><div class="bar-col"><div class="bar" style="height:88%"></div></div>
+            <div class="bar-col"><div class="bar" style="height:85%"></div></div><div class="bar-col"><div class="bar" style="height:92%"></div></div>
+            <div class="bar-col"><div class="bar" style="height:90%"></div></div><div class="bar-col"><div class="bar" style="height:98%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PRICING ══ -->
+    <div class="admin-page-head" id="pricing">
+      <div><h1>Pricing &amp; margins</h1>
+      <p class="sub">Supplier cost stays strictly separate from the Midas selling price. Landed cost = supplier cost + FX + shipping + fees + operating allowance; margin targets are set per category.</p></div>
+      <button class="btn btn--primary btn--sm">Pricing rules</button>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Price calculator — hair department defaults</h3></div>
+      <div class="panel-body pricing-cols" style="overflow-x:auto">
+        <div class="spec-card" style="margin:0;min-width:180px"><h4>Supplier cost</h4>
+          <div class="spec-line"><span>Luxe Mane quote</span><b>$162.00</b></div>
+          <div class="spec-line"><span>Supplier stock</span><b>14 units</b></div>
+          <div class="spec-line"><span>Last stock check</span><b>2h ago ✓</b></div>
+          <div class="spec-line"><span>Price history</span><b>$158 → $162 (+2.5%)</b></div>
+        </div>
+        <div class="spec-card" style="margin:0;min-width:180px"><h4>Landed cost</h4>
+          <div class="spec-line"><span>Currency conversion</span><b>USD → USD · 0.0%</b></div>
+          <div class="spec-line"><span>Shipping cost</span><b>$8.40</b></div>
+          <div class="spec-line"><span>Payment fees</span><b>$4.70 (est.)</b></div>
+          <div class="spec-line"><span>Operating allowance</span><b>$6.00</b></div>
+          <div class="spec-line" style="border-top:1px solid var(--line-100)"><span><b>Total landed</b></span><b>$181.10</b></div>
+        </div>
+        <div class="spec-card" style="margin:0;min-width:180px"><h4>Margin engine</h4>
+          <div class="spec-line"><span>Target margin</span><b>35%</b></div>
+          <div class="spec-line"><span>Min margin floor</span><b>22%</b></div>
+          <div class="spec-line"><span>Suggested price</span><b>$279.00</b></div>
+          <div class="spec-line"><span>Min price</span><b>$232.00</b></div>
+          <div class="spec-line"><span>Rounding</span><b>charm ($x89)</b></div>
+        </div>
+        <div class="spec-card" style="margin:0;min-width:180px"><h4>Midas price (live)</h4>
+          <div class="spec-line"><span>Selling price</span><b style="color:var(--gold-600)">$289.00</b></div>
+          <div class="spec-line"><span>Compare-at</span><b>$350.00</b></div>
+          <div class="spec-line"><span>Est. profit / unit</span><b>$107.90</b></div>
+          <div class="spec-line"><span>Est. margin</span><b>37.3% ✓</b></div>
+          <div class="spec-line"><span>Market median</span><b>$301 · we're −4%</b></div>
+        </div>
+      </div>
+      <div class="panel-body" style="border-top:1px solid var(--line-50)">
+        <table class="data-table">
+          <thead><tr><th>Product</th><th>Supplier cost</th><th>Landed</th><th>Selling</th><th>Min</th><th>Compare-at</th><th>Est. margin</th><th>Health</th></tr></thead>
+          <tbody>
+            <tr><td><div class="prod-cell"><span class="mini-thumb"><img src="https://images.unsplash.com/photo-1595475207225-428b62bda831?q=80&w=100&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></span>HD Lace Wig Body Wave 20″</div></td><td>$162.00</td><td>$181.10</td><td><b>$289.00</b></td><td>$232.00</td><td>$350.00</td><td>37.3%</td><td><span class="status-tag st--delivered">Healthy</span></td></tr>
+            <tr><td><div class="prod-cell"><span class="mini-thumb"><img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?q=80&w=100&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></span>Structured Leather Tote</div></td><td>$148.00</td><td>$166.40</td><td><b>$248.00</b></td><td>$210.00</td><td>$310.00</td><td>32.9%</td><td><span class="status-tag st--delivered">Healthy</span></td></tr>
+            <tr><td><div class="prod-cell"><span class="mini-thumb"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=100&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></span>Chronograph Steel 40mm</div></td><td>$242.00</td><td>$261.30</td><td><b>$385.00</b></td><td>$334.00</td><td>$450.00</td><td>21.4%</td><td><span class="status-tag st--pending">Below target</span></td></tr>
+            <tr><td><div class="prod-cell"><span class="mini-thumb"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=100&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></span>Velvet Matte Palette</div></td><td>$19.80</td><td>$24.10</td><td><b>$46.00</b></td><td>$31.00</td><td>$58.00</td><td>47.6%</td><td><span class="status-tag st--pending">Out of stock</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ MARKETING ══ -->
+    <div class="admin-page-head" id="marketing">
+      <div><h1>Marketing &amp; traffic</h1>
+      <p class="sub">Real sessions, real carts, real orders — the engine measures genuine customer actions only. Campaign attribution feeds the reports below.</p></div>
+      <button class="btn btn--primary btn--sm">+ New campaign</button>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><span class="k-label">Sessions (30d)</span><div class="k-value">48,091</div><span class="k-delta up">▲ 14% <span>organic 61% · paid 24% · social 15%</span></span></div>
+      <div class="kpi"><span class="k-label">Marketing spend</span><div class="k-value">$12,840</div><span class="k-delta up">CAC $9.12</span></div>
+      <div class="kpi"><span class="k-label">Cart recovery</span><div class="k-value">$6,210</div><span class="k-delta up">11.4% <span>of abandoned carts</span></span></div>
+      <div class="kpi"><span class="k-label">Attributed revenue</span><div class="k-value">$38,402</div><span class="k-delta up">2.99 ROAS</span></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Campaigns</h3></div>
+      <table class="data-table">
+        <thead><tr><th>Campaign</th><th>Channel</th><th>Spend</th><th>Sessions</th><th>Orders</th><th>Revenue</th><th>ROAS</th><th>State</th></tr></thead>
+        <tbody>
+          <tr><td><b>The Autumn Event</b> · MIDAS40</td><td>Email + landing + pSEO</td><td>$2,100</td><td>9,420</td><td>188</td><td>$21,480</td><td><b>10.2</b></td><td><span class="status-tag st--processing">Live</span></td></tr>
+          <tr><td><b>Hair Bar launch</b></td><td>Pinterest + social</td><td>$4,200</td><td>7,180</td><td>121</td><td>$14,920</td><td><b>3.6</b></td><td><span class="status-tag st--processing">Live</span></td></tr>
+          <tr><td><b>Google Shopping feed</b></td><td>Merchant Center</td><td>$5,600</td><td>11,540</td><td>204</td><td>$17,610</td><td><b>3.1</b></td><td><span class="status-tag st--processing">Live</span></td></tr>
+          <tr><td><b>Cart recovery</b> · 1h/24h/72h</td><td>Email automation</td><td>$940</td><td>3,880</td><td>67</td><td>$6,210</td><td><b>6.6</b></td><td><span class="status-tag st--delivered">Always on</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══ REPORTS ══ -->
+    <div class="admin-page-head" id="reports">
+      <div><h1>Business reports</h1><p class="sub">Estimated figures are amber-tagged until supplier invoices and payment settlements reconcile — the system never blurs the two.</p></div>
+      <button class="btn btn--outline btn--sm">Schedule report</button>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Unit economics — last 30 days</h3></div>
+      <table class="data-table">
+        <thead><tr><th>Metric</th><th>Value</th><th>Confidence</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Gross sales</td><td><b>$182,450</b></td><td><span class="status-tag st--delivered">Confirmed</span></td><td class="small muted">All payment captures</td></tr>
+          <tr><td>Discounts</td><td>−$18,245</td><td><span class="status-tag st--delivered">Confirmed</span></td><td class="small muted">MIDAS40 + bundle deals</td></tr>
+          <tr><td>Refunds</td><td>−$3,410</td><td><span class="status-tag st--delivered">Confirmed</span></td><td class="small muted">25 orders</td></tr>
+          <tr><td>Supplier purchasing cost</td><td>−$92,300</td><td><span class="status-tag st--processing">Estimated</span></td><td class="small muted">61% of invoices reconciled</td></tr>
+          <tr><td>Shipping expenses</td><td>−$8,940</td><td><span class="status-tag st--processing">Estimated</span></td><td class="small muted">Carrier invoices pending</td></tr>
+          <tr><td>Payment processing fees</td><td>−$4,780</td><td><span class="status-tag st--delivered">Confirmed</span></td><td class="small muted">2.6% blended</td></tr>
+          <tr><td>Marketing spend</td><td>−$12,840</td><td><span class="status-tag st--delivered">Confirmed</span></td><td class="small muted">Ads + email tools</td></tr>
+          <tr><td>Other operating costs</td><td>−$6,200</td><td><span class="status-tag st--processing">Estimated</span></td><td class="small muted">Tools, staff amortised</td></tr>
+          <tr style="background:var(--gold-050)"><td><b>Estimated net profit</b></td><td><b>$35,735</b></td><td><span class="status-tag st--pending">Estimate</span></td><td class="small muted">19.6% of gross</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div class="panel">
+        <div class="panel-head"><h3>Revenue by country</h3></div>
+        <div class="panel-body">
+          <div class="rating-bar"><span>🇺🇸 US</span><div class="track"><div class="fill" style="width:72%"></div></div><b>$98.2k</b></div>
+          <div class="rating-bar mt-4"><span>🇬🇧 UK</span><div class="track"><div class="fill" style="width:38%"></div></div><b>$51.6k</b></div>
+          <div class="rating-bar mt-4"><span>🇩🇪 DE</span><div class="track"><div class="fill" style="width:16%"></div></div><b>$14.8k</b></div>
+          <div class="rating-bar mt-4"><span>🇦🇺 AU</span><div class="track"><div class="fill" style="width:7%"></div></div><b>$6.9k</b></div>
+          <div class="rating-bar mt-4"><span>🌍 Other</span><div class="track"><div class="fill" style="width:6%"></div></div><b>$6.2k</b></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Revenue by department</h3></div>
+        <div class="panel-body">
+          <div class="rating-bar"><span>Hair</span><div class="track"><div class="fill" style="width:64%"></div></div><b>$58.4k</b></div>
+          <div class="rating-bar mt-4"><span>Bags</span><div class="track"><div class="fill" style="width:40%"></div></div><b>$36.5k</b></div>
+          <div class="rating-bar mt-4"><span>Fragrance</span><div class="track"><div class="fill" style="width:24%"></div></div><b>$21.9k</b></div>
+          <div class="rating-bar mt-4"><span>Watches</span><div class="track"><div class="fill" style="width:22%"></div></div><b>$20.1k</b></div>
+          <div class="rating-bar mt-4"><span>Other 8</span><div class="track"><div class="fill" style="width:30%"></div></div><b>$27.4k</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ AUTOMATION ══ -->
+    <div class="admin-page-head" id="automation">
+      <div><h1>Automation &amp; bots</h1><p class="sub">The 8-bot registry from the existing architecture — status, schedules, kill switch and per-bot config.</p></div>
+      <button class="btn btn--outline btn--sm" style="color:var(--sale-600);border-color:var(--sale-600)">Engage kill switch</button>
+    </div>
+    <div class="panel">
+      <div class="panel-body bot-grid">
+        <div class="bot-card"><div class="b-head"><span class="b-name">SCOUT</span><span class="run-dot">OK</span></div>
+          <span class="b-meta">Finds new product URLs · every 20m</span>
+          <div class="b-stat"><span>Last run</span><span>2 min ago · +15 URLs</span></div></div>
+        <div class="bot-card"><div class="b-head"><span class="b-name">WRITER</span><span class="run-dot">OK</span></div>
+          <span class="b-meta">Processes queue → drafts · every 5m</span>
+          <div class="b-stat"><span>Queue</span><span>8 processed · 20 remaining</span></div></div>
+        <div class="bot-card"><div class="b-head"><span class="b-name">WARDEN</span><span class="run-dot">OK</span></div>
+          <span class="b-meta">Stock + price truth layer · every 4h</span>
+          <div class="b-stat"><span>Last sweep</span><span>1h ago · 1 alert raised</span></div></div>
+        <div class="bot-card"><div class="b-head"><span class="b-name">pSEO</span><span class="run-dot">OK</span></div>
+          <span class="b-meta">Long-tail landing pages · nightly</span>
+          <div class="b-stat"><span>Pages live</span><span>1,842 (+48 last run)</span></div></div>
+        <div class="bot-card"><div class="b-head"><span class="b-name">MERCHANT</span><span class="run-dot">OK</span></div>
+          <span class="b-meta">Google Shopping feed · every 6h</span>
+          <div class="b-stat"><span>Items</span><span>11,382 active · 96 gated</span></div></div>
+        <div class="bot-card"><div class="b-head"><span class="b-name">CLOSER</span><span class="run-dot">OK</span></div>
+          <span class="b-meta">Cart recovery · hourly</span>
+          <div class="b-stat"><span>Today</span><span>23 emails · 4 recoveries</span></div></div>
+        <div class="bot-card"><div class="b-head"><span class="b-name">AMPLIFIER</span><span class="run-dot">OK</span></div>
+          <span class="b-meta">Reviews + Pinterest · hourly</span>
+          <div class="b-stat"><span>Pending reviews</span><span>12 awaiting approval</span></div></div>
+        <div class="bot-card"><div class="b-head"><span class="b-name">ORDER-OPS</span><span class="run-dot run-dot--paused">PAUSED</span></div>
+          <span class="b-meta">Supplier purchasing + statuses</span>
+          <div class="b-stat"><span>Reason</span><span>Manual mode — trial period</span></div></div>
+      </div>
+      <div class="panel-body" style="border-top:1px solid var(--line-50)">
+        <div class="pkg-note" style="margin:0">BOT_KILL_SWITCH=1 disables all bots instantly — mirrored from the existing architecture; the sidebar footer shows its live state.</div>
+      </div>
+    </div>
+
+    <!-- ══ SETTINGS ══ -->
+    <div class="admin-page-head" id="settings">
+      <div><h1>Settings &amp; roles</h1></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div class="panel">
+        <div class="panel-head"><h3>Store configuration</h3></div>
+        <div class="panel-body" style="display:flex;flex-direction:column;gap:14px">
+          <div class="field"><label>Store name</label><input class="input" value="Midas Marketplace"></div>
+          <div class="field"><label>Default market</label><select class="select"><option>🇺🇸 United States · USD</option><option>🇬🇧 United Kingdom · GBP</option></select></div>
+          <div class="field"><label>Enabled currencies</label><div class="chip-row"><span class="chip is-active">USD $</span><span class="chip is-active">GBP £</span><span class="chip is-active">EUR €</span><span class="chip">AUD $</span></div></div>
+          <div class="field"><label>Checkout payment methods</label><div style="display:flex;flex-direction:column;gap:10px">
+            <label class="checkbox-row"><input type="checkbox" checked><span>Card (tokenized vault)</span></label>
+            <label class="checkbox-row"><input type="checkbox" checked><span>Apple Pay / Google Pay</span></label>
+            <label class="checkbox-row"><input type="checkbox" checked><span>PayPal</span></label>
+            <label class="checkbox-row"><input type="checkbox" checked><span>Klarna</span></label>
+          </div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Roles &amp; permissions</h3><button class="btn btn--outline btn--sm">+ Invite</button></div>
+        <table class="data-table">
+          <thead><tr><th>Member</th><th>Role</th><th>Scope</th><th>Last active</th></tr></thead>
+          <tbody>
+            <tr><td><b>Zara M.</b> (you)</td><td>Owner</td><td>Everything</td><td>now</td></tr>
+            <tr><td>Tomás R.</td><td>Merchandiser</td><td>Catalogue · pricing</td><td>1h ago</td></tr>
+            <tr><td>Anita K.</td><td>Ops</td><td>Orders · fulfilment</td><td>today</td></tr>
+            <tr><td>Jo L.</td><td>Support</td><td>Customers · tickets</td><td>2 days ago</td></tr>
+            <tr><td><span class="source-tag">BOT</span> Automation</td><td>System</td><td>Catalogue writes (drafts only)</td><td>2 min ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="pkg-note">
+      <b>Admin operations — spec.</b> Every table supports saved views, column pinning and CSV export. The pricing calculator edits are draft-only until "Apply to N products" commits them; price changes log to the price-history table. Supplier auto-publish is opt-in per supplier and always shows its state on the imports screen. Marketing metrics read from the same event pipeline that powers order attribution — no vanity or synthetic traffic is counted anywhere in these reports.
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

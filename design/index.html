@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDAS — Design Package</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="midas.css">
+<script src="midas.js"></script>
+<script>mountChrome();</script>
+</head>
+<body>
+
+<div class="pkg-top"><div class="pkg-top-inner">
+  <span class="pkg-crumb">Midas · Design Package v1.0</span>
+  <div class="pkg-nav-links">
+    <a href="foundations.html">Foundations</a><a href="components.html">Components</a>
+    <a href="storefront-home.html">Storefront</a><a href="storefront-mobile.html">Mobile</a>
+    <a href="admin.html">Admin</a><a href="FIGMA-SPEC.md">Figma Spec</a>
+  </div>
+</div></div>
+
+<!-- COVER -->
+<section style="position:relative;min-height:78vh;display:grid;align-items:center;overflow:hidden;">
+  <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2000&auto=format&fit=crop" alt=""
+       style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">
+  <div style="position:absolute;inset:0;background:linear-gradient(105deg,rgba(20,18,16,0.82) 22%,rgba(20,18,16,0.28) 70%)"></div>
+  <div class="container" style="position:relative;color:#fff;padding-block:96px">
+    <span class="text-label" style="color:var(--gold-300)">Design direction · Phase 1</span>
+    <h1 class="font-display" style="font-size:clamp(3rem,7vw,5.5rem);font-weight:500;line-height:1.02;margin-top:24px;max-width:14ch">
+      The Midas<br>Storefront &amp; System
+    </h1>
+    <p style="margin-top:28px;max-width:56ch;color:rgba(255,255,255,.82);font-size:1.05rem;line-height:1.7">
+      A complete design system and storefront experience for a premium, international,
+      multi-category marketplace — fashion, hair, beauty, fragrance, watches and lifestyle.
+      Built as an interactive, pixel-accurate specification ready for 1:1 rebuild in Figma.
+    </p>
+    <div class="cta-row" style="display:flex;gap:16px;margin-top:40px;flex-wrap:wrap">
+      <a class="btn btn--gold btn--lg" href="foundations.html">Explore the system</a>
+      <a class="btn btn--inverse btn--lg" href="storefront-home.html">See the storefront</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="text-label eyebrow" style="color:var(--gold-600)">Contents</span>
+        <h2>What's inside the package</h2></div>
+    </div>
+    <div class="spec-grid" style="grid-template-columns:repeat(3,1fr)">
+      <a class="spec-card" href="foundations.html" style="display:block">
+        <h4>01 · Brand &amp; Foundations</h4>
+        <div class="spec-line"><span>Identity</span><b>Wordmark, tone</b></div>
+        <div class="spec-line"><span>Colour</span><b>Ink / Ivory / Gold</b></div>
+        <div class="spec-line"><span>Typography</span><b>Playfair + Inter</b></div>
+        <div class="spec-line"><span>Spacing</span><b>4pt grid</b></div>
+        <div class="spec-line"><span>Motion</span><b>Ease &amp; duration</b></div>
+      </a>
+      <a class="spec-card" href="components.html" style="display:block">
+        <h4>02 · Component Library</h4>
+        <div class="spec-line"><span>Buttons &amp; forms</span><b>7 variants</b></div>
+        <div class="spec-line"><span>Product cards</span><b>Standard + hair</b></div>
+        <div class="spec-line"><span>Overlays</span><b>Drawers, modals</b></div>
+        <div class="spec-line"><span>Notifications</span><b>Toast, empty, skeleton</b></div>
+        <div class="spec-line"><span>Navigation</span><b>Mega menu, chips</b></div>
+      </a>
+      <a class="spec-card" href="storefront-home.html" style="display:block">
+        <h4>03 · Storefront — Desktop</h4>
+        <div class="spec-line"><span>Homepage</span><b>15 sections</b></div>
+        <div class="spec-line"><span>Catalogue / PLP</span><b>Filters, hair attrs</b></div>
+        <div class="spec-line"><span>Product / PDP</span><b>Standard + hair</b></div>
+        <div class="spec-line"><span>Cart &amp; checkout</span><b>International</b></div>
+        <div class="spec-line"><span>Account &amp; content</span><b>12 pages</b></div>
+      </a>
+      <a class="spec-card" href="storefront-mobile.html" style="display:block">
+        <h4>04 · Storefront — Mobile</h4>
+        <div class="spec-line"><span>Home</span><b>Tab bar, drawer</b></div>
+        <div class="spec-line"><span>Catalogue</span><b>Filter sheet</b></div>
+        <div class="spec-line"><span>Product</span><b>Sticky buy bar</b></div>
+        <div class="spec-line"><span>Checkout</span><b>Thumb-zone forms</b></div>
+      </a>
+      <a class="spec-card" href="admin.html" style="display:block">
+        <h4>05 · Admin Console</h4>
+        <div class="spec-line"><span>Overview</span><b>KPIs, estimates</b></div>
+        <div class="spec-line"><span>Catalogue</span><b>Imports, publish queue</b></div>
+        <div class="spec-line"><span>Suppliers</span><b>Matching, reliability</b></div>
+        <div class="spec-line"><span>Fulfilment</span><b>Order pipeline</b></div>
+        <div class="spec-line"><span>Marketing &amp; reports</span><b>Real traffic only</b></div>
+      </a>
+      <a class="spec-card" href="FIGMA-SPEC.md" style="display:block">
+        <h4>06 · Figma Rebuild Spec</h4>
+        <div class="spec-line"><span>File structure</span><b>Pages &amp; frames</b></div>
+        <div class="spec-line"><span>Variables</span><b>Token mapping</b></div>
+        <div class="spec-line"><span>Components</span><b>Library list</b></div>
+        <div class="spec-line"><span>Prototyping</span><b>Interaction spec</b></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="section section--canvas">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="text-label eyebrow" style="color:var(--gold-600)">Design principles</span>
+      <h2>Every decision serves the marketplace</h2></div>
+    </div>
+    <div class="spec-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="spec-card"><h4>Premium, not precious</h4>
+        <p class="small" style="color:var(--ink-500);line-height:1.7">Editorial serif display, warm ivory surfaces and gilded accents signal quality — while 13px UI text, dense grids and fast overlays keep a 12,000-product catalogue effortless to shop.</p></div>
+      <div class="spec-card"><h4>Hair is a department</h4>
+        <p class="small" style="color:var(--ink-500);line-height:1.7">Wigs and extensions get their own navigation, dedicated PLP attributes (texture, length, lace, density, bundles) and a signature dark-gold "Hair Bar" band — never a footnote.</p></div>
+      <div class="spec-card"><h4>Built for the world</h4>
+        <p class="small" style="color:var(--ink-500);line-height:1.7">Country-aware address formats, USD/GBP/EUR pricing, destination-based delivery estimates and tokenized payment UI — designed for USA and UK first, 40+ countries next.</p></div>
+      <div class="spec-card"><h4>Anticipates automation</h4>
+        <p class="small" style="color:var(--ink-500);line-height:1.7">Import queues, duplicate detection, supplier cost vs selling price, stock sync states and bot controls are designed now — so the future backend slots in without redesign.</p></div>
+      <div class="spec-card"><h4>Motion with purpose</h4>
+        <p class="small" style="color:var(--ink-500);line-height:1.7">One easing family, three durations, 150–400ms. Reveals, drawers and toasts feel responsive and calm — never slower than the shopper.</p></div>
+      <div class="spec-card"><h4>Independent identity</h4>
+        <p class="small" style="color:var(--ink-500);line-height:1.7">Midas keeps the Coach codebase's proven functionality, but the brand, palette, type, categories and voice are entirely its own. Independent business, database and storefront.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DELTA TABLE -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="text-label eyebrow" style="color:var(--gold-600)">From the codebase study</span>
+      <h2>What carries over from Coach — and what's redesigned</h2></div>
+    </div>
+    <div class="panel">
+      <div class="panel-body" style="padding:0">
+        <table class="data-table">
+          <thead><tr><th style="width:33%">Capability (existing code)</th><th style="width:33%">Reused conceptually</th><th>Redesigned for Midas</th></tr></thead>
+          <tbody>
+            <tr><td>Next.js 16 storefront, Prisma/PostgreSQL</td><td>Architecture unchanged — no rewrite</td><td>—</td></tr>
+            <tr><td>Product, Campaign, Order, Review models</td><td>Data model respected 1:1</td><td>Hair attributes presented as variant blocks</td></tr>
+            <tr><td>Cart drawer, wishlist, search overlay</td><td>Interaction patterns kept</td><td>Restyled to Midas tokens</td></tr>
+            <tr><td>Checkout: card vault, multiple methods</td><td>Tokenized card flow kept</td><td>International address &amp; currency-first redesign</td></tr>
+            <tr><td>Coach nav (6 items, bags-only)</td><td>Mega-menu mechanism</td><td>12-department IA incl. full hair department</td></tr>
+            <tr><td>Admin (/admin, single page)</td><td>Order + campaign management</td><td>Sectioned console: imports, suppliers, pricing, fulfilment, marketing, reports</td></tr>
+            <tr><td>8-bot automation (Scout→Amplifier)</td><td>Bot registry &amp; statuses</td><td>Bot grid, kill switch, publish queue UI</td></tr>
+            <tr><td>EUR / Portugal default locale</td><td>Locale selector pattern</td><td>USD / US + UK priority markets</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="midas-footer"></div>
+</body>
+</html>

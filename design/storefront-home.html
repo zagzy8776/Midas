@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDAS — Homepage (Desktop)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="midas.css">
+<script src="midas.js"></script>
+<script>mountChrome();</script>
+</head>
+<body>
+
+<div class="pkg-top"><div class="pkg-top-inner">
+  <span class="pkg-crumb">Storefront · Homepage (1440 frame)</span>
+  <div class="pkg-nav-links">
+    <a href="index.html">Cover</a><a href="foundations.html">Foundations</a><a href="components.html">Components</a>
+    <a href="storefront-catalog.html">Catalogue</a><a href="storefront-product.html">PDP</a>
+    <a href="storefront-checkout.html">Checkout</a><a href="storefront-mobile.html">Mobile</a>
+  </div>
+</div></div>
+
+<!-- MEGA MENU DEMO: pass "hair" to header to show the Hair department menu open -->
+<div id="midas-header" data-demo="hair"></div>
+
+<!-- 1 · HERO -->
+<section class="hero">
+  <div class="hero-main">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1800&auto=format&fit=crop" alt="Midas hero — winter fashion editorial" onerror="this.style.display='none'">
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <span class="eyebrow text-label" style="color:var(--gold-300)">The Autumn Event · up to 40% off</span>
+      <h1>Dressed in golden hours</h1>
+      <p>Thousands of new arrivals across fashion, hair, beauty and lifestyle — curated by Midas, shipped to your door, wherever you are.</p>
+      <div class="cta-row">
+        <a class="btn btn--gold" href="#">Shop women</a>
+        <a class="btn btn--inverse" href="#">Shop men</a>
+        <a class="btn btn--outline" style="color:#fff;border-color:rgba(255,255,255,.7)" href="#">Explore the Hair Bar</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-side">
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1595475207225-428b62bda831?q=80&w=900&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+      <div class="hero-shade"></div>
+      <div class="mini-copy"><span class="text-label">The Hair Bar</span><h3>HD lace, every texture</h3><a class="link-rule" href="#">Shop wigs</a></div>
+    </div>
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=900&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+      <div class="hero-shade"></div>
+      <div class="mini-copy"><span class="text-label">Watches &amp; Jewellery</span><h3>The gilded edit</h3><a class="link-rule" href="#">Shop watches</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · TRUST STRIP -->
+<div class="trust-strip"><div class="trust-strip-inner">
+  <div class="trust-item">🚚 <span><b style="color:var(--paper)">Express delivery</b> — 2–4 days US &amp; UK</span></div>
+  <div class="trust-item">🌍 <span>Ships to <b style="color:var(--paper)">40+ countries</b></span></div>
+  <div class="trust-item">↩️ <span><b style="color:var(--paper)">30-day free returns</b></span></div>
+  <div class="trust-item">🔒 <span><b style="color:var(--paper)">Secure tokenized</b> payments</span></div>
+</div></div>
+
+<!-- 3 · DISCOVER PRODUCTS -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="text-label eyebrow" style="color:var(--gold-600)">Discover</span>
+        <h2>Products loved right now</h2>
+        <p class="sub">Trending, new and personalised — swap with tabs. Recommended uses browsing signals; recently viewed persists per visitor.</p>
+      </div>
+      <div class="actions"><span class="chip is-active" style="margin-right:8px">Trending</span><span class="chip" style="margin-right:8px">New arrivals</span><span class="chip" style="margin-right:8px">For you</span><span class="chip">Recently viewed</span></div>
+    </div>
+    <script>document.write(productGrid(["wig1","bag1","sneaker2","serum","perfume","jewelry1","bundles","headphones1"]))</script>
+    <div style="text-align:center;margin-top:48px"><button class="btn btn--outline">View all trending</button></div>
+  </div>
+</section>
+
+<!-- 4 · FEATURED COLLECTIONS -->
+<section class="section section--canvas">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="text-label eyebrow" style="color:var(--gold-600)">Collections</span><h2>Featured edits</h2>
+        <p class="sub">Curated multi-category stories — campaign-driven, merchant-merchandised.</p></div>
+      <div class="actions"><a class="link-rule small" href="#" style="font-weight:600">All collections</a></div>
+    </div>
+    <div class="editorial-grid">
+      <figure class="ed-tile ed-tile--c6">
+        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1200&auto=format&fit=crop" alt="" loading="lazy" onerror="imgFallback(this)">
+        <div class="shade"></div>
+        <figcaption><span class="text-label">Collection 04</span><h3>The Winter Edit</h3><a class="link-rule" href="#">Shop 214 pieces</a></figcaption>
+      </figure>
+      <figure class="ed-tile ed-tile--c3">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop" alt="" loading="lazy" onerror="imgFallback(this)">
+        <div class="shade"></div>
+        <figcaption><span class="text-label">Collection 05</span><h3>Quiet Luxury</h3><a class="link-rule" href="#">Shop 96 pieces</a></figcaption>
+      </figure>
+      <figure class="ed-tile ed-tile--c3">
+        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=800&auto=format&fit=crop" alt="" loading="lazy" onerror="imgFallback(this)">
+        <div class="shade"></div>
+        <figcaption><span class="text-label">Collection 06</span><h3>Scent Stories</h3><a class="link-rule" href="#">Shop 58 pieces</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · CATEGORY DISCOVERY -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="text-label eyebrow" style="color:var(--gold-600)">Departments</span><h2>Shop by category</h2>
+        <p class="sub">All twelve departments, one tap away. Hair and beauty hold equal visual weight with fashion.</p></div>
+    </div>
+    <div class="circle-grid">
+      <script>
+        document.write(DEPARTMENTS.slice(0, 6).map(d => `
+          <a class="circle-tile" href="#">
+            <span class="ring"><img src="${d.img}" alt="${d.label}" loading="lazy" onerror="imgFallback(this)"></span>
+            <span>${d.label}</span>
+          </a>`).join(""));
+      </script>
+    </div>
+    <div class="circle-grid mt-8" style="margin-top:48px">
+      <script>
+        document.write(DEPARTMENTS.slice(6).map(d => `
+          <a class="circle-tile" href="#">
+            <span class="ring"><img src="${d.img}" alt="${d.label}" loading="lazy" onerror="imgFallback(this)"></span>
+            <span>${d.label}</span>
+          </a>`).join(""));
+      </script>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · THE HAIR BAR -->
+<section class="hair-band">
+  <div class="hair-band-inner">
+    <div class="hair-band-grid">
+      <div>
+        <span class="eyebrow text-label" style="color:var(--gold-400)">The Hair Bar</span>
+        <h2 style="margin-top:18px">Hair, elevated to an art form</h2>
+        <p>Wigs, closures, bundles and tape-ins in every texture — HD lace, hand-tied, colour-matched. Independent hair specialists vet every strand before it ships.</p>
+        <div class="chip-row mt-6" style="margin-top:28px">
+          <span class="chip is-active">Straight</span><span class="chip">Body wave</span><span class="chip">Deep wave</span>
+          <span class="chip">Kinky curly</span><span class="chip">Loose deep</span><span class="chip">Yaki</span>
+        </div>
+        <div class="flex gap-3 mt-5" style="margin-top:24px;align-items:center">
+          <a class="btn btn--gold" href="#">Shop wigs &amp; hair</a>
+          <a class="btn btn--outline" style="color:var(--paper);border-color:rgba(255,255,255,.55)" href="#">Bundle deals</a>
+        </div>
+        <div class="flex gap-5 mt-6" style="margin-top:32px;color:rgba(251,250,246,.55);font-size:12px">
+          <span>✓ 100% human hair</span><span>✓ Colour-matched</span><span>✓ Install guide included</span>
+        </div>
+      </div>
+      <div class="hair-visual">
+        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=1000&auto=format&fit=crop" alt="Hair Bar editorial" loading="lazy" onerror="this.closest('.hair-visual').style.background='linear-gradient(135deg,#3a3223,#211c14)'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · NEW ARRIVALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="text-label eyebrow" style="color:var(--gold-600)">Just landed</span><h2>New arrivals</h2></div>
+      <div class="actions"><a class="link-rule small" href="#" style="font-weight:600">View all new</a></div>
+    </div>
+    <script>document.write(productGrid(["menJacket","wig2","watch1","makeupPalette","coat","perfume2","sunglasses1","menTee"]))</script>
+  </div>
+</section>
+
+<!-- 8 · BEAUTY & FRAGRANCE DISCOVERY -->
+<section class="section section--canvas">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="text-label eyebrow" style="color:var(--gold-600)">Beauty &amp; fragrance</span><h2>The beauty floor</h2>
+        <p class="sub">Cosmetics, skincare and fragrance with shade/texture discovery built in.</p></div>
+      <div class="actions"><a class="link-rule small" href="#" style="font-weight:600">Shop beauty</a></div>
+    </div>
+    <div class="editorial-grid">
+      <figure class="ed-tile ed-tile--c4">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=900&auto=format&fit=crop" alt="" loading="lazy" onerror="imgFallback(this)">
+        <div class="shade"></div><figcaption><span class="text-label">Makeup</span><h3>Velvet matte, all 24 shades</h3><a class="link-rule" href="#">Shop cosmetics</a></figcaption>
+      </figure>
+      <figure class="ed-tile ed-tile--c4">
+        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=900&auto=format&fit=crop" alt="" loading="lazy" onerror="imgFallback(this)">
+        <div class="shade"></div><figcaption><span class="text-label">Skincare</span><h3>The glow ritual</h3><a class="link-rule" href="#">Shop skincare</a></figcaption>
+      </figure>
+      <figure class="ed-tile ed-tile--c4">
+        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=900&auto=format&fit=crop" alt="" loading="lazy" onerror="imgFallback(this)">
+        <div class="shade"></div><figcaption><span class="text-label">Fragrance</span><h3>Scent stories</h3><a class="link-rule" href="#">Shop fragrance</a></figcaption>
+      </figure>
+    </div>
+    <div class="mt-8" style="margin-top:48px">
+      <script>document.write(productGrid(["palette","serum","perfume","skincareSet","brushes","perfume2"]))</script>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · EDITORIAL -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="text-label eyebrow" style="color:var(--gold-600)">Midas Journal</span><h2>Styled by Midas</h2>
+        <p class="sub">Fashion and lifestyle editorial — shoppable stories that build the brand beyond the grid.</p></div>
+      <div class="actions"><a class="link-rule small" href="#" style="font-weight:600">Read the journal</a></div>
+    </div>
+    <div class="editorial-grid">
+      <figure class="ed-tile ed-tile--c8" style="min-height:380px">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1400&auto=format&fit=crop" alt="" loading="lazy" onerror="imgFallback(this)">
+        <div class="shade"></div><figcaption><span class="text-label">Featured story</span><h3>How to build a capsule wardrobe that travels</h3><a class="link-rule" href="#">Read the story</a></figcaption>
+      </figure>
+      <figure class="ed-tile ed-tile--c4">
+        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=900&auto=format&fit=crop" alt="" loading="lazy" onerror="imgFallback(this)">
+        <div class="shade"></div><figcaption><span class="text-label">Style guide</span><h3>Street layering, decoded</h3><a class="link-rule" href="#">Read</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · PROMO CAMPAIGN -->
+<section class="section">
+  <div class="container">
+    <div class="promo-band">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop" alt="" loading="lazy" onerror="this.style.display='none'">
+      <div class="shade"></div>
+      <div class="content">
+        <span class="text-label">The Autumn Event · final days</span>
+        <h2>Up to 40% off selected style</h2>
+        <p>Across fashion, shoes, bags and fragrance. Code <b style="letter-spacing:0.1em">MIDAS40</b> at checkout.</p>
+        <div style="margin-top:28px"><a class="btn btn--gold btn--lg" href="#">Shop the event</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · RECOMMENDED -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="text-label eyebrow" style="color:var(--gold-600)">For you</span><h2>Recommended for your world</h2>
+        <p class="sub">Personalised from real browsing and purchase signals — never artificial.</p></div>
+    </div>
+    <script>document.write(productGrid(["sneaker1","jewelry1","closure","headphones2","bag2","sunglasses1"], "grid-products"))</script>
+  </div>
+</section>
+
+<!-- 12 · RECENTLY VIEWED -->
+<section class="section section--canvas">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="text-label eyebrow" style="color:var(--gold-600)">Pick up where you left off</span><h2>Recently viewed</h2></div>
+    </div>
+    <script>document.write(productGrid(["wig1","bag1","perfume","watch2"], "grid-products"))</script>
+  </div>
+</section>
+
+<!-- 13 · NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <div>
+      <span class="text-label eyebrow" style="color:var(--gold-600)">The Midas list</span>
+      <h2 style="margin-top:14px">First access, private drops,<br>editorial every Friday</h2>
+      <p>Join 48,000 shoppers. One email a week, unsubscribe anytime. Consent stored per GDPR — mirrors the existing NewsletterSubscription model.</p>
+    </div>
+    <div>
+      <div class="newsletter-form">
+        <input class="input" type="email" placeholder="Email address">
+        <button class="btn btn--primary">Subscribe</button>
+      </div>
+      <p class="newsletter-note">By subscribing you agree to the Midas <a class="link-rule" href="#">privacy policy</a>. 🔒 We never sell your data.</p>
+    </div>
+  </div>
+</section>
+
+<div id="midas-footer"></div>
+
+<!-- ═══ SPEC NOTES ═══ -->
+<div class="container" style="padding-block:56px 96px">
+  <div class="pkg-note">
+    <b>Homepage — interaction spec.</b> Announcement bar rotates 3 messages every 6s (fade 300ms). Header is sticky; nav underline animates scaleX 250ms. Hero image has a slow 12s Ken-Burns zoom. "Discover" tabs swap grids with a 300ms stagger fade-up (10px, 60ms stagger). Hair Bar chips filter the linked PLP. Scroll-reveal: every section head fades up once at 85% viewport. Newsletter validates inline; success shows toast + gold check animation. All overlays respect <code>prefers-reduced-motion</code>.
+  </div>
+</div>
+</body>
+</html>

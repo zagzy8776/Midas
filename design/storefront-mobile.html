@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDAS — Mobile Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="midas.css">
+<script src="midas.js"></script>
+</head>
+<body>
+
+<div class="pkg-top"><div class="pkg-top-inner">
+  <span class="pkg-crumb">Mobile · 390×844 frames (iPhone 14)</span>
+  <div class="pkg-nav-links">
+    <a href="index.html">Cover</a><a href="storefront-home.html">Home desktop</a>
+    <a href="storefront-catalog.html">Listing</a><a href="storefront-product.html">PDP</a><a href="storefront-checkout.html">Checkout</a>
+  </div>
+</div></div>
+
+<div class="container" style="padding-block:56px 24px">
+  <span class="text-label" style="color:var(--gold-600)">04 · Mobile</span>
+  <h1 class="font-display" style="font-size:var(--text-display-2);font-weight:500;margin-top:14px">Designed thumb-first, not shrunk</h1>
+  <p class="muted" style="margin-top:12px;max-width:64ch">Sticky mini-headers, bottom tab bar, bottom-sheet filters, swipeable galleries and 44px touch targets throughout.</p>
+</div>
+
+<div class="container m-frame-grid" style="padding-bottom:96px">
+
+  <!-- ── PHONE 1: HOME ── -->
+  <div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-body">
+        <div class="m-top">WORLDWIDE EXPRESS · 30-DAY RETURNS ▸</div>
+        <div class="m-head">
+          <span>☰</span>
+          <span class="wordmark"><span class="mark">MIDAS</span></span>
+          <span class="flex gap-3">♡<b style="color:var(--gold-600)">·</b>👛</span>
+        </div>
+        <!-- hero -->
+        <div style="position:relative;aspect-ratio:4/4.4">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=800&auto=format&fit=crop" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">
+          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,13,11,.68),transparent 55%)"></div>
+          <div style="position:absolute;inset-inline:0;bottom:0;padding:20px;color:#fff">
+            <span class="text-label" style="color:var(--gold-300)">The Autumn Event</span>
+            <h2 class="font-display" style="font-size:1.6rem;font-weight:500;margin-top:8px">Dressed in golden hours</h2>
+            <div class="flex gap-2 mt-5" style="margin-top:16px"><span class="btn btn--gold btn--sm">Shop women</span><span class="btn btn--inverse btn--sm">Shop men</span></div>
+          </div>
+        </div>
+        <!-- category chips -->
+        <div class="chip-row" style="padding:16px;overflow-x:auto">
+          <span class="chip">New in</span><span class="chip">Women</span><span class="chip">Men</span>
+          <span class="chip is-active">Hair</span><span class="chip">Beauty</span><span class="chip">Fragrance</span><span class="chip">Watches</span>
+        </div>
+        <!-- hair band -->
+        <div style="background:linear-gradient(160deg,#1B1814,#2E2718);color:var(--paper);padding:24px 16px">
+          <span class="text-label" style="color:var(--gold-400)">The Hair Bar</span>
+          <h3 class="font-display" style="font-size:1.3rem;font-weight:500;margin-top:8px">HD lace, every texture</h3>
+          <div class="chip-row mt-5" style="margin-top:14px">
+            <span class="chip" style="border-color:#3D3729;color:#C9C2B4">Straight</span>
+            <span class="chip" style="border-color:#3D3729;color:#C9C2B4">Body wave</span>
+            <span class="chip" style="border-color:#3D3729;color:#C9C2B4">Deep wave</span>
+          </div>
+          <span class="btn btn--gold btn--sm mt-5" style="margin-top:16px;display:inline-flex">Shop wigs &amp; hair</span>
+        </div>
+        <!-- trending 2-up -->
+        <div style="padding:20px 16px">
+          <div class="flex between center"><b>Trending now</b><a class="small link-rule">All</a></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+            <script>document.write(productCard("wig1"))</script>
+            <script>document.write(productCard("bag1"))</script>
+          </div>
+        </div>
+        <div class="m-tabbar">
+          <a class="is-active" href="#">🏠<span>Home</span></a>
+          <a href="#">🔍<span>Discover</span></a>
+          <a href="#">♡<span>Saved</span></a>
+          <a href="#">👛<span>Bag</span></a>
+          <a href="#">◍<span>Account</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="m-frame-label"><div class="l-title">Home</div><div class="l-sub">Announcement · condensed header · hero · dept chips · Hair Bar · 2-up grid · tab bar</div></div>
+  </div>
+
+  <!-- ── PHONE 2: NAV DRAWER ── -->
+  <div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-body">
+        <div class="m-top">WORLDWIDE EXPRESS · 30-DAY RETURNS ▸</div>
+        <div class="m-head">
+          <span>☰</span>
+          <span class="wordmark"><span class="mark">MIDAS</span></span>
+          <span class="flex gap-3">♡ 👛</span>
+        </div>
+        <div class="m-nav-drawer">
+          <div class="m-veil"></div>
+          <div class="m-panel">
+            <div class="flex between center" style="padding-bottom:14px;border-bottom:1px solid var(--line-100)">
+              <span class="text-label" style="color:var(--gold-600)">Shop departments</span><span style="font-size:18px">✕</span>
+            </div>
+            <div class="m-link">🇺🇸 United States · USD $ <span>▾</span></div>
+            <div class="m-link">New in <span>›</span></div>
+            <div class="m-link">Women <span>▾</span></div>
+            <div class="m-link">Men <span>▾</span></div>
+            <div class="m-link">Shoes &amp; sneakers <span>▾</span></div>
+            <div class="m-link">Bags &amp; handbags <span>▾</span></div>
+            <div class="m-link" style="color:var(--gold-700)">Wigs &amp; hair <span>▾</span>
+              <div class="m-sub">
+                <span class="chip" style="font-size:11px">Lace front</span><span class="chip" style="font-size:11px">360 lace</span><span class="chip" style="font-size:11px">Glueless</span><span class="chip" style="font-size:11px">Bundles</span>
+              </div>
+            </div>
+            <div class="m-link">Hair extensions <span>▾</span></div>
+            <div class="m-link">Cosmetics <span>▾</span></div>
+            <div class="m-link">Skincare <span>▾</span></div>
+            <div class="m-link">Fragrance <span>▾</span></div>
+            <div class="m-link">Watches &amp; jewellery <span>▾</span></div>
+            <div class="m-link">Caps &amp; accessories <span>▾</span></div>
+            <div class="m-link">Electronics &amp; lifestyle <span>▾</span></div>
+            <div class="m-link" style="color:var(--sale-600)">Sale — up to 40% off <span>›</span></div>
+            <div style="margin-top:auto;padding-top:20px;border-top:1px solid var(--line-100)" class="flex between small muted">
+              <span>Help · Track order</span><span>Sign in</span>
+            </div>
+          </div>
+        </div>
+        <div class="m-tabbar">
+          <a class="is-active" href="#">🏠<span>Home</span></a><a href="#">🔍<span>Discover</span></a>
+          <a href="#">♡<span>Saved</span></a><a href="#">👛<span>Bag</span></a><a href="#">◍<span>Account</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="m-frame-label"><div class="l-title">Navigation drawer</div><div class="l-sub">All 12 departments · locale row expands in place · hair sub-chips · sale pinned last</div></div>
+  </div>
+
+  <!-- ── PHONE 3: PLP + FILTER SHEET ── -->
+  <div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-body">
+        <div class="m-head" style="border-bottom:0">
+          <span>‹</span>
+          <b class="small" style="font-weight:700">Wigs &amp; Hair</b>
+          <span class="flex gap-3">♡ 🔍</span>
+        </div>
+        <div style="position:sticky;top:56px;background:rgba(251,250,246,.97);backdrop-filter:blur(8px);z-index:4;padding:10px 16px;border-bottom:1px solid var(--line-100)" class="flex between center">
+          <b class="small">412 products</b>
+          <span class="flex gap-2"><span class="chip">Filter</span><span class="chip">Sort ▾</span></span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px 90px">
+          <script>document.write(productCard("wig1"))</script>
+          <script>document.write(productCard("wig2"))</script>
+          <script>document.write(productCard("closure"))</script>
+          <script>document.write(productCard("bundles"))</script>
+        </div>
+        <div class="m-filter-sheet">
+          <div class="m-veil"></div>
+          <div class="m-sheet">
+            <div class="flex between center" style="padding-bottom:12px;border-bottom:1px solid var(--line-100)">
+              <b>Filters</b><span style="font-size:18px">✕</span>
+            </div>
+            <div class="filter-group" open><summary>Texture</summary>
+              <div class="filter-body"><div class="chip-row">
+                <span class="chip is-active">Straight</span><span class="chip">Body wave</span><span class="chip">Deep wave</span><span class="chip">Kinky curly</span>
+              </div></div>
+            </div>
+            <div class="filter-group" open><summary>Length</summary>
+              <div class="filter-body"><div class="chip-row">
+                <span class="chip">14″</span><span class="chip is-active">20″</span><span class="chip">24″</span>
+              </div></div>
+            </div>
+            <div class="filter-group" open><summary>Lace type</summary>
+              <div class="filter-body"><div class="chip-row">
+                <span class="chip is-active">HD lace</span><span class="chip">Transparent</span>
+              </div></div>
+            </div>
+            <div style="display:flex;gap:10px;padding-top:14px;position:sticky;bottom:0;background:var(--paper)">
+              <button class="btn btn--outline" style="flex:1">Reset</button>
+              <button class="btn btn--primary" style="flex:2">Show 64 results</button>
+            </div>
+          </div>
+        </div>
+        <div class="m-tabbar">
+          <a class="is-active" href="#">🏠<span>Home</span></a><a href="#">🔍<span>Discover</span></a>
+          <a href="#">♡<span>Saved</span></a><a href="#">👛<span>Bag</span></a><a href="#">◍<span>Account</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="m-frame-label"><div class="l-title">Listing + filter sheet</div><div class="l-sub">Filter opens as bottom sheet · hair facets · sticky count bar</div></div>
+  </div>
+
+  <!-- ── PHONE 4: PDP ── -->
+  <div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-body">
+        <div style="position:relative">
+          <!-- swipeable gallery -->
+          <div style="position:relative;aspect-ratio:3/3.8;background:var(--canvas)">
+            <img src="https://images.unsplash.com/photo-1595475207225-428b62bda831?q=80&w=800&auto=format&fit=crop" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">
+            <div class="flex" style="position:absolute;inset:12px;justify-content:space-between;align-items:flex-start">
+              <span style="background:rgba(251,250,246,.94);border-radius:999px;padding:7px 13px;font-size:11px;font-weight:700">‹ Back</span>
+              <span class="flex gap-2"><span style="background:rgba(251,250,246,.94);border-radius:999px;padding:7px 11px">♡</span><span style="background:rgba(251,250,246,.94);border-radius:999px;padding:7px 11px">⤢</span></span>
+            </div>
+            <div class="flex" style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);gap:5px">
+              <span style="width:18px;height:3px;background:var(--ink-900);border-radius:2px"></span>
+              <span style="width:8px;height:3px;background:rgba(20,18,16,.25);border-radius:2px"></span>
+              <span style="width:8px;height:3px;background:rgba(20,18,16,.25);border-radius:2px"></span>
+            </div>
+          </div>
+        </div>
+        <div style="padding:18px 16px 96px;display:flex;flex-direction:column;gap:14px">
+          <div>
+            <span class="text-label" style="color:var(--ink-400)">LUXE MANE</span>
+            <h2 class="font-display" style="font-size:1.35rem;font-weight:500;margin-top:6px">HD Lace Frontal Wig — Body Wave 20″</h2>
+          </div>
+          <div class="flex gap-3 center small"><span class="stars">★★★★★</span> 4.8 (486)</div>
+          <div class="pdp-price-row"><span class="pdp-price"><span style="color:var(--sale-600)">$289</span> <del>$350</del></span></div>
+          <div class="hair-attrs"><span class="hair-attr">Body wave</span><span class="hair-attr">20″</span><span class="hair-attr">HD lace</span><span class="hair-attr">180%</span></div>
+          <div>
+            <b class="small">Texture</b>
+            <div class="size-row mt-4" style="margin-top:8px"><button class="size-btn" style="flex:1">Straight</button><button class="size-btn is-active" style="flex:1">Body wave</button><button class="size-btn" style="flex:1">Deep wave</button></div>
+          </div>
+          <div>
+            <b class="small">Length</b>
+            <div class="size-row mt-4" style="margin-top:8px"><button class="size-btn" style="flex:1">18″</button><button class="size-btn is-active" style="flex:1">20″</button><button class="size-btn" style="flex:1">24″</button></div>
+          </div>
+          <div class="delivery-estimate"><div class="row">🚚 <span>To 🇺🇸 Nov 12–14 · free returns</span></div></div>
+        </div>
+        <!-- sticky buy bar -->
+        <div style="position:sticky;bottom:0;background:rgba(251,250,246,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line-100);padding:12px 16px 22px;z-index:5;display:flex;gap:10px;align-items:center">
+          <div style="flex:1"><b>$289</b><div class="small muted">20″ · Body wave</div></div>
+          <button class="btn btn--primary">Add to bag</button>
+        </div>
+        <div class="m-tabbar" style="position:relative">
+          <a class="is-active" href="#">🏠<span>Home</span></a><a href="#">🔍<span>Discover</span></a>
+          <a href="#">♡<span>Saved</span></a><a href="#">👛<span>Bag</span></a><a href="#">◍<span>Account</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="m-frame-label"><div class="l-title">Product</div><div class="l-sub">Swipe dots · inline variant chips · sticky buy bar over tab bar</div></div>
+  </div>
+
+  <!-- ── PHONE 5: BAG + CHECKOUT ── -->
+  <div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-body">
+        <div class="m-head"><span>‹</span><b>Checkout</b><span>🔒</span></div>
+        <div style="padding:14px 16px 0" class="small">
+          <div class="flex gap-2" style="align-items:center;font-size:10px;letter-spacing:0.1em;font-weight:700;color:var(--ink-400)">
+            <span class="checkout-step is-done" style="flex:1;padding:8px 4px;border-radius:6px 0 0 6px">✓ BAG</span>
+            <span class="checkout-step is-current" style="flex:1;padding:8px 4px">ADDRESS</span>
+            <span class="checkout-step" style="flex:1;padding:8px 4px;border-radius:0 6px 6px 0">PAY</span>
+          </div>
+        </div>
+        <div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+          <div class="bag-line">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1595475207225-428b62bda831?q=80&w=200&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></div>
+            <div><h5 class="small">HD Lace Frontal Wig 20″</h5><div class="meta">1B · ×1</div></div><b class="small">$289</b>
+          </div>
+          <div class="field"><label>Country</label><select class="select"><option>🇺🇸 United States</option><option>🇬🇧 United Kingdom</option></select></div>
+          <div class="field"><label>Street address</label><input class="input" value="482 Mercer St, Fl 3"></div>
+          <div class="field"><label>City</label><input class="input" value="New York"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="field"><label>State</label><select class="select"><option>NY</option></select></div>
+            <div class="field"><label>ZIP</label><input class="input" value="10012"></div>
+          </div>
+          <div class="field"><label>Phone</label>
+            <div style="display:flex;gap:8px"><select class="select" style="width:96px"><option>+1</option></select><input class="input" value="(212) 555-0148" style="flex:1"></div>
+          </div>
+          <label class="radio-card is-selected" style="padding:12px"><input type="radio" checked>
+            <span class="rc-body"><span class="rc-title small">Express · 2–4 days <b>$9.90</b></span></span>
+          </label>
+          <label class="radio-card" style="padding:12px"><input type="radio">
+            <span class="rc-body"><span class="rc-title small">Standard · 5–8 days <b>Free</b></span></span>
+          </label>
+        </div>
+        <div style="position:sticky;bottom:0;background:rgba(251,250,246,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line-100);padding:12px 16px 22px;z-index:5">
+          <button class="btn btn--primary btn--block">Continue to payment — $547.90</button>
+        </div>
+        <div class="m-tabbar" style="position:relative">
+          <a class="is-active" href="#">🏠<span>Home</span></a><a href="#">🔍<span>Discover</span></a>
+          <a href="#">♡<span>Saved</span></a><a href="#">👛<span>Bag</span></a><a href="#">◍<span>Account</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="m-frame-label"><div class="l-title">Checkout</div><div class="l-sub">3-step top progress · country-aware fields · sticky pay CTA</div></div>
+  </div>
+
+</div>
+
+<div class="pkg-note container" style="margin:0 auto 96px;max-width:900px">
+  <b>Mobile spec.</b> Breakpoints: 640 (2-up grids, drawer nav), 900 (stacked PDP/checkout), 1100 (3-up grids). Tab bar persists on all storefront screens; hide-on-scroll header keeps wordmark + bag visible. Filter sheets replace sidebar facets; gallery uses swipe + dots; buy bar stacks above tab bar with safe-area padding. All touch targets ≥44px; micro-interactions (heart, quick add) scale to 20px icons.
+</div>
+
+</body>
+</html>

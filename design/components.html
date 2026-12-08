@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDAS — Component Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="midas.css">
+<script src="midas.js"></script>
+<script>mountChrome();</script>
+</head>
+<body>
+
+<div class="pkg-top"><div class="pkg-top-inner">
+  <span class="pkg-crumb">Component Library</span>
+  <div class="pkg-nav-links">
+    <a href="index.html">Cover</a><a href="foundations.html">Foundations</a>
+    <a href="storefront-home.html">Storefront</a><a href="storefront-mobile.html">Mobile</a>
+    <a href="admin.html">Admin</a>
+  </div>
+</div></div>
+
+<div class="container" style="padding-block:64px">
+  <span class="text-label" style="color:var(--gold-600)">02 · Components</span>
+  <h1 class="font-display" style="font-size:var(--text-display-1);font-weight:500;margin-top:16px">The reusable library</h1>
+  <p class="muted" style="margin-top:12px;max-width:60ch">Each block below is a Figma component instance. Variants are listed beside their live preview.</p>
+</div>
+
+<!-- BUTTONS -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><div><span class="text-label eyebrow" style="color:var(--gold-600)">2.1</span><h2>Buttons</h2></div></div>
+    <div class="spec-grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="spec-card"><h4>Button / Primary — 4 variants × 3 sizes</h4>
+        <div class="flex gap-4" style="flex-wrap:wrap">
+          <button class="btn btn--primary">Add to bag</button>
+          <button class="btn btn--gold">Shop the edit</button>
+          <button class="btn btn--outline">View details</button>
+          <button class="btn btn--ghost">Cancel</button>
+        </div>
+        <div class="flex gap-4 mt-5" style="flex-wrap:wrap">
+          <button class="btn btn--primary btn--sm">Small</button>
+          <button class="btn btn--primary">Default</button>
+          <button class="btn btn--primary btn--lg">Large</button>
+          <button class="btn btn--primary" disabled>Disabled</button>
+        </div>
+      </div>
+      <div class="spec-card"><h4>Button / States</h4>
+        <div class="flex gap-4" style="flex-wrap:wrap;align-items:center">
+          <button class="btn btn--primary">Default</button>
+          <button class="btn btn--primary" style="background:var(--gold-500)">Hover</button>
+          <button class="btn btn--primary" style="transform:translateY(1px)">Active</button>
+          <button class="btn btn--primary" style="display:flex;gap:10px"><span class="skeleton" style="width:14px;height:14px;border-radius:50%;display:inline-block"></span> Processing…</button>
+        </div>
+        <p class="small muted mt-5">Loading state replaces label with shimmer dot; button locks at 100% opacity. CTA on dark imagery uses btn/inverse.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMS -->
+<section class="section section--canvas">
+  <div class="container">
+    <div class="section-head"><div><span class="text-label eyebrow" style="color:var(--gold-600)">2.2</span><h2>Form controls</h2></div></div>
+    <div class="spec-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="spec-card"><h4>Input / Default · Focus · Error</h4>
+        <div class="field"><label>Full name</label><input class="input" placeholder="Amelia Hart" value="Amelia Hart"></div>
+        <div class="field mt-4"><label>Email</label><input class="input" style="border-color:var(--gold-400);box-shadow:0 0 0 3px rgba(168,133,62,.14)" value="amelia@example.com"></div>
+        <div class="field mt-4"><label>Postal code</label><input class="input input--error" value="123"><span class="field-error is-visible">Enter a valid US ZIP code (5 digits).</span></div>
+      </div>
+      <div class="spec-card"><h4>Select · Checkbox · Radio card</h4>
+        <div class="field"><label>Country / Region</label><select class="select"><option>United States 🇺🇸</option><option>United Kingdom 🇬🇧</option><option>Germany 🇩🇪</option></select></div>
+        <label class="checkbox-row mt-4"><input type="checkbox" checked><span>Save this address to my account</span></label>
+        <label class="radio-card is-selected mt-5"><input type="radio" checked><span class="rc-body"><span class="rc-title">Standard delivery <span class="rc-price">$6.90</span></span><span class="rc-sub">4–6 business days · tracked</span></span></label>
+      </div>
+      <div class="spec-card"><h4>Chips · Swatches · Stepper</h4>
+        <div class="chip-row"><span class="chip">Body wave</span><span class="chip is-active">Straight</span><span class="chip">Deep wave</span></div>
+        <div class="flex gap-3 mt-5">
+          <span class="swatch is-active" style="background:#1b1b1f"></span>
+          <span class="swatch" style="background:#6b4a2f"></span>
+          <span class="swatch" style="background:#d9c7a7"></span>
+        </div>
+        <div class="qty-stepper mt-5" style="width:max-content"><button>−</button><span class="qty">2</span><button>+</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT CARDS -->
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="text-label eyebrow" style="color:var(--gold-600)">2.3</span><h2>Product cards</h2>
+      <p class="sub">3:4 media · hover second-image · quick add (desktop) · wishlist · badges · sale price treatment. Hair variant adds attribute chips.</p></div></div>
+    <div class="grid-products" style="grid-template-columns:repeat(4,1fr)">
+      <script>document.write(productCard("bag1"))</script>
+      <script>document.write(productCard("wig1"))</script>
+      <script>document.write(productCard("sneaker1"))</script>
+      <script>document.write(productCard("serum"))</script>
+    </div>
+    <div class="grid-products mt-8" style="grid-template-columns:repeat(4,1fr)">
+      <script>document.write(productCard("watch1", {sold:true, noQuick:true}))</script>
+      <script>document.write(productCard("menJacket"))</script>
+      <script>document.write(productCard("palette"))</script>
+      <script>document.write(productCard("headphones1"))</script>
+    </div>
+    <div class="pkg-note mt-6">Card variants: standard · hair (attribute chips) · collection (adds "View details" outline button) · compact (search results, no quick-add) · sold-out (badge swaps, button disabled). Badges: New · Sale · Top rated · Bestseller · Almost gone · Sold out.</div>
+  </div>
+</section>
+
+<!-- OVERLAYS -->
+<section class="section section--canvas">
+  <div class="container">
+    <div class="section-head"><div><span class="text-label eyebrow" style="color:var(--gold-600)">2.4</span><h2>Overlays — drawer, modal, popover</h2></div></div>
+    <div class="flex gap-6" style="align-items:flex-start;flex-wrap:wrap">
+      <div>
+        <span class="text-label" style="color:var(--ink-400);display:block;margin-bottom:12px">Bag drawer (right, 320ms slide)</span>
+        <aside class="drawer drawer--bag">
+          <div class="drawer-head"><h4>Your bag <span class="count-tag">2 items</span></h4><button class="icon-btn">✕</button></div>
+          <div class="drawer-body">
+            <div class="free-ship-meter"><p>You're $34.10 away from free express shipping</p><div class="track"><div class="fill"></div></div></div>
+            <div class="bag-line">
+              <div class="thumb"><img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?q=80&w=200&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></div>
+              <div><h5>Structured Leather Tote</h5><div class="meta">Tan · One size · Qty 1</div></div><b>$248</b>
+            </div>
+            <div class="bag-line">
+              <div class="thumb"><img src="https://images.unsplash.com/photo-1595475207225-428b62bda831?q=80&w=200&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></div>
+              <div><h5>HD Lace Frontal Wig — Body Wave</h5><div class="meta">20″ · 180% · Qty 1</div></div><b>$289</b>
+            </div>
+          </div>
+          <div class="drawer-foot">
+            <div class="sum-row"><span>Subtotal</span><b>$537.00</b></div>
+            <div class="sum-row"><span>Express shipping</span><b>$6.90</b></div>
+            <a class="btn btn--primary btn--block" href="#">Checkout — $543.90</a>
+            <span class="secure-note">🔒 Secure tokenized payment · 30-day returns</span>
+          </div>
+        </aside>
+      </div>
+      <div style="flex:1;min-width:420px">
+        <span class="text-label" style="color:var(--ink-400);display:block;margin-bottom:12px">Quick view modal (880px, fade + scale)</span>
+        <div class="modal">
+          <div class="modal-grid">
+            <div class="media"><img src="https://images.unsplash.com/photo-1595475207225-428b62bda831?q=80&w=700&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></div>
+            <div class="content">
+              <span class="text-label" style="color:var(--gold-600)">Luxe Mane · Wigs & Hair</span>
+              <h3 class="font-display" style="font-size:var(--text-title-2);font-weight:500">HD Lace Frontal Wig — Body Wave 20″</h3>
+              <div class="pdp-rating-row">★★★★★ 4.8 (486)</div>
+              <div class="pdp-price-row"><span class="pdp-price"><span class="now" style="color:var(--sale-600)">$289</span> <del>$350</del></span></div>
+              <div class="hair-attrs"><span class="hair-attr">Body wave</span><span class="hair-attr">20″</span><span class="hair-attr">HD lace</span><span class="hair-attr">180% density</span></div>
+              <div class="size-row mt-4"><button class="size-btn">18″</button><button class="size-btn is-active">20″</button><button class="size-btn">24″</button></div>
+              <button class="btn btn--primary btn--block">Add to bag</button>
+              <button class="btn btn--ghost btn--block">View full details</button>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-6 mt-6" style="align-items:flex-start">
+          <div>
+            <span class="text-label" style="color:var(--ink-400);display:block;margin-bottom:12px">Country / currency popover</span>
+            <div class="popover">
+              <div class="pop-row is-active">🇺🇸 United States · USD $</div>
+              <div class="pop-row">🇬🇧 United Kingdom · GBP £</div>
+              <div class="pop-row">🇩🇪 Germany · EUR €</div>
+              <div class="pop-row">🇫🇷 France · EUR €</div>
+              <div class="pop-row">🇦🇺 Australia · AUD $</div>
+            </div>
+          </div>
+          <div style="flex:1">
+            <span class="text-label" style="color:var(--ink-400);display:block;margin-bottom:12px">Notifications — toast (250ms rise)</span>
+            <div class="flex gap-4" style="flex-direction:column">
+              <div class="toast"><span class="t-icon">✓</span><span class="t-body"><b>Added to bag</b>HD Lace Frontal Wig · 20″</span></div>
+              <div class="toast toast--error"><span class="t-icon" style="background:var(--sale-600)">✕</span><span class="t-body"><b>Payment declined</b>Please check your card details.</span></div>
+              <div class="toast"><span class="t-icon" style="background:var(--info-600)">🚚</span><span class="t-body"><b>Order MID-78241 shipped</b>Track your delivery →</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATES -->
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="text-label eyebrow" style="color:var(--gold-600)">2.5</span><h2>Loading, empty & error states</h2></div></div>
+    <div class="spec-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="spec-card"><h4>Skeleton — product grid</h4>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="skeleton skeleton--card"></div>
+          <div class="skeleton skeleton--line" style="width:70%"></div>
+          <div class="skeleton skeleton--line" style="width:45%"></div>
+        </div>
+        <p class="small muted mt-4">Shimmer 1.4s linear; shown ≤300ms after fetch start.</p>
+      </div>
+      <div class="spec-card"><h4>Empty — wishlist</h4>
+        <div class="empty-state" style="padding:32px 0">
+          <div class="art">♡</div>
+          <h3 style="font-size:var(--text-title-2)">Nothing saved yet</h3>
+          <p>Tap the heart on any product to keep it here across visits.</p>
+          <button class="btn btn--outline btn--sm">Browse new arrivals</button>
+        </div>
+      </div>
+      <div class="spec-card"><h4>Error — validation</h4>
+        <div class="field"><label>Card number</label><input class="input input--error" value="4242 4242 4242 424"><span class="field-error is-visible">Card number is incomplete (15 of 16 digits).</span></div>
+        <div class="promo-note mt-5" style="background:var(--sale-50);color:var(--sale-600)">⚠ Coupon MIDAS10 expired on 30 Nov 2026.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAVIGATION PIECES -->
+<section class="section section--canvas" style="padding-bottom:104px">
+  <div class="container">
+    <div class="section-head"><div><span class="text-label eyebrow" style="color:var(--gold-600)">2.6</span><h2>Navigation components</h2></div></div>
+    <div class="overlay-demo">
+      <span class="demo-label">Search overlay — autocomplete + suggestions + quick products (full-page version on the storefront page)</span>
+      <div class="search-overlay">
+        <div class="so-head">🔍 <input class="so-input" value="hd lace wig"><button class="icon-btn">✕</button></div>
+        <div class="so-suggest">
+          <div class="so-row">🧵 <b>hd lace</b> wig 20″ <span class="kbd">↵</span></div>
+          <div class="so-row">🧵 glueless <b>hd lace</b> wig <span class="kbd">↑</span></div>
+          <div class="so-row">📦 <b>hd lace</b> closure bundle deal</div>
+          <div class="so-row">🧴 <b>hd lace</b> melt spray — glueless install kit</div>
+        </div>
+        <div class="so-products">
+          <span class="text-label" style="color:var(--ink-400);display:block;margin-bottom:14px">Popular right now</span>
+          <script>document.write(productGrid(["wig1","wig2","closure"], "grid-products", {noQuick:true}))</script>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="midas-footer"></div>
+</body>
+</html>

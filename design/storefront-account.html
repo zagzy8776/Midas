@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDAS — Account (Desktop)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="midas.css">
+<script src="midas.js"></script>
+<script>mountChrome();</script>
+</head>
+<body>
+
+<div class="pkg-top"><div class="pkg-top-inner">
+  <span class="pkg-crumb">Storefront · Account &amp; Auth</span>
+  <div class="pkg-nav-links">
+    <a href="index.html">Cover</a><a href="storefront-home.html">Home</a>
+    <a href="storefront-checkout.html">Checkout</a><a href="storefront-content.html">Content</a><a href="storefront-mobile.html">Mobile</a>
+  </div>
+</div></div>
+
+<!-- ══════════ 1 · SIGN IN ══════════ -->
+<section class="auth-layout">
+  <div class="auth-visual">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1400&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+    <div class="shade"></div>
+    <div class="caption">Your golden thread, kept in one place.</div>
+  </div>
+  <div class="auth-form-col">
+    <div class="auth-card">
+      <span class="text-label" style="color:var(--gold-600)">Welcome back</span>
+      <h2>Sign in to Midas</h2>
+      <div class="field"><label>Email</label><input class="input" placeholder="amelia@example.com"></div>
+      <div class="field"><label>Password</label><input class="input" type="password" placeholder="••••••••"></div>
+      <div class="flex between small"><label class="checkbox-row"><input type="checkbox" checked><span>Keep me signed in</span></label><a class="link-rule" href="#">Forgot password?</a></div>
+      <button class="btn btn--primary btn--block">Sign in</button>
+      <div class="divider">or</div>
+      <button class="btn btn--outline btn--block"> Continue with Google</button>
+      <button class="btn btn--outline btn--block"> Continue with Apple</button>
+      <p class="small muted" style="text-align:center">New to Midas? <a class="link-rule" href="#" style="font-weight:600">Create an account</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 2 · REGISTER ══════════ -->
+<div style="border-top:1px solid var(--line-100)"></div>
+<section class="auth-layout">
+  <div class="auth-form-col">
+    <div class="auth-card">
+      <span class="text-label" style="color:var(--gold-600)">Join Midas</span>
+      <h2>Create your account</h2>
+      <div class="form-grid">
+        <div class="field"><label>First name</label><input class="input"></div>
+        <div class="field"><label>Last name</label><input class="input"></div>
+      </div>
+      <div class="field"><label>Email</label><input class="input" type="email"></div>
+      <div class="field"><label>Password</label><input class="input" type="password" placeholder="8+ characters"><span class="small muted">At least 8 characters, 1 number.</span></div>
+      <div class="field"><label>Country</label><select class="select"><option>🇺🇸 United States</option><option>🇬🇧 United Kingdom</option><option>+40 more</option></select></div>
+      <label class="checkbox-row"><input type="checkbox" checked><span>Email me new arrivals &amp; editorial (weekly, unsubscribe anytime)</span></label>
+      <button class="btn btn--primary btn--block">Create account</button>
+      <p class="small muted">By joining you accept the <a class="link-rule" href="#">privacy policy</a>.</p>
+    </div>
+  </div>
+  <div class="auth-visual">
+    <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d30996?q=80&w=1400&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+    <div class="shade"></div>
+    <div class="caption">Members get first access to drops.</div>
+  </div>
+</section>
+
+<div id="midas-header"></div>
+
+<!-- ══════════ 3 · ACCOUNT DASHBOARD ══════════ -->
+<div class="container account-layout">
+  <aside class="account-nav">
+    <a class="is-active" href="#">Overview</a>
+    <a href="#">Orders <span class="pill">1 in transit</span></a>
+    <a href="#">Wishlist <span class="pill" style="background:var(--gold-500)">4</span></a>
+    <a href="#">Addresses</a>
+    <a href="#">Payment methods</a>
+    <a href="#">Support <span class="pill">1 open</span></a>
+    <a href="#">Preferences</a>
+    <a href="#">Sign out</a>
+  </aside>
+  <div>
+    <div class="account-head">
+      <div><span class="text-label" style="color:var(--gold-600)">Account</span><h2 style="margin-top:8px">Good afternoon, Amelia</h2></div>
+      <button class="btn btn--outline btn--sm">Manage preferences</button>
+    </div>
+
+    <!-- Order status snapshot -->
+    <div class="spec-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="spec-card"><h4>Active order</h4>
+        <b style="font-size:1.1rem">MID-78241</b>
+        <div class="mt-4"><span class="status-tag st--shipped">Shipped</span></div>
+        <p class="small muted mt-4">Express · arriving <b>Nov 12–14</b> to New York, NY</p>
+        <a class="btn btn--outline btn--sm mt-5" href="#" style="margin-top:12px">Track order</a>
+      </div>
+      <div class="spec-card"><h4>Wishlist</h4>
+        <b style="font-size:1.1rem">4 saved items</b>
+        <p class="small muted mt-4">1 item dropped in price:</p>
+        <div class="promo-note mt-4" style="margin-top:8px">↓ HD Lace Wig 20″ — now $289 (was $350)</div>
+        <a class="btn btn--outline btn--sm" href="#" style="margin-top:12px">View wishlist</a>
+      </div>
+      <div class="spec-card"><h4>Support</h4>
+        <b style="font-size:1.1rem">1 conversation open</b>
+        <p class="small muted mt-4">"Sizing question — Chronograph Steel 40mm" · last reply 2h ago</p>
+        <a class="btn btn--outline btn--sm" href="#" style="margin-top:12px">Open messages</a>
+      </div>
+    </div>
+
+    <!-- Order history -->
+    <div class="panel mt-8" style="margin-top:32px">
+      <div class="panel-head"><h3>Order history</h3><a class="link small link-rule" href="#">All orders</a></div>
+      <table class="data-table">
+        <thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><b>MID-78241</b></td><td>Nov 8, 2026</td><td><div class="prod-cell"><span class="mini-thumb"><img src="https://images.unsplash.com/photo-1595475207225-428b62bda831?q=80&w=100&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></span>3 items</div></td><td>$547.90</td><td><span class="status-tag st--shipped">Shipped</span></td><td><a class="link-rule small" href="#">Track</a></td></tr>
+          <tr><td><b>MID-77910</b></td><td>Oct 21, 2026</td><td><div class="prod-cell"><span class="mini-thumb"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=100&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></span>2 items</div></td><td>$213.00</td><td><span class="status-tag st--delivered">Delivered</span></td><td><a class="link-rule small" href="#">Review</a></td></tr>
+          <tr><td><b>MID-77402</b></td><td>Sep 30, 2026</td><td><div class="prod-cell"><span class="mini-thumb"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=100&auto=format&fit=crop" alt="" onerror="imgFallback(this)"></span>1 item</div></td><td>$298.00</td><td><span class="status-tag st--cancelled">Cancelled</span></td><td><a class="link-rule small" href="#">Details</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 4 · WISHLIST ══════════ -->
+<div style="border-top:1px solid var(--line-100)"></div>
+<div class="container" style="padding-block:72px">
+  <div class="section-head">
+    <div><span class="text-label eyebrow" style="color:var(--gold-600)">Saved</span><h2>Wishlist — 4 items</h2></div>
+    <div class="actions flex gap-3"><button class="btn btn--outline btn--sm">Share list</button><button class="btn btn--primary btn--sm">Add all to bag</button></div>
+  </div>
+  <script>document.write(productGrid(["wig1","watch2","jewelry1","cap1"]))</script>
+</div>
+
+<!-- ══════════ 5 · ADDRESSES ══════════ -->
+<div style="border-top:1px solid var(--line-100)"></div>
+<div class="container" style="padding-block:72px">
+  <div class="section-head"><div><span class="text-label eyebrow" style="color:var(--gold-600)">Account</span><h2>Addresses</h2></div>
+  <button class="btn btn--primary btn--sm">+ Add address</button></div>
+  <div class="spec-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="address-card"><span class="tag">Default · Home</span><b>Amelia Hart</b><span>482 Mercer Street, Floor 3<br>New York, NY 10012<br>United States 🇺🇸<br>+1 (212) 555-0148</span><div class="flex gap-3 mt-4"><a class="link-rule small" href="#">Edit</a><a class="link-rule small" href="#">Remove</a></div></div>
+    <div class="address-card"><span class="tag">Work</span><b>Amelia Hart</b><span>1 Cheapside, Suite 400<br>London EC2V 6AA<br>United Kingdom 🇬🇧<br>+44 20 7946 0321</span><div class="flex gap-3 mt-4"><a class="link-rule small" href="#">Edit</a><a class="link-rule small" href="#">Make default</a></div></div>
+    <div class="address-card" style="border-style:dashed;display:grid;place-items:center;color:var(--ink-400);min-height:180px;cursor:pointer">+ Add a new address</div>
+  </div>
+  <p class="small muted mt-5" style="margin-top:20px">Address forms adapt per country exactly like checkout — UK shows county + postcode, US state + ZIP, DE drops state.</p>
+</div>
+
+<!-- ══════════ 6 · SUPPORT ══════════ -->
+<div style="border-top:1px solid var(--line-100)"></div>
+<div class="container" style="padding-block:72px 96px">
+  <div class="section-head"><div><span class="text-label eyebrow" style="color:var(--gold-600)">Customer care</span><h2>Support conversations</h2></div></div>
+  <div class="panel">
+    <div class="panel-head"><h3>#SUP-1042 · Chronograph Steel 40mm sizing</h3><span class="status-tag st--processing">Open</span></div>
+    <div class="panel-body" style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;gap:14px"><div style="width:36px;height:36px;border-radius:50%;background:var(--canvas-deep);display:grid;place-items:center;font-size:15px">🧑</div>
+        <div style="background:var(--canvas);border-radius:4px 14px 14px 14px;padding:14px 18px;max-width:520px"><b class="small">Amelia — Nov 9, 09:12</b><p class="small" style="margin-top:6px;color:var(--ink-600)">Hi — is the Chronograph Steel suitable for a 16cm wrist? And can the bracelet be adjusted at home?</p></div></div>
+      <div style="display:flex;gap:14px;flex-direction:row-reverse"><div style="width:36px;height:36px;border-radius:50%;background:var(--ink-900);color:var(--gold-300);display:grid;place-items:center;font-size:12px;font-weight:700">M</div>
+        <div style="background:var(--gold-050);border:1px solid var(--gold-200);border-radius:14px 4px 14px 14px;padding:14px 18px;max-width:520px"><b class="small">Midas Support — Nov 9, 11:04</b><p class="small" style="margin-top:6px;color:var(--ink-600)">It is — the bracelet adjusts down to 15.5cm with the included link tool (2-minute job, video in the PDP). Anything else I can help with?</p></div></div>
+      <div class="flex gap-3"><input class="input" placeholder="Write a reply…" style="flex:1"><button class="btn btn--primary">Send</button></div>
+    </div>
+  </div>
+  <p class="small muted">Mirrors the existing OrderMessage model (customer ↔ staff, read receipts) — extended to standalone conversations.</p>
+</div>
+
+<div id="midas-footer"></div>
+</body>
+</html>
