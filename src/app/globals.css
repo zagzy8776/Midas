@@ -663,26 +663,8 @@ body {
 }
 
 
-/* Midas mobile navigation: floating frosted-glass panel */
-@keyframes midasMenuBackdropIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes midasMenuPanelIn {
-  from { opacity: 0; transform: translateY(12px) scale(.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-.midas-menu-backdrop {
-  background: rgb(12 12 12 / 38%);
-  -webkit-backdrop-filter: blur(9px);
-  backdrop-filter: blur(9px);
-  animation: midasMenuBackdropIn 180ms ease-out both;
-}
-.midas-menu-panel {
-  -webkit-backdrop-filter: blur(28px) saturate(145%);
-  backdrop-filter: blur(28px) saturate(145%);
-  animation: midasMenuPanelIn 220ms cubic-bezier(.2,.7,.25,1) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .midas-menu-backdrop, .midas-menu-panel { animation: none; }
-}
+/* MIDAS full-screen editorial navigation */
+@keyframes midasMenuBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes midasMenuPanelIn { from { opacity: 0; transform: translateX(2.5%); } to { opacity: 1; transform: translateX(0); } }
+.midas-menu-backdrop { background: rgb(12 12 12 / 48%); animation: midasMenuBackdropIn 180ms ease-out both; }
+.midas-menu-panel { animation: midasMenuPanelIn 280ms cubic-bezier(.2,.7,.25,1) both; }
