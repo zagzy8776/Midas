@@ -30,6 +30,8 @@ interface ProductCardProps extends ProductCardData {
   /** Eager-load the image (for above-the-fold carousel items). */
   priority?: boolean;
   collectionCard?: boolean;
+  /** Render only the lead image in dense product rails to reduce mobile image work. */
+  singleImage?: boolean;
   /** Hide the quick-add affordance (e.g. inside search results). */
   compact?: boolean;
   /** Force the sold-out state (when inventory is known server-side). */
@@ -56,11 +58,14 @@ export default function ProductCard({
   priority = false,
   compact = false,
   collectionCard = false,
+  singleImage = false,
 }: ProductCardProps) {
   const { addToCart } = useCart();
   const [added, setAdded] = useState(false);
 
-  const slides = Array.from(new Set([image, ...(images ?? [])].filter(Boolean)));
+  const slides = singleImage
+    ? (image ? [image] : [])
+    : Array.from(new Set([image, ...(images ?? [])].filter(Boolean)));
   const track = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState(0);
 
