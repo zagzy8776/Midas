@@ -41,7 +41,7 @@ export default function MidasHomeEditorial() {
           </div>
           <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-6">
             {edits.map((edit) => <Link key={edit.name} href={edit.href} className="group">
-              <div className="relative aspect-[4/5] overflow-hidden bg-[#efede8]">
+              <div className="midas-image-card relative aspect-[4/5] overflow-hidden bg-[#FAF8F5]">
                 <Image src={edit.image} alt={edit.name} fill sizes="(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 50vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]" />
               </div>
               <div className="flex items-center justify-between border-b border-[#dedbd5] py-3"><span className="text-[12px] tracking-wide text-[#222]">{edit.name}</span><span className="text-sm transition-transform duration-200 group-hover:translate-x-1">→</span></div>
@@ -93,7 +93,7 @@ export default function MidasHomeEditorial() {
         <div className="mx-auto max-w-[1500px]">
           <div className="mb-8 flex items-end justify-between"><div><Eyebrow>The visual edit</Eyebrow><h2 className="mt-3 font-serif text-3xl text-[#171715] sm:text-5xl">A world of inspiration.</h2></div><span className="text-[9px] uppercase tracking-[.16em] text-[#706b63]">Discover the collection</span></div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
-            {["/home/holiday/tile-womens.jpg","/home/holiday/tile-mens.jpg","/home/holiday/tile-shoes.jpg","/home/holiday/tile-shoulder-bags.jpg"].map((src, index) => <div key={src} className="relative aspect-[4/5] overflow-hidden bg-[#e8e4dc]"><Image src={src} alt={["MIDAS style inspiration","MIDAS menswear edit","MIDAS footwear edit","MIDAS accessories edit"][index]} fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover" /></div>)}
+            {["/home/holiday/tile-womens.jpg","/home/holiday/tile-mens.jpg","/home/holiday/tile-shoes.jpg","/home/holiday/tile-shoulder-bags.jpg"].map((src, index) => <div key={src} className="midas-image-card relative aspect-[4/5] overflow-hidden bg-[#FAF8F5]"><Image src={src} alt={["MIDAS style inspiration","MIDAS menswear edit","MIDAS footwear edit","MIDAS accessories edit"][index]} fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover" /></div>)}
           </div>
         </div>
       </section>
