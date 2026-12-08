@@ -831,3 +831,147 @@ body {
 @media(min-width:768px) { .midas-collection-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:3.5rem 1.25rem; padding-inline:clamp(1.5rem,4vw,4rem); } .midas-collection-grid .collection-feature { margin-inline:0; } .midas-filter-dialog { inset:50% auto auto 50%; width:min(92vw,34rem); max-height:80dvh; border-radius:4px; transform:translate(-50%,-50%); padding:2rem; } }
 @media(min-width:1200px) { .midas-collection-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4rem 1.5rem; } }
 @media(max-width:480px) { .midas-catalog-actions { gap:.8rem; } .midas-sort-control>span { display:none; } .midas-sort-control select { max-width:6.8rem; font-size:10px; } .midas-collection-grid { gap:2.1rem .6rem; } .midas-collection-grid .midas-product-card .card-caption h3,.midas-collection-grid .midas-product-card .card-caption p { font-size:10px; } }
+
+
+/* Midas collection polish: softer typography, quieter tones and native-feeling scroll. */
+.catalog-list {
+  --midas-catalog-ground: #F6F2EC;
+  --midas-catalog-paper: #FBF9F5;
+  background: var(--midas-catalog-ground);
+  color: #28251f;
+}
+.midas-catalog-heading h1 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.055em;
+  color: #29251f;
+}
+.midas-catalog-heading p {
+  color: #8a8176;
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  letter-spacing: .045em;
+  line-height: 1.7;
+}
+.midas-catalog-heading > span,
+.midas-catalog-count > span,
+.midas-filter-heading > div > span {
+  color: #9a8467;
+  letter-spacing: .2em;
+  font-weight: 500;
+}
+.midas-category-rail,
+.midas-collection-grid,
+.midas-filter-dialog {
+  scroll-behavior: smooth;
+  overscroll-behavior-inline: contain;
+}
+.midas-category-rail {
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.midas-category-rail button {
+  scroll-snap-align: start;
+  transition: color 220ms ease;
+  font-family: var(--font-body), sans-serif;
+  font-size: 10px;
+  letter-spacing: .035em;
+}
+.midas-category-rail button.is-active:after {
+  background: #a28a6a;
+  transition: width 220ms ease, background-color 220ms ease;
+}
+.midas-catalog-toolbar {
+  border-bottom: 1px solid rgb(211 200 185 / 32%);
+}
+.midas-catalog-count p {
+  color: #8a8176;
+  font-size: 10px;
+  letter-spacing: .035em;
+}
+.midas-filter-button,
+.midas-sort-control {
+  color: #5e574e;
+  font-family: var(--font-body), sans-serif;
+  font-size: 10px;
+  letter-spacing: .025em;
+}
+.midas-filter-button {
+  min-height: 38px;
+  padding: 0 .15rem;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+.midas-filter-button:hover { color: #9a7e57; }
+.midas-sort-control select { font-size: 10px; }
+.midas-collection-grid .midas-product-card .card-caption h3 {
+  color: #38332c;
+  font-family: var(--font-body), sans-serif;
+  font-size: 10.5px;
+  font-weight: 450;
+  letter-spacing: .005em;
+  line-height: 1.55;
+}
+.midas-collection-grid .midas-product-card .card-caption p {
+  color: #756b60;
+  font-size: 10px;
+  font-weight: 450;
+  letter-spacing: .015em;
+}
+.midas-collection-grid .midas-product-card .card-track,
+.midas-collection-grid .midas-product-card .card-track a {
+  background: #F9F6F1;
+}
+.midas-collection-grid .midas-product-card .card-badges span {
+  background: rgb(246 242 236 / 94%);
+  color: #78664e;
+  backdrop-filter: blur(7px);
+}
+.midas-filter-dialog {
+  background: #FBF9F5;
+  color: #39332b;
+  border: 1px solid rgb(214 203 188 / 55%);
+  box-shadow: 0 22px 70px rgb(47 38 27 / 12%);
+}
+.midas-filter-heading h2 {
+  color: #302a23;
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+.midas-filter-heading > button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #e8e0d5;
+  border-radius: 50%;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.midas-filter-heading > button:hover { background: #f2ece3; border-color: #d8cbbb; }
+.midas-filter-dialog fieldset label {
+  border-color: #e7dfd4;
+  background: #fdfbf8;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.midas-filter-dialog fieldset label:has(input:checked) {
+  border-color: #b8a487;
+  background: #f1ebe2;
+  color: #554734;
+}
+.midas-filter-dialog input { accent-color: #9a8467; }
+.midas-filter-footer button:last-child {
+  background: #29251f;
+  transition: background-color 180ms ease;
+}
+.midas-filter-footer button:last-child:hover { background: #514637; }
+.midas-empty-catalog { color: #8a8176; }
+@media (prefers-reduced-motion: reduce) {
+  .midas-category-rail,
+  .midas-collection-grid,
+  .midas-filter-dialog { scroll-behavior: auto; }
+  .midas-category-rail button,
+  .midas-filter-button,
+  .midas-filter-heading > button,
+  .midas-filter-dialog fieldset label,
+  .midas-filter-footer button:last-child { transition: none; }
+}
