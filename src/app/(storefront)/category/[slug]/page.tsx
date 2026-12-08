@@ -89,7 +89,14 @@ function formatTitle(slug: string): string {
  * Unknown slugs match nothing rather than dumping the whole catalog.
  */
 function buildWhere(slug: string): Record<string, unknown> {
-  const where: Record<string, unknown> = { status: "ACTIVE" };
+  // The storefront is Midas-only. Legacy Coach catalogue rows stay in the
+  // database for the bots, but must never appear in the Midas collection.
+  const where: Record<string, unknown> = { status: "ACTIVE", brand: "Midas" };
+  if (slug === "denim") {
+    // Denim and other unmapped slugs intentionally return nothing.
+    where.name = { contains: "denim", mode: "insensitive" };
+    return where;
+  }
 
   if (slug === "women" || slug.startsWith("women-")) {
     where.gender = { in: ["Women", "Unisex"] };
@@ -126,10 +133,6 @@ function buildWhere(slug: string): Record<string, unknown> {
   }
 
   // Denim and other unmapped slugs intentionally return nothing.
-  if (slug === "denim") {
-    return { status: "ACTIVE", name: { contains: "denim", mode: "insensitive" } };
-  }
-
   return where;
 }
 
@@ -162,7 +165,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   const rows: DemoProductRow[] = hasDatabase()
     ? await prisma.product.findMany({
-        where: buildWhere(slug) as never,
+        where: { ...buildWhere(slug), images: { isEmpty: false } } as never,
         orderBy: [{ isNew: "desc" }, { createdAt: "desc" }],
       })
     : demoProductsForCategory(slug);

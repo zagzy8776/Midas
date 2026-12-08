@@ -11,10 +11,23 @@ if (fs.existsSync(envPath)) {
   }
 }
 const p = new PrismaClient({ datasourceUrl: process.env.DATABASE_URL });
+const argv = process.argv.slice(2);
+const dryRun = argv.includes('--dry-run');
 (async () => {
-  const rows = await p.product.findMany({ where: { brand: 'Midas' }, select: { images: true } });
-  const cloud = rows.filter((r) => r.images.some((u) => u.includes('cloudinary.com/uojqq16p/'))).length;
-  console.log(`MIDAS=${rows.length} WITH_UOJQQ16P_CLOUDINARY=${cloud} STILL_RAW=${rows.length - cloud}`);
-  const brands = await p.product.groupBy({ by: ['brand'], _count: { _all: true } });
-  console.log(JSON.stringify(brands));
+  const rows = await p.product.findMany({ where: { brand: 'Midas' }, select: { id: true, slug: true, images: true } });
+  let cleared = 0;
+  for (const row of rows) {
+    const good = row.images.filter((u) => typeof u === 'string' && u.includes('cloudinary.com/uojqq16p/'));
+    if (good.length === row.images.length) continue;
+    if (!dryRun) {
+      await p.product.update({ where: { id: row.id }, data: { images: good } });
+    }
+    cleared++;
+    console.log(`${dryRun ? 'would clear' : 'cleared'} ${row.slug}: ${row.images.length} -> ${good.length}`);
+  }
+  const after = await p.product.findMany({
+    where: { brand: 'Midas', status: 'ACTIVE', images: { isEmpty: false } },
+    select: { id: true },
+  });
+  console.log(`RESULT cleared=${cleared} visible_midas_products=${after.length}`);
 })().catch((e) => { console.error(e.message); process.exitCode = 1; }).finally(() => p.$disconnect());
