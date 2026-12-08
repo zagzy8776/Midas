@@ -1,7 +1,6 @@
 "use client";
 
 import { Search } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import BrandSwitcher from "./BrandSwitcher";
 import CartDrawer from "./CartDrawer";
@@ -66,9 +65,6 @@ export default function Navbar() {
       </div>
       <div className="hidden border-t border-white/10 lg:block">
         <DesktopNav />
-      </div>
-      <div className="flex h-[37px] items-center justify-center gap-7 border-t border-white/10 px-4 lg:hidden">
-        <span className="text-[8px] uppercase tracking-[0.24em] text-white/55">Curated with intention</span>
       </div>
     </header>
     <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
