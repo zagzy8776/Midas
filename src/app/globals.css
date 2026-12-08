@@ -668,3 +668,56 @@ body {
 @keyframes midasMenuPanelIn { from { opacity: 0; transform: translateX(2.5%); } to { opacity: 1; transform: translateX(0); } }
 .midas-menu-backdrop { background: rgb(12 12 12 / 48%); animation: midasMenuBackdropIn 180ms ease-out both; }
 .midas-menu-panel { animation: midasMenuPanelIn 280ms cubic-bezier(.2,.7,.25,1) both; }
+
+
+/* MIDAS homepage — warm ivory, cream and champagne cosmetic palette */
+.midas-home {
+  --midas-cream: #F7F3ED;
+  --midas-ivory: #FCFBF8;
+  --midas-card: #FAF8F5;
+  --midas-beige: #EFE6DA;
+  --midas-ink: #1A1A1A;
+  --midas-gold: #B08D57;
+  color: var(--midas-ink);
+  background: var(--midas-cream);
+}
+.midas-home .midas-section-cream { background: var(--midas-cream); }
+.midas-home .midas-section-ivory { background: var(--midas-ivory); }
+.midas-home .midas-section-beige { background: var(--midas-beige); }
+.midas-home a { text-decoration-color: color-mix(in srgb, var(--midas-gold) 72%, transparent); }
+.midas-home a:hover { text-decoration-color: var(--midas-gold); }
+.midas-home .midas-section-ivory,
+.midas-home .midas-section-cream,
+.midas-home .midas-section-beige { color: var(--midas-ink); }
+.midas-home .midas-section-ivory h2,
+.midas-home .midas-section-cream h2,
+.midas-home .midas-section-beige h2 { color: var(--midas-ink); }
+.midas-home .midas-section-ivory .text-muted,
+.midas-home .midas-section-cream .text-muted,
+.midas-home .midas-section-beige .text-muted { color: #817565; }
+.midas-home .midas-section-ivory a,
+.midas-home .midas-section-cream a,
+.midas-home .midas-section-beige a { transition: color .22s ease, border-color .22s ease, opacity .22s ease; }
+.midas-home .midas-section-ivory a:hover,
+.midas-home .midas-section-cream a:hover,
+.midas-home .midas-section-beige a:hover { color: #8F7043; }
+.midas-home .midas-section-ivory .border-b,
+.midas-home .midas-section-cream .border-b,
+.midas-home .midas-section-beige .border-b { border-color: color-mix(in srgb, var(--midas-gold) 45%, #d9d0c4); }
+.midas-home .midas-section-ivory .border-t,
+.midas-home .midas-section-cream .border-t,
+.midas-home .midas-section-beige .border-t { border-color: #D9CDBD; }
+.midas-home .midas-section-ivory .bg-canvas,
+.midas-home .midas-section-cream .bg-canvas { background: var(--midas-card); }
+/* Soft-focus is reserved for translucent surfaces; product photography stays crisp. */
+.midas-home .midas-soft-surface {
+  background: rgb(250 248 245 / 78%);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 40px rgb(26 26 26 / 6%);
+}
+.midas-home .midas-image-card {
+  background: var(--midas-card);
+  box-shadow: 0 10px 40px rgb(26 26 26 / 6%);
+}
+.midas-home .midas-image-card img { filter: saturate(.97) contrast(.99); }
