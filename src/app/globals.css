@@ -712,7 +712,7 @@ body {
 /* Soft-focus is reserved for translucent surfaces; product photography stays crisp. */
 .midas-home .midas-soft-surface {
   background: rgb(250 248 245 / 78%);
-  -webkit-backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(36px);
   backdrop-filter: blur(20px);
   box-shadow: 0 10px 40px rgb(26 26 26 / 6%);
 }
@@ -720,4 +720,4 @@ body {
   background: var(--midas-card);
   box-shadow: 0 10px 40px rgb(26 26 26 / 6%);
 }
-.midas-home .midas-image-card img { filter: saturate(.97) contrast(.99); }
+.midas-home .midas-image-card img { filter: saturate(.93) contrast(.97); }
