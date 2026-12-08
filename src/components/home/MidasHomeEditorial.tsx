@@ -23,7 +23,7 @@ const campaigns = [
 ];
 
 function SectionHeading({ eyebrow, title, copy }: { eyebrow: string; title: string; copy?: string }) {
-  return <div className="mb-7 flex flex-col gap-2 sm:mb-9"><span className="text-[10px] font-semibold uppercase tracking-[.22em] text-[#92733f]">{eyebrow}</span><h2 className="font-display text-3xl leading-tight text-[#191713] sm:text-4xl">{title}</h2>{copy ? <p className="max-w-xl text-sm leading-6 text-[#777168]">{copy}</p> : null}</div>;
+  return <div className="mb-7 flex flex-col gap-2 sm:mb-9"><span className="text-[10px] font-semibold uppercase tracking-[.22em] text-[#92733f]">{eyebrow}</span><h2 className="font-serif text-3xl leading-tight text-[#191713] sm:text-4xl">{title}</h2>{copy ? <p className="max-w-xl text-sm leading-6 text-[#777168]">{copy}</p> : null}</div>;
 }
 
 export default function MidasHomeEditorial() {
@@ -36,7 +36,7 @@ export default function MidasHomeEditorial() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
             <div className="relative z-10 max-w-2xl px-6 pb-12 sm:px-12 sm:pb-16 lg:px-16">
               <span className="text-[10px] font-semibold uppercase tracking-[.24em] text-[#e2c58b]">The Midas edit</span>
-              <h1 className="mt-4 max-w-[11ch] font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">Find your golden standard.</h1>
+              <h1 className="mt-4 max-w-[11ch] font-serif text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">Find your golden standard.</h1>
               <p className="mt-5 max-w-md text-sm leading-6 text-white/85 sm:text-base">Discover fashion, hair, beauty and everyday pieces selected for your own sense of style.</p>
               <span className="mt-7 inline-flex border-b border-[#e2c58b] pb-2 text-xs font-semibold uppercase tracking-[.16em] text-[#f1dfbd]">Explore new arrivals</span>
             </div>
@@ -45,12 +45,12 @@ export default function MidasHomeEditorial() {
             <Link href="/category/hair" className="relative min-h-[220px] overflow-hidden sm:min-h-[270px] lg:min-h-0">
               <Image src="/home/holiday/tile-editorial-womens.jpg" alt="Editorial style inspiration" fill sizes="(min-width: 1024px) 35vw, 50vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 to-transparent" />
-              <div className="absolute bottom-5 left-5 right-4 text-white sm:bottom-7 sm:left-7"><span className="text-[9px] uppercase tracking-[.2em] text-[#e2c58b]">The Hair Edit</span><h2 className="mt-2 font-display text-2xl sm:text-3xl">Your look, your texture</h2><span className="mt-3 inline-block text-xs underline underline-offset-4">Explore hair</span></div>
+              <div className="absolute bottom-5 left-5 right-4 text-white sm:bottom-7 sm:left-7"><span className="text-[9px] uppercase tracking-[.2em] text-[#e2c58b]">The Hair Edit</span><h2 className="mt-2 font-serif text-2xl sm:text-3xl">Your look, your texture</h2><span className="mt-3 inline-block text-xs underline underline-offset-4">Explore hair</span></div>
             </Link>
             <Link href="/category/accessories" className="relative min-h-[220px] overflow-hidden border-l border-[#171612] sm:min-h-[270px] lg:border-l-0 lg:border-t">
               <Image src="/home/holiday/tile-wallets.jpg" alt="Leather accessories editorial" fill sizes="(min-width: 1024px) 35vw, 50vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 to-transparent" />
-              <div className="absolute bottom-5 left-5 right-4 text-white sm:bottom-7 sm:left-7"><span className="text-[9px] uppercase tracking-[.2em] text-[#e2c58b]">Finishing details</span><h2 className="mt-2 font-display text-2xl sm:text-3xl">The little things</h2><span className="mt-3 inline-block text-xs underline underline-offset-4">Shop accessories</span></div>
+              <div className="absolute bottom-5 left-5 right-4 text-white sm:bottom-7 sm:left-7"><span className="text-[9px] uppercase tracking-[.2em] text-[#e2c58b]">Finishing details</span><h2 className="mt-2 font-serif text-2xl sm:text-3xl">The little things</h2><span className="mt-3 inline-block text-xs underline underline-offset-4">Shop accessories</span></div>
             </Link>
           </div>
         </div>
@@ -71,7 +71,7 @@ export default function MidasHomeEditorial() {
                 <Image src={item.image} alt={item.title} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />
               </div>
               <p className="mt-4 text-[9px] font-semibold uppercase tracking-[.18em] text-[#92733f]">{item.eyebrow}</p>
-              <h3 className="mt-1 font-display text-2xl text-[#191713]">{item.title}</h3>
+              <h3 className="mt-1 font-serif text-2xl text-[#191713]">{item.title}</h3>
               <span className="mt-2 inline-block text-xs underline underline-offset-4">Discover the edit</span>
             </Link>)}
           </div>
