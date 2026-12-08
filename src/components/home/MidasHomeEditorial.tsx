@@ -18,7 +18,7 @@ function Eyebrow({ children }: { children: ReactNode }) {
 
 export default function MidasHomeEditorial() {
   return (
-    <>
+    <div className="midas-home">
       <section className="relative min-h-[calc(100svh-59px)] overflow-hidden bg-[#171715] text-white lg:min-h-[min(850px,calc(100svh-122px))]">
         <Image src="/home/holiday/hero-desktop.jpg" alt="MIDAS fashion campaign" fill priority sizes="100vw" className="object-cover object-center" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/10" />
@@ -33,7 +33,7 @@ export default function MidasHomeEditorial() {
         <span className="absolute bottom-5 right-6 text-[9px] uppercase tracking-[.18em] text-white/70 sm:right-10">01 — The new season</span>
       </section>
 
-      <section className="bg-white px-5 py-16 sm:px-8 sm:py-24">
+      <section className="midas-section-ivory px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-[1500px]">
           <div className="mb-8 flex items-end justify-between gap-4 sm:mb-11">
             <div><Eyebrow>Find your point of view</Eyebrow><h2 className="mt-3 font-serif text-3xl leading-tight text-[#171715] sm:text-5xl">Shop by edit</h2></div>
@@ -50,7 +50,7 @@ export default function MidasHomeEditorial() {
         </div>
       </section>
 
-      <section className="bg-[#f3f1ed]">
+      <section className="midas-section-beige">
         <div className="grid lg:min-h-[650px] lg:grid-cols-[1.2fr_0.8fr]">
           <Link href="/category/season-edit" className="group relative block min-h-[390px] overflow-hidden sm:min-h-[560px] lg:min-h-[650px]">
             <Image src="/home/holiday/season-band.jpg" alt="The MIDAS seasonal collection" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
@@ -64,11 +64,11 @@ export default function MidasHomeEditorial() {
         </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-24">
+      <section className="midas-section-cream py-16 sm:py-24">
         <ProductCarousel title="The latest collection" eyebrow="Just arrived" viewAllHref="/category/new-arrivals" viewAllLabel="View all new arrivals" />
       </section>
 
-      <section className="border-y border-[#e8e5df] bg-[#faf9f6] px-5 py-14 sm:px-8 sm:py-20">
+      <section className="midas-section-ivory border-y border-[#e8dfd2] px-5 py-14 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-[1320px]">
           <div className="mx-auto mb-10 max-w-xl text-center sm:mb-14"><Eyebrow>The MIDAS point of view</Eyebrow><h2 className="mt-4 font-serif text-3xl text-[#171715] sm:text-5xl">Less, but more considered.</h2></div>
           <div className="grid gap-9 text-center sm:grid-cols-3 sm:gap-8">
@@ -79,7 +79,7 @@ export default function MidasHomeEditorial() {
         </div>
       </section>
 
-      <section className="grid bg-white lg:grid-cols-2">
+      <section className="midas-section-cream grid lg:grid-cols-2">
         <div className="relative min-h-[380px] sm:min-h-[540px]"><Image src="/home/holiday/tile-editorial-womens.jpg" alt="A moment from the MIDAS editorial" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" /></div>
         <div className="flex flex-col items-start justify-center px-7 py-14 sm:px-14 lg:px-20">
           <Eyebrow>Notes on personal style</Eyebrow>
@@ -89,7 +89,7 @@ export default function MidasHomeEditorial() {
         </div>
       </section>
 
-      <section className="bg-[#f3f1ed] px-4 py-14 sm:px-8 sm:py-20">
+      <section className="midas-section-beige px-4 py-14 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-[1500px]">
           <div className="mb-8 flex items-end justify-between"><div><Eyebrow>The visual edit</Eyebrow><h2 className="mt-3 font-serif text-3xl text-[#171715] sm:text-5xl">A world of inspiration.</h2></div><span className="text-[9px] uppercase tracking-[.16em] text-[#706b63]">Discover the collection</span></div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
@@ -97,6 +97,6 @@ export default function MidasHomeEditorial() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
