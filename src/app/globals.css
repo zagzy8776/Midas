@@ -721,3 +721,62 @@ body {
   box-shadow: 0 10px 40px rgb(26 26 26 / 6%);
 }
 .midas-home .midas-image-card img { filter: saturate(.93) contrast(.97); }
+
+
+/* MIDAS editorial product language — scoped to product cards, preserving the
+   existing warm cream homepage palette and all non-storefront UI. */
+.midas-product-card {
+  color: #1a1a1a;
+}
+.midas-product-card .card-track {
+  background: #f7f3ed;
+}
+.midas-product-card .card-caption h3 {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .025em;
+  line-height: 1.45;
+  text-align: left;
+}
+.midas-product-card .card-caption p {
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: left;
+}
+.midas-product-card .card-detail-link {
+  display: inline-block;
+  margin-top: 9px;
+  border-bottom: 1px solid rgb(176 141 87 / 55%);
+  padding-bottom: 3px;
+  color: #6f5a3e;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.midas-product-card [aria-label="Available colors"] li {
+  border-color: rgb(176 141 87 / 24%);
+  background: #faf8f5;
+  font-size: 9px;
+}
+.midas-product-card button[aria-label^="Save"],
+.midas-product-card button[aria-label^="Remove"] {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  background: rgb(250 248 245 / 88%);
+  color: #29251f;
+  backdrop-filter: blur(8px);
+}
+.midas-product-card button[aria-label^="Save"] svg,
+.midas-product-card button[aria-label^="Remove"] svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.15;
+}
+@media (max-width: 640px) {
+  .midas-product-card .card-caption { padding-top: 10px; }
+  .midas-product-card .card-caption h3 { font-size: 10px; }
+  .midas-product-card .card-caption p { font-size: 10px; }
+}
