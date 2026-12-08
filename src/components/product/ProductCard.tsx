@@ -91,7 +91,7 @@ export default function ProductCard({
   const onSale = Boolean(compareAtPriceLabel);
 
   return (
-    <div className="group relative flex min-w-0 flex-col" data-collection-card={collectionCard || undefined}>
+    <div className="midas-product-card group relative flex min-w-0 flex-col" data-collection-card={collectionCard || undefined}>
       {/* Image */}
       <div className="relative">
         <div ref={track} className="card-track" aria-label={name + " images"}
@@ -101,7 +101,7 @@ export default function ProductCard({
           }}>
           {(slides.length ? slides : [""]).map((src, index) => (
             <Link href={`/product/${id}`} key={src} aria-label={name} tabIndex={index === position ? 0 : -1}
-              className="relative block aspect-[3/4] w-full shrink-0 snap-start overflow-hidden rounded-xl bg-shop">
+              className="relative block aspect-[3/4] w-full shrink-0 snap-start overflow-hidden rounded-[2px] bg-[#FAF8F5]">
               <CatalogPhoto src={src} alternatives={slides} alt={name} sizes="(max-width: 767px) 50vw, 25vw" priority={priority && index === 0} />
             </Link>
           ))}
@@ -116,7 +116,7 @@ export default function ProductCard({
         </div>}
         <div className="card-badges">
         {unavailable ? (
-          <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-ink shadow-sm">
+          <span className="absolute left-3 top-3 bg-[#F7F3ED]/95 px-2.5 py-1.5 text-[8px] font-medium uppercase tracking-[0.16em] text-[#29251f]">
             Sold Out
           </span>
         ) : (
@@ -127,7 +127,7 @@ export default function ProductCard({
               </span>
             )}
             {onSale && (
-              <span className="absolute top-10 left-3 rounded-full bg-accent px-3 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-white shadow-sm">
+              <span className="absolute left-3 top-10 bg-[#B08D57] px-2.5 py-1.5 text-[8px] font-medium uppercase tracking-[0.16em] text-white">
                 Sale
               </span>
             )}
@@ -143,7 +143,7 @@ export default function ProductCard({
               type="button"
               onClick={handleQuickAdd}
               disabled={unavailable}
-              className="w-full rounded-full bg-accent py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-white shadow-sm transition-colors hover:bg-[#e23f22] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full border border-[#1A1A1A] bg-[#1A1A1A] py-3 text-[9px] font-medium uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#B08D57] hover:border-[#B08D57] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {added ? (
                 <span className="inline-flex items-center gap-2">
@@ -159,14 +159,14 @@ export default function ProductCard({
         )}
       </div>
 
-      <div className="card-caption px-1 pt-2 text-center text-sm leading-snug">
+      <div className="card-caption px-0.5 pt-3 text-left text-sm leading-snug">
         <h3><Link title={name} href={`/product/${id}`}>{name}</Link></h3>
         {colors.length > 0 && <ul className="mt-2 flex justify-center gap-1" aria-label="Available colors">
           {colors.map((color) => <li key={color.name} title={color.name} className="relative grid h-7 min-w-7 place-items-center overflow-hidden border border-hairline">
             {color.image ? <CatalogPhoto src={color.image} alt={color.name} sizes="28px" /> : color.name}
           </li>)}
         </ul>}
-        <p className="mt-1">{priceLabel} {compareAtPriceLabel && <del className="text-muted">{compareAtPriceLabel}</del>}</p>
+        <p className="mt-1 text-[12px] tracking-[0.02em] text-[#4b453d]">{priceLabel} {compareAtPriceLabel && <del className="text-muted">{compareAtPriceLabel}</del>}</p>
         {collectionCard && <Link className="card-detail-link" href={`/product/${id}`} aria-label={`View details for ${name}`}>View details</Link>}
       </div>
       <WishlistToggle productId={id} productName={name} className="absolute right-2 top-2 z-10" />
