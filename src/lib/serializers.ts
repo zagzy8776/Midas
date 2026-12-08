@@ -10,6 +10,7 @@ export interface SerializedProduct {
   compareAtPrice: number | null;
   compareAtPriceLabel: string | null;
   currency: string;
+  brand: string;
   category: string;
   subcategory: string | null;
   gender: string;
@@ -32,6 +33,7 @@ export function serializeProduct(row: {
   price: { toNumber(): number } | number | string;
   compareAtPrice: { toNumber(): number } | number | string | null;
   currency: string;
+  brand: string;
   category: string;
   subcategory: string | null;
   gender: string;
@@ -44,13 +46,19 @@ export function serializeProduct(row: {
   status: string;
   createdAt: Date;
 }): SerializedProduct {
-  const price = typeof row.price === "object" && row.price ? row.price.toNumber() : toNumber(row.price);
+  const price = toNumber(
+    typeof row.price === "object" && row.price
+      ? row.price.toNumber()
+      : (row.price as string | number),
+  );
   const compare =
     row.compareAtPrice === null
       ? null
-      : typeof row.compareAtPrice === "object" && row.compareAtPrice
-        ? row.compareAtPrice.toNumber()
-        : toNumber(row.compareAtPrice);
+      : toNumber(
+          typeof row.compareAtPrice === "object" && row.compareAtPrice
+            ? row.compareAtPrice.toNumber()
+            : (row.compareAtPrice as string | number),
+        );
 
   return {
     id: row.id,
@@ -61,7 +69,8 @@ export function serializeProduct(row: {
     priceLabel: formatPrice(price, DEFAULT_CURRENCY),
     compareAtPrice: compare,
     compareAtPriceLabel: compare === null ? null : formatPrice(compare, DEFAULT_CURRENCY),
-    currency: DEFAULT_CURRENCY,
+    currency: row.currency || DEFAULT_CURRENCY,
+    brand: row.brand || "MIDAS",
     category: row.category,
     subcategory: row.subcategory,
     gender: row.gender,
