@@ -10,7 +10,8 @@
     "db:push": "prisma db push",
     "db:seed": "prisma db seed",
     "verify": "node scripts/verify-deployment.js",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "catalog:import": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' src/lib/bots/catalog/import-midas-retailers.ts"
   },
   "prisma": {
     "seed": "npx ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
