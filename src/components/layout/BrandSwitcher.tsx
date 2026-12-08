@@ -2,22 +2,16 @@
 
 import Link from "next/link";
 
-/**
- * MIDAS wordmark used in the mobile header bar.
- *
- * The old component switched between two house brands (and a second "Outlet"
- * identity), which is what made the chrome read as two designs stitched
- * together. MIDAS is a single brand, so this is now one quiet wordmark that
- * always points home.
- */
+/** Centered MIDAS wordmark and quiet house line for the editorial storefront header. */
 export default function BrandSwitcher({ className = "" }: { className?: string }) {
   return (
     <Link
       href="/"
       aria-label="MIDAS home"
-      className={`flex h-full items-center ${className}`}
+      className={`flex h-full flex-col items-center justify-center gap-1.5 ${className}`}
     >
-      <span className="wordmark text-[18px] leading-none text-white">Midas</span>
+      <span className="wordmark text-[22px] leading-none tracking-[0.22em] text-white sm:text-[24px]">Midas</span>
+      <span className="text-[7px] font-medium uppercase leading-none tracking-[0.28em] text-[#c9b18a]">The Golden Standard</span>
     </Link>
   );
 }
