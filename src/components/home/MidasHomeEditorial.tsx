@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import ProductCarousel from "@/components/home/ProductCarousel";
 
@@ -11,7 +12,7 @@ const edits = [
   { name: "New arrivals", href: "/category/new-arrivals", image: "/home/holiday/tile-new-arrivals.jpg" },
 ];
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
+function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="text-[9px] font-medium uppercase tracking-[.24em] text-[#8a7656]">{children}</p>;
 }
 
@@ -90,7 +91,7 @@ export default function MidasHomeEditorial() {
 
       <section className="bg-[#f3f1ed] px-4 py-14 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-[1500px]">
-          <div className="mb-8 flex items-end justify-between"><div><Eyebrow>Life in the MIDAS world</Eyebrow><h2 className="mt-3 font-serif text-3xl text-[#171715] sm:text-5xl">In good company.</h2></div><span className="text-[9px] uppercase tracking-[.16em] text-[#706b63]">@midas</span></div>
+          <div className="mb-8 flex items-end justify-between"><div><Eyebrow>The visual edit</Eyebrow><h2 className="mt-3 font-serif text-3xl text-[#171715] sm:text-5xl">A world of inspiration.</h2></div><span className="text-[9px] uppercase tracking-[.16em] text-[#706b63]">Discover the collection</span></div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
             {["/home/holiday/tile-womens.jpg","/home/holiday/tile-mens.jpg","/home/holiday/tile-shoes.jpg","/home/holiday/tile-shoulder-bags.jpg"].map((src, index) => <div key={src} className="relative aspect-[4/5] overflow-hidden bg-[#e8e4dc]"><Image src={src} alt={["MIDAS style inspiration","MIDAS menswear edit","MIDAS footwear edit","MIDAS accessories edit"][index]} fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover" /></div>)}
           </div>
