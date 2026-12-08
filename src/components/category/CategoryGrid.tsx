@@ -1,6 +1,6 @@
 "use client";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { SlidersHorizontal, ChevronDown, X, ArrowDownWideNarrow } from "lucide-react";
+import { SlidersHorizontal, ChevronDown } from "lucide-react";
 import ProductCard, { type ProductCardData } from "@/components/product/ProductCard";
 import { catalogMaterials } from "@/lib/product-materials";
 import EditorialGridTile from "./EditorialGridTile";
@@ -63,8 +63,8 @@ export default function CategoryGrid({ products }: { products: CategoryProduct[]
     <section className="midas-catalog-toolbar" aria-label="Product listing controls">
       <div className="midas-catalog-count"><span>THE COLLECTION</span><p aria-live="polite">{results.length} {results.length === 1 ? "piece" : "pieces"}</p></div>
       <div className="midas-catalog-actions">
-        <button type="button" onClick={() => openFilters("all")} className="midas-filter-button"><SlidersHorizontal size={16} strokeWidth={1.35}/> Filters <span>{facets.reduce((sum, facet) => sum + selected[facet].length, 0) || ""}</span></button>
-        <label className="midas-sort-control"><ArrowDownWideNarrow size={14} strokeWidth={1.35}/><span>Sort</span>{sortSelect}<ChevronDown size={12} strokeWidth={1.5}/></label>
+        <button type="button" onClick={() => openFilters("all")} className="midas-filter-button"><SlidersHorizontal size={15} strokeWidth={1.5}/> Filters <span>{facets.reduce((sum, facet) => sum + selected[facet].length, 0) || ""}</span></button>
+        <label className="midas-sort-control"><span>Sort</span>{sortSelect}<ChevronDown size={13}/></label>
       </div>
     </section>
     <div className="midas-collection-grid">
@@ -75,7 +75,7 @@ export default function CategoryGrid({ products }: { products: CategoryProduct[]
     </div>
     {!results.length && <p className="midas-empty-catalog">No pieces match these filters. <button onClick={reset}>Clear filters</button></p>}
     <dialog ref={dialog} className="midas-filter-dialog" aria-labelledby="filter-heading">
-      <div className="midas-filter-heading"><div><span>REFINE YOUR SELECTION</span><h2 id="filter-heading">{panel === "all" ? "Filters" : panel}</h2></div><button onClick={() => dialog.current?.close()} aria-label="Close filters"><X size={19} strokeWidth={1.35}/></button></div>
+      <div className="midas-filter-heading"><div><span>REFINE YOUR SELECTION</span><h2 id="filter-heading">{panel === "all" ? "Filters" : panel}</h2></div><button onClick={() => dialog.current?.close()} aria-label="Close filters">×</button></div>
       {facets.filter((facet) => (panel === "all" || panel === facet) && options(facet).length).map((facet) => <fieldset key={facet}><legend>{facet}</legend>{options(facet).map((value) => <label key={value}><input type="checkbox" checked={selected[facet].includes(value)} onChange={() => toggle(facet,value)}/>{value}</label>)}</fieldset>)}
       {panel === "all" && <label className="midas-dialog-sort">Sort by {sortSelect}</label>}
       <div className="midas-filter-footer"><button onClick={reset}>Clear all</button><button onClick={() => dialog.current?.close()}>View {results.length} pieces</button></div>
