@@ -82,7 +82,7 @@ export default function ProductCarousel({
     };
   }, [isSelfFetching]);
 
-  const visible = products.filter((p) => p.id !== excludeId);
+  const visible = products.filter((p) => p.id !== excludeId).slice(0, 8);
 
   const updateArrows = () => {
     const el = trackRef.current;
@@ -146,7 +146,7 @@ export default function ProductCarousel({
                 price={product.price}
                 priceLabel={product.priceLabel}
                 image={product.image}
-                images={product.images}
+                singleImage
                 compareAtPriceLabel={product.compareAtPriceLabel ?? null}
                 isNew={product.isNew}
                 category={product.category}
