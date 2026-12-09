@@ -52,6 +52,8 @@ model Product {
   stockChecks   StockCheck[]
   reviews       Review[]
   pins          PinterestPin[]
+  productSources ProductSource[]
+  supplierPurchases SupplierPurchase[]
 
   @@index([sku])
   @@index([status])
@@ -594,3 +596,104 @@ model PushNotification {
 
   @@index([createdAt])
 }
+
+// ══════════════════════════════════════════════════════════════════════════════
+// MIDAS OPERATIONS — suppliers, sourcing and bot communication
+// Additive only. Checkout is untouched.
+// ══════════════════════════════════════════════════════════════════════════════
+
+model Supplier {
+  id            String   @id @default(cuid())
+  name          String
+  host          String?
+  country       String?
+  currency      String?
+  contactUrl    String?
+  notes         String?
+  isActive      Boolean  @default(true)
+  reliability   Int      @default(50) // 0-100, admin/bot maintained
+  averageDays   Int?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  productSources ProductSource[]
+  purchases      SupplierPurchase[]
+
+  @@unique([name])
+  @@index([isActive])
+}
+
+/// One place where a Midas product can be sourced.
+/// A product may have many sources; bots/admin choose the best available one.
+model ProductSource {
+  id             String    @id @default(cuid())
+  productId      String
+  supplierId     String
+  sourceUrl      String
+  supplierSku    String?
+  sourcePrice    Decimal?  @db.Decimal(10, 2)
+  shippingCost   Decimal?  @db.Decimal(10, 2)
+  currency       String    @default("USD")
+  available      Boolean   @default(true)
+  priority       Int       @default(100) // lower is preferred
+  stockConfidence Int     @default(50) // 0-100
+  lastCheckedAt  DateTime?
+  notes          String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  supplier Supplier @relation(fields: [supplierId], references: [id])
+  purchases SupplierPurchase[]
+
+  @@unique([productId, supplierId, sourceUrl])
+  @@index([productId, available, priority])
+  @@index([supplierId])
+}
+
+/// A bot-to-bot message. Bots never call each other directly; they write events.
+model BotEvent {
+  id          String   @id @default(cuid())
+  type        String   // PRODUCT_DISCOVERED | SOURCE_NEEDED | SOURCE_FOUND | PRICE_REVIEW | SHIPMENT_UPDATE
+  fromBot     String
+  toBot       String?
+  productId   String?
+  orderId     String?
+  payload     Json?
+  status      String   @default("PENDING") // PENDING | CLAIMED | DONE | FAILED
+  attempts    Int      @default(0)
+  error       String?
+  createdAt   DateTime @default(now())
+  processedAt DateTime?
+
+  @@index([status, createdAt])
+  @@index([toBot, status])
+  @@index([productId])
+}
+
+/// Records what Midas actually buys after an order is paid.
+model SupplierPurchase {
+  id             String    @id @default(cuid())
+  productId      String?
+  supplierId     String
+  sourceId       String?
+  orderId        String?
+  supplierRef    String?
+  amount         Decimal?  @db.Decimal(10, 2)
+  currency       String    @default("USD")
+  status         String    @default("PENDING") // PENDING | ORDERED | SHIPPED | DELIVERED | CANCELLED
+  trackingNumber String?
+  notes          String?
+  purchasedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  product  Product?  @relation(fields: [productId], references: [id])
+  supplier Supplier  @relation(fields: [supplierId], references: [id])
+  source   ProductSource? @relation(fields: [sourceId], references: [id])
+
+  @@index([supplierId, status])
+  @@index([orderId])
+  @@index([productId])
+}
+

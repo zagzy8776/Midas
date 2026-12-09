@@ -38,15 +38,20 @@ export default async function AgentsPage() {
     return <main className="p-10 text-sm">No DATABASE_URL configured.</main>;
   }
 
-  const [runs, queue, drafts, pages] = await Promise.all([
+  const [runs, queue, drafts, pages, suppliers, sources, botEvents, purchases] = await Promise.all([
     prisma.agentRun.findMany({ orderBy: { startedAt: "desc" }, take: 40 }).catch(() => []),
     prisma.scrapeQueue
       .groupBy({ by: ["status"], _count: { _all: true } })
       .catch(() => [] as { status: string; _count: { _all: number } }[]),
     prisma.product.count({ where: { status: "DRAFT" } }).catch(() => 0),
     prisma.landingPage.count({ where: { status: "LIVE" } }).catch(() => 0),
+    prisma.supplier.count().catch(() => 0),
+    prisma.productSource.count().catch(() => 0),
+    prisma.botEvent.groupBy({ by: ["status"], _count: { _all: true } }).catch(() => [] as { status: string; _count: { _all: number } }[]),
+    prisma.supplierPurchase.count().catch(() => 0),
   ]);
 
+  const pendingEvents = botEvents.find((row) => row.status === "PENDING")?._count._all ?? 0;
   const queueByStatus = new Map(queue.map((row) => [row.status, row._count._all]));
   const lastRunByBot = new Map<string, (typeof runs)[number]>();
   for (const run of runs) if (!lastRunByBot.has(run.bot)) lastRunByBot.set(run.bot, run);
@@ -66,6 +71,10 @@ export default async function AgentsPage() {
           { label: "Live pages", value: pages },
           { label: "Queue pending", value: queueByStatus.get("PENDING") ?? 0 },
           { label: "Queue failed", value: queueByStatus.get("FAILED") ?? 0 },
+          { label: "Suppliers", value: suppliers },
+          { label: "Source options", value: sources },
+          { label: "Pending bot events", value: pendingEvents },
+          { label: "Supplier buys", value: purchases },
         ].map((stat) => (
           <div key={stat.label} className="border border-neutral-200 p-4">
             <dt className="text-[10.5px] uppercase tracking-[0.14em] text-neutral-500">{stat.label}</dt>
