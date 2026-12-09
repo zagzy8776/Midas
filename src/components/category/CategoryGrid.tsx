@@ -69,7 +69,7 @@ export default function CategoryGrid({ products }: { products: CategoryProduct[]
     </section>
     <div className="midas-collection-grid">
       {results.map((product, index) => <Fragment key={product.id}>
-        <ProductCard {...product} collectionCard priority={index < 2} soldOut={product.inventory === 0}/>
+        <ProductCard {...product} collectionCard priority={index < 2} soldOut={false}/>
         {index === 7 && results.length > 8 && <EditorialGridTile image="/hero-tabby-street.png" headline="A considered edit" ctaText="Discover the edit" ctaHref="/category/season-edit"/>}
       </Fragment>)}
     </div>

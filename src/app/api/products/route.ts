@@ -159,11 +159,29 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "unsupported status" }, { status: 400 });
     }
 
+    const priceRaw = body?.price;
+    const inventoryRaw = body?.inventory;
+    const data: { status?: string; price?: number; inventory?: number } = { status };
+    if (priceRaw !== undefined) {
+      const price = Number(priceRaw);
+      if (!Number.isFinite(price) || price < 0) {
+        return NextResponse.json({ error: "invalid price" }, { status: 400 });
+      }
+      data.price = price;
+    }
+    if (inventoryRaw !== undefined) {
+      const inventory = Number(inventoryRaw);
+      if (!Number.isInteger(inventory) || inventory < 0) {
+        return NextResponse.json({ error: "invalid inventory" }, { status: 400 });
+      }
+      data.inventory = inventory;
+    }
+
     const result = await prisma.product.updateMany({
       where: { id: { in: ids } },
-      data: { status },
+      data,
     });
-    return NextResponse.json({ updated: result.count, status });
+    return NextResponse.json({ updated: result.count, status, ...(data.price !== undefined ? { price: data.price } : {}) });
   } catch (error) {
     console.error("Error updating products:", error);
     return NextResponse.json({ error: "Failed to update products" }, { status: 500 });

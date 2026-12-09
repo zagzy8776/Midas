@@ -227,6 +227,23 @@ export default function AdminPage() {
     }
   }
 
+  async function handleSetPrice(id: string, price: number) {
+    if (!Number.isFinite(price) || price < 0) return;
+    try {
+      const res = await fetch("/api/products", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids: [id], status: "ACTIVE", price }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Could not update the price.");
+      setToast({ text: "Price updated.", type: "success" });
+      await fetchProducts();
+    } catch (err) {
+      setToast({ text: err instanceof Error ? err.message : "Could not update the price.", type: "error" });
+    }
+  }
+
   async function fetchCampaigns() {
     try {
       const res = await fetch("/api/campaigns");
@@ -892,7 +909,23 @@ export default function AdminPage() {
                               </span>
                             </td>
                             <td className="px-6 py-4 text-gray-700">{item.gender}</td>
-                            <td className="px-6 py-4 font-mono font-bold">{item.priceLabel}</td>
+                            <td className="px-6 py-4 font-mono font-bold">
+                              <input
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                defaultValue={item.price}
+                                onBlur={(e) => {
+                                  const next = Number(e.target.value);
+                                  if (next !== item.price) handleSetPrice(item.id, next);
+                                }}
+                                onKeyDown={(e) => {
+                                  if (e.key === "Enter") e.currentTarget.blur();
+                                }}
+                                className="w-24 bg-white border border-gray-200 rounded px-2 py-1 text-xs"
+                                aria-label={`Edit price for ${item.name}`}
+                              />
+                            </td>
                             <td className="px-6 py-4 font-mono">{item.inventory}</td>
                             <td className="px-6 py-4">
                               {item.status === "DRAFT" ? (
