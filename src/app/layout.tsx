@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
+import { CurrencyProvider } from "@/components/currency/CurrencyProvider";
 import SecurityGuard from "@/components/layout/SecurityGuard";
 import PushProvider from "@/components/notifications/PushProvider";
 
@@ -67,7 +68,9 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-paper text-ink">
         <PushProvider>
-          <CartProvider>{children}</CartProvider>
+          <CurrencyProvider>
+            <CartProvider>{children}</CartProvider>
+          </CurrencyProvider>
         </PushProvider>
         <SecurityGuard />
       </body>

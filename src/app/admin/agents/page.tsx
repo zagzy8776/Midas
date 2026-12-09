@@ -15,12 +15,12 @@ export const metadata: Metadata = {
 };
 
 const BOTS = [
-  { key: "scout", job: "Discovers new product URLs → ScrapeQueue", cadence: "every 20 min" },
-  { key: "writer", job: "Drains the queue: parse → price gate → Cloudinary → DRAFT", cadence: "every 5 min" },
-  { key: "pseo", job: "Builds long-tail LandingPage rows from live products", cadence: "03:15 daily" },
-  { key: "indexer", job: "IndexNow + Google Indexing ping for changed URLs", cadence: "hourly :40" },
-  { key: "merchant", job: "Pushes LIVE products into Google Merchant Center", cadence: "every 6h" },
-  { key: "closer", job: "Cart recovery, price-drop alerts, review requests", cadence: "hourly :10" },
+  { key: "scout", job: "Finds product URLs across all approved retailers → ScrapeQueue", cadence: "every 20 min" },
+  { key: "writer", job: "Parses, mirrors Cloudinary images, classifies and creates Midas products", cadence: "every 5 min" },
+  { key: "warden", job: "Checks source price/image/stock risk and raises BotAlert", cadence: "every 4 h" },
+  { key: "sourcer", job: "Finds alternative suppliers when a source is weak or unavailable", cadence: "on BotAlert" },
+  { key: "merchant", job: "Sets Midas prices, margins, campaigns and marketplace feeds", cadence: "hourly" },
+  { key: "closer", job: "Cart recovery, unpaid-order nudges, delivery updates and reviews", cadence: "every 15 min" },
 ];
 
 function ago(date: Date | null): string {
