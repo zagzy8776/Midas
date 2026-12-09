@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 import { formatPrice } from "@/lib/money";
+import { useCurrency } from "@/components/currency/CurrencyProvider";
 import CartCapture from "@/components/cart/CartCapture";
 import { Minus, Plus, ArrowRight, ShoppingBag } from "lucide-react";
 
@@ -14,6 +15,8 @@ import { Minus, Plus, ArrowRight, ShoppingBag } from "lucide-react";
  */
 export default function CartPage() {
   const { cart, removeFromCart, updateQuantity, totalItems, subtotal } = useCart();
+  const { currency, convert } = useCurrency();
+  const displayMoney = (amount: number) => formatPrice(convert(amount, "EUR"), currency);
 
   return (
     <div className="bg-white">
@@ -106,7 +109,7 @@ export default function CartPage() {
                             </p>
                           )}
                         </div>
-                        <p className="text-[14px] text-ink flex-shrink-0">{item.priceLabel}</p>
+                        <p className="text-[14px] text-ink flex-shrink-0">{displayMoney(item.price)}</p>
                       </div>
 
                       <div className="mt-auto pt-4 flex items-center justify-between">
@@ -154,7 +157,7 @@ export default function CartPage() {
                   <div className="space-y-3.5 text-[13px]">
                     <div className="flex justify-between">
                       <span className="text-muted">Subtotal</span>
-                      <span className="text-ink">{formatPrice(subtotal)}</span>
+                      <span className="text-ink">{displayMoney(subtotal)}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted">Express Shipping</span>
@@ -170,7 +173,7 @@ export default function CartPage() {
 
                   <div className="mt-6 pt-5 border-t border-hairline flex justify-between items-baseline">
                     <span className="text-label">Total</span>
-                    <span className="text-lg text-ink">{formatPrice(subtotal)}</span>
+                    <span className="text-lg text-ink">{displayMoney(subtotal)}</span>
                   </div>
 
                   <Link

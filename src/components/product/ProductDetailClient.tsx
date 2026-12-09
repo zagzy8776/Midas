@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CART_STORAGE_KEY, useCart } from "@/context/CartContext";
 import { formatPrice } from "@/lib/money";
+import { useCurrency } from "@/components/currency/CurrencyProvider";
 import type { ReviewSummary } from "@/lib/reviews";
 import {
   CartRequestError,
@@ -113,10 +114,12 @@ export default function ProductDetailClient({
 
   const soldOut = colourway.inventory <= 0;
   const maxQuantity = Math.min(99, Math.max(1, colourway.inventory || 99));
-  const priceLabel = formatPrice(colourway.price, product.currency);
+  const { currency: displayCurrency, convert } = useCurrency();
+  const displayPrice = (amount: number) => formatPrice(convert(amount, product.currency), displayCurrency);
+  const priceLabel = displayPrice(colourway.price);
   const compareAtPriceLabel =
     colourway.compareAtPrice !== null && colourway.compareAtPrice > colourway.price
-      ? formatPrice(colourway.compareAtPrice, product.currency)
+      ? displayPrice(colourway.compareAtPrice)
       : null;
   const materials = catalogMaterials(product.name, product.description);
   const stock = stockLabel(colourway.inventory);
@@ -377,7 +380,7 @@ export default function ProductDetailClient({
 
             {saving > 0 && (
               <p className="mt-2 text-[12.5px] font-medium text-promo">
-                Save {formatPrice(saving, product.currency)} — {discount}% off
+                Save {displayPrice(saving)} — {discount}% off
               </p>
             )}
 

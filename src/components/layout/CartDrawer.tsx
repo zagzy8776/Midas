@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, X } from "lucide-react";
 import { useCart, type CartItem } from "@/context/CartContext";
 import { formatPrice } from "@/lib/money";
+import { useCurrency } from "@/components/currency/CurrencyProvider";
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -23,6 +24,8 @@ const EASE = [0.32, 0.72, 0, 1] as const;
  */
 export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
   const { cart, totalItems, subtotal, updateQuantity, removeFromCart } = useCart();
+  const { currency, convert } = useCurrency();
+  const displayMoney = (amount: number) => formatPrice(convert(amount, "EUR"), currency);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -104,7 +107,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 <div className="shrink-0 border-t border-hairline px-5 py-5">
                   <div className="mb-1 flex items-baseline justify-between">
                     <span className="text-label">Subtotal</span>
-                    <span className="text-[15px] tabular-nums">{formatPrice(subtotal)}</span>
+                    <span className="text-[15px] tabular-nums">{displayMoney(subtotal)}</span>
                   </div>
                   <p className="mb-4 text-[11px] text-muted">
                     Complimentary shipping &amp; returns on all orders.
@@ -179,7 +182,7 @@ function CartLine({
           </button>
         </div>
 
-        <p className="mt-1 text-[13px] text-ink-soft">{formatPrice(item.price * item.quantity)}</p>
+        <p className="mt-1 text-[13px] text-ink-soft">{displayMoney(item.price * item.quantity)}</p>
 
         <div className="mt-auto flex items-center gap-3 pt-3">
           <div className="flex items-center border border-hairline">
@@ -202,7 +205,7 @@ function CartLine({
             </button>
           </div>
           <span className="text-[11px] text-muted tabular-nums">
-            {formatPrice(item.price)} each
+            {displayMoney(item.price)} each
           </span>
         </div>
       </div>

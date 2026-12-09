@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import CatalogPhoto from "./CatalogPhoto";
+import Price from "@/components/currency/Price";
 import { useCart } from "@/context/CartContext";
 import { formatPrice } from "@/lib/money";
 import { Check } from "lucide-react";
@@ -22,6 +23,7 @@ export interface ProductCardData {
   category?: string;
   subcategory?: string | null;
   description?: string | null;
+  currency?: string | null;
   inventory?: number;
   colors?: { name: string; image?: string }[];
 }
@@ -54,6 +56,7 @@ export default function ProductCard({
   isNew,
   category,
   colors = [],
+  currency,
   soldOut = false,
   priority = false,
   compact = false,
@@ -166,7 +169,10 @@ export default function ProductCard({
             {color.image ? <CatalogPhoto src={color.image} alt={color.name} sizes="28px" /> : color.name}
           </li>)}
         </ul>}
-        <p className="mt-1 text-[12px] tracking-[0.02em] text-[#4b453d]">{priceLabel} {compareAtPriceLabel && <del className="text-muted">{compareAtPriceLabel}</del>}</p>
+        <p className="mt-1 text-[12px] tracking-[0.02em] text-[#4b453d]">
+          <Price amount={price} currency={currency} />
+          {compareAtPriceLabel && <del className="text-muted"> {compareAtPriceLabel}</del>}
+        </p>
         {collectionCard && <Link className="card-detail-link" href={`/product/${id}`} aria-label={`View details for ${name}`}>View details</Link>}
       </div>
       <WishlistToggle productId={id} productName={name} className="absolute right-2 top-2 z-10" />

@@ -3,6 +3,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { LOCALES, DEFAULT_LOCALE } from "@/lib/nav";
+import { useCurrency } from "@/components/currency/CurrencyProvider";
+
+const COUNTRY_CURRENCY: Record<string, string> = {
+  NG: "NGN", GB: "GBP", US: "USD", CA: "CAD", AU: "AUD",
+  FR: "EUR", DE: "EUR", IT: "EUR", ES: "EUR", NL: "EUR", PT: "EUR", IE: "EUR", BE: "EUR",
+};
 
 const STORAGE_KEY = "coach1:locale";
 
@@ -14,6 +20,7 @@ export default function LocaleSelector({ variant = "header", align = "left" }: {
   const [code, setCode] = useState(DEFAULT_LOCALE);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const { country, setCurrency } = useCurrency();
 
   useEffect(() => {
     // Restoring the stored locale is deferred a tick: writing state straight
@@ -56,6 +63,8 @@ export default function LocaleSelector({ variant = "header", align = "left" }: {
     } catch {
       /* ignore */
     }
+    const currency = COUNTRY_CURRENCY[next] ?? "USD";
+    setCurrency(currency);
   };
 
   return (

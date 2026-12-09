@@ -178,6 +178,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     image: product.images[0] ?? "",
     images: product.images,
     description: product.description,
+    currency: product.currency,
     inventory: product.inventory,
     colors: (product.colourways ?? []).filter((color) => (color.inventory ?? product.inventory) > 0)
       .map((color) => ({ name: color.name, image: color.images?.[0] })),
